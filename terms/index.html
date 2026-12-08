@@ -1,0 +1,805 @@
+<!doctype html>
+<!-- TEMPLATE for fileflip.lol subpages (AdSense Phase 1).
+     Built from the v4 homepage (~/workspace/fileflip-redesign-v4/index.html):
+     same CSS tokens/typography, same navbar/footer, same JS (theme + menu only).
+     Placeholders: Terms of Use — DURRANI | Made by Tehseen Terms of Use for fileflip.lol — using the free tools, APK downloads, giveaway rules and content ownership. https://fileflip.lol/terms/ Terms of Use — DURRANI | Made by Tehseen Terms of Use for fileflip.lol — using the free tools, APK downloads, giveaway rules and content ownership. CONTENT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms of Use — DURRANI | Made by Tehseen</title>
+<meta name="description" content="Terms of Use for fileflip.lol — using the free tools, APK downloads, giveaway rules and content ownership.">
+<link rel="canonical" href="https://fileflip.lol/terms/">
+<meta name="theme-color" content="#080616">
+<link rel="icon" type="image/x-icon" href="/assets/durrani-favicon.ico"><link rel="icon" type="image/png" sizes="512x512" href="/assets/durrani-favicon.png">
+<link rel="apple-touch-icon" href="/assets/durrani-favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fileflip.lol/terms/">
+<meta property="og:title" content="Terms of Use — DURRANI | Made by Tehseen">
+<meta property="og:description" content="Terms of Use for fileflip.lol — using the free tools, APK downloads, giveaway rules and content ownership.">
+<meta property="og:image" content="https://fileflip.lol/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terms of Use — DURRANI | Made by Tehseen">
+<meta name="twitter:description" content="Terms of Use for fileflip.lol — using the free tools, APK downloads, giveaway rules and content ownership.">
+<meta name="twitter:image" content="https://fileflip.lol/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Tehseen Durrani",
+  "url": "https://fileflip.lol/",
+  "jobTitle": "AI, Online Income & Personal Branding Creator",
+  "logo": "https://fileflip.lol/assets/durrani-logo.png",
+  "sameAs": [
+    "https://www.youtube.com/@Tehseen_Durrani.1",
+    "https://www.youtube.com/@youareology",
+    "https://www.instagram.com/tehseendurraniofficial",
+    "https://www.facebook.com/people/Tehseen-Durrani/61594322856912/",
+    "https://whatsapp.com/channel/0029VbEniug4SpkCXJriUZ0P"
+  ]
+}
+</script>
+<style>
+
+/* ================= 1. TOKENS (CSS variables, top of file) ================= */
+:root{
+  --bg:#080616;              /* near-black indigo */
+  --bg-alt:#0E0B26;          /* alternate section background */
+  --surface:#15123A;         /* raised surface */
+  --glass:rgba(255,255,255,.05);            /* glass card fill */
+  --glass-border:rgba(255,255,255,.10);     /* glass card border */
+  --glass-hi:rgba(255,255,255,.08);         /* inner top highlight */
+  --brand:#5B4BFF;           /* electric indigo — fills, key elements */
+  --violet:#8B7BFF;          /* soft violet */
+  --link:#A79BFF;            /* lighter indigo for link TEXT on dark
+                                (#5B4BFF itself is too dark to read on
+                                #080616 — WCAG AA contrast adjustment) */
+  --gold:#FFC93C;            /* accent gold */
+  --gold-2:#FF9F1C;          /* gold gradient end */
+  --gold-text:#FFC93C;       /* gold text on dark */
+  --cyan:#38D6F5;            /* tiny details only */
+  --text:#FFFFFF;            /* headings */
+  --body:#C4C1EA;            /* body text */
+  --muted:#8B87BD;           /* muted text */
+  --success:#22C55E;         /* verified / safe, sparingly */
+  --shadow:0 20px 60px rgba(0,0,0,.45);     /* raised-card shadow */
+  --radius:24px;             /* 20–28px card radius */
+  --head:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --body-font:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --urdu:"Noto Nastaliq Urdu",serif;
+}
+/* Light mode — #F7F6FF base, white cards, same accents. */
+[data-theme="light"]{
+  --bg:#F7F6FF; --bg-alt:#EFEDFF; --surface:#FFFFFF;
+  --glass:rgba(255,255,255,.75); --glass-border:rgba(11,11,30,.10);
+  --glass-hi:rgba(255,255,255,.9);
+  --link:#4A3FD1; --gold-text:#8A6100;
+  --text:#0B0B1E; --body:#3D3D66; --muted:#6B6B96;
+  --shadow:0 20px 50px rgba(11,11,30,.12);
+}
+/* ================= 2. RESET / BASE ================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto}   /* no smooth scrolling — zero motion by design */
+body{
+  margin:0; font-family:var(--body-font); color:var(--body);
+  background:var(--bg); line-height:1.65; font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--head);color:var(--text);line-height:1.08;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(4rem,8vw,5.5rem);font-weight:700}     /* 64–88px */
+h2{font-size:clamp(2.75rem,5vw,3.5rem);font-weight:700}  /* 44–56px */
+h3{font-size:1.6rem;font-weight:700}                     /* ~26px */
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.section{padding:120px 0}
+.section-alt{background:var(--bg-alt)}
+@media (max-width:820px){.section{padding:72px 0}}
+/* Eyebrow label — JetBrains Mono 500 uppercase 12px, 0.12em, gold or violet. */
+.eyebrow{
+  font:500 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold-text);margin:0 0 16px;display:block;
+}
+.eyebrow.violet{color:var(--violet)}
+.section-head{margin-bottom:48px;max-width:760px}
+.section-head p.lede{margin-top:16px;font-size:1.1rem}
+.gold-grad{
+  background:linear-gradient(90deg,var(--gold),var(--gold-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+/* Buttons — 48px+ tap targets. Hover: colour/border/shadow only, 150ms. */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:14px 28px;border-radius:14px;border:1px solid transparent;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#14102A;
+  font:700 1rem var(--head);text-decoration:none;cursor:pointer;
+  transition:background-color 150ms,color 150ms,border-color 150ms,box-shadow 150ms;
+}
+.btn:hover{text-decoration:none;box-shadow:0 8px 28px rgba(255,159,28,.35)}
+.btn-glass{background:var(--glass);color:var(--text);border-color:var(--glass-border)}
+.btn-glass:hover{border-color:var(--text);box-shadow:none}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-brand:hover{background:#6E5FFF;box-shadow:0 8px 28px rgba(91,75,255,.4)}
+.btn-sm{min-height:48px;padding:12px 20px;font-size:.95rem}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.badge{
+  font:600 .7rem var(--body-font);letter-spacing:.08em;text-transform:uppercase;
+  border-radius:999px;padding:4px 10px;display:inline-block;white-space:nowrap;
+}
+.badge-free{color:#06281A;background:#7BE3A8}
+.badge-paid{color:#14102A;background:var(--gold)}
+.badge-new{color:#fff;background:var(--brand)}
+.badge-main{color:#fff;background:var(--brand)}
+.badge-safe{color:#06281A;background:#7BE3A8}
+.tag{
+  font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--violet);border:1px solid var(--glass-border);border-radius:999px;
+  padding:4px 10px;display:inline-block;white-space:nowrap;
+}
+/* Glass card — fill + thin light border + inner top highlight. */
+.glass{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);
+  box-shadow:inset 0 1px 0 var(--glass-hi);
+  transition:border-color 150ms,box-shadow 150ms;
+}
+.glass:hover{border-color:rgba(255,255,255,.22)}
+[data-theme="light"] .glass:hover{border-color:rgba(11,11,30,.25)}
+/* Subtle dot pattern, fading at the edges — static decoration. */
+.dots{
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 88%);
+  mask-image:linear-gradient(180deg,#000 0%,transparent 88%);
+}
+[data-theme="light"] .dots{background-image:radial-gradient(rgba(11,11,30,.08) 1px,transparent 1px)}
+/* ================= 3. NAVBAR — floating pill-shaped glass bar ================= */
+.nav-float{
+  position:sticky;top:16px;z-index:60;
+  max-width:1240px;margin:16px auto 0;padding:0 24px;
+}
+.nav-pill{
+  display:flex;align-items:center;gap:14px;
+  padding:10px 12px 10px 18px;border-radius:999px;
+  background:rgba(21,18,58,.82);border:1px solid var(--glass-border);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 40px rgba(0,0,0,.35);
+}
+[data-theme="light"] .nav-pill{background:rgba(255,255,255,.88)}
+.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-logo{height:34px;width:auto;border-radius:6px}
+.brand-micro{
+  font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);line-height:1.3;
+}
+.nav-pill nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nav-pill nav a{
+  padding:10px 11px;border-radius:999px;text-decoration:none;font-weight:500;
+  font-size:.93rem;color:var(--body);white-space:nowrap;
+  transition:color 150ms,background-color 150ms;
+}
+.nav-pill nav a:hover{color:var(--text);background:var(--glass);text-decoration:none}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:4px}
+.header-cta{padding:10px 18px;font-size:.95rem;min-height:44px;border-radius:999px}
+.theme-toggle{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);
+  background:var(--glass);color:var(--text);cursor:pointer;font-size:1.05rem;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  transition:border-color 150ms;
+}
+.theme-toggle:hover{border-color:var(--text)}
+.hamburger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass);color:var(--text);cursor:pointer;font-size:1.25rem;flex:none}
+.mobile-menu{
+  display:none;margin:10px 24px 0;padding:8px 20px 16px;border-radius:20px;
+  background:rgba(21,18,58,.95);border:1px solid var(--glass-border);
+}
+[data-theme="light"] .mobile-menu{background:rgba(255,255,255,.97)}
+.mobile-menu.open{display:block}
+.mobile-menu a{
+  display:block;padding:13px 4px;font:700 1.1rem var(--head);color:var(--text);
+  text-decoration:none;border-bottom:1px solid var(--glass-border);
+}
+.mobile-menu a:last-child{border-bottom:0}
+.mobile-menu a:hover{color:var(--gold-text)}
+@media (max-width:1080px){
+  .nav-pill nav,.header-cta,.brand-micro{display:none}
+  .hamburger{display:inline-flex;align-items:center;justify-content:center}
+  .header-actions{margin-left:auto}
+}
+
+
+/* ================= 4. HERO — split layout, static radial lighting ================= */
+.hero{position:relative;padding:96px 0 120px;overflow:hidden}
+.hero-glow-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.5;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);
+  mask-image:linear-gradient(180deg,#000 0%,transparent 85%);
+}
+.hero .dots{position:absolute;inset:0;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;
+  padding:8px 16px;border-radius:999px;border:1px solid var(--glass-border);
+  background:var(--glass);
+  font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--body);
+}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.hero h1 .u-gold{border-bottom:4px solid var(--gold)}
+.hero .lead{font-size:1.25rem;line-height:1.55;color:var(--text);margin:28px 0 14px;max-width:38ch;font-weight:500}
+.hero .sub{margin:0 0 12px;max-width:56ch}
+.hero .urdu{font-family:var(--urdu);font-size:1.05rem;color:var(--muted);margin:0 0 30px}
+.hero .trust-row{display:flex;align-items:center;gap:14px;margin-top:30px}
+.avatars{display:flex;flex:none}
+.avatars span{
+  width:38px;height:38px;border-radius:50%;border:2px solid var(--bg);
+  display:inline-flex;align-items:center;justify-content:center;margin-left:-9px;
+  color:#fff;font:700 .85rem var(--head);
+}
+.avatars span:first-child{margin-left:0}
+.avatars .av1{background:#5B4BFF}.avatars .av2{background:#B8860B}
+.avatars .av3{background:#0E7490}.avatars .av4{background:#9D2C5C}
+.trust-row p{font-size:.95rem;color:var(--muted)}
+.trust-row p b{color:var(--text)}
+/* Hero visual — gradient border frame, layered depth, static glow. */
+.hero-visual{position:relative}
+.hero-visual::before{
+  content:"";position:absolute;inset:8% 4% -6% 4%;z-index:0;
+  background:radial-gradient(ellipse at center,rgba(91,75,255,.55),rgba(91,75,255,0) 70%);
+  filter:blur(50px);
+}
+.hero-frame{
+  position:relative;z-index:1;border-radius:28px;padding:1px;
+  background:linear-gradient(135deg,var(--violet),var(--gold));
+  box-shadow:var(--shadow);
+}
+.hero-frame img{border-radius:27px;width:100%;height:auto}
+.hero-chip{
+  position:absolute;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:14px;
+  background:rgba(21,18,58,.88);border:1px solid var(--glass-border);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font:600 .88rem var(--head);color:var(--text);box-shadow:0 12px 32px rgba(0,0,0,.4);
+  white-space:nowrap;
+}
+[data-theme="light"] .hero-chip{background:rgba(255,255,255,.92)}
+.hero-chip .chip-ico{font-size:1.05rem}
+.hero-chip.tl{top:22px;left:-14px}
+.hero-chip.br{bottom:22px;right:-14px}
+.hero-chip .gold{color:var(--gold-text)}
+@media (max-width:900px){
+  .hero{padding:64px 0 72px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-chip.tl{left:8px}
+  .hero-chip.br{right:8px}
+}
+/* ================= 5. STATS — wide glass strip, thin dividers ================= */
+.stats-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:28px;
+  box-shadow:inset 0 1px 0 var(--glass-hi);overflow:hidden;
+  list-style:none;margin:0;padding:0;
+}
+.stats-strip li{padding:34px 28px}
+.stats-strip li + li{border-left:1px solid var(--glass-border)}
+.stats-strip .sic{margin-bottom:14px;color:var(--violet)}
+.stats-strip .sic svg{width:26px;height:26px;display:block}
+.stats-strip b{display:block;font:700 2.6rem var(--head);color:var(--text);letter-spacing:-.03em;line-height:1.05}
+.stats-strip b .gold{color:var(--gold-text)}
+.stats-strip span{display:block;margin-top:8px;font-size:.97rem}
+@media (max-width:820px){
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .stats-strip li:nth-child(3){border-left:0}
+  .stats-strip li:nth-child(n+3){border-top:1px solid var(--glass-border)}
+}
+/* ================= 6. LEARN — bento grid (1 large + 4 small tiles) ================= */
+.learn-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.learn-tile{padding:30px 26px;position:relative;overflow:hidden}
+.learn-tile::after{
+  content:"";position:absolute;top:-70px;right:-70px;width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(139,123,255,.22),rgba(139,123,255,0) 70%);
+  pointer-events:none;
+}
+.learn-tile.gold-corner::after{background:radial-gradient(circle,rgba(255,201,60,.20),rgba(255,201,60,0) 70%)}
+.learn-tile .num{
+  font:500 .72rem var(--mono);letter-spacing:.12em;color:var(--gold-text);
+  text-transform:uppercase;display:block;margin-bottom:16px;
+}
+.learn-tile .num.violet{color:var(--violet)}
+.learn-icon{
+  width:64px;height:64px;border-radius:16px;overflow:hidden;margin-bottom:18px;
+  background:var(--bg-alt);border:1px solid var(--glass-border);
+}
+.learn-icon img{width:100%;height:100%;object-fit:cover}
+.learn-tile h3{margin:0 0 8px;font-size:1.45rem}
+.learn-tile p{font-size:.98rem}
+.learn-tile .btn{margin-top:20px}
+.learn-large{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+.learn-large h3{font-size:1.9rem}
+.learn-large p{font-size:1.05rem;max-width:34ch}
+@media (max-width:900px){
+  .learn-bento{grid-template-columns:repeat(2,1fr)}
+  .learn-large{grid-column:span 2;grid-row:span 1}
+}
+@media (max-width:520px){
+  .learn-bento{grid-template-columns:1fr}
+  .learn-large{grid-column:span 1}
+}
+
+
+/* ================= 7. CHANNELS — featured card + 2x2 grid ================= */
+.ch-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:stretch}
+.ch-feature{overflow:hidden;display:flex;flex-direction:column}
+.ch-feature .ch-thumb{height:230px}
+.ch-thumb{
+  position:relative;overflow:hidden;background:var(--bg-alt);
+  display:flex;align-items:center;justify-content:center;
+}
+.ch-thumb img{width:100%;height:100%;object-fit:cover}
+.ch-thumb .play{
+  position:absolute;width:64px;height:64px;border-radius:50%;
+  background:rgba(21,18,58,.72);border:1px solid rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.4rem;
+}
+.ch-thumb .initial{
+  position:absolute;font:700 3.4rem var(--head);color:rgba(255,255,255,.95);
+  letter-spacing:-.03em;
+}
+.ch-body{padding:28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ch-body h3{font-size:1.5rem}
+.ch-body .handle{font:500 .9rem var(--body-font);color:var(--link);margin:0}
+.ch-body p.desc{font-size:.98rem;flex:1}
+.ch-body .meta{font:600 .82rem var(--body-font);letter-spacing:.06em;color:var(--gold-text);text-transform:uppercase}
+.ch-body .btn{align-self:flex-start;margin-top:6px}
+.ch-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ch-mini{overflow:hidden;display:flex;flex-direction:column}
+.ch-mini .ch-thumb{height:104px}
+.ch-mini .ch-thumb .initial{font-size:2.2rem}
+.ch-mini .ch-thumb .play{width:40px;height:40px;font-size:.9rem}
+.ch-mini .ch-body{padding:20px;gap:6px}
+.ch-mini .ch-body h3{font-size:1.2rem}
+.ch-mini .ch-body p.desc{font-size:.92rem}
+.ch-mini .ch-body .meta{font-size:.78rem}
+.ch-mini .tag{align-self:flex-start}
+.channels-note{font-size:.9rem;color:var(--muted);margin:22px 0 0}
+@media (max-width:900px){
+  .ch-layout{grid-template-columns:1fr}
+  .ch-grid2{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.ch-grid2{grid-template-columns:1fr}}
+/* ================= 8. TOOLS — filter chips + cards ================= */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.chip{
+  min-height:44px;padding:10px 20px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--glass-border);background:var(--glass);color:var(--body);
+  font:600 .92rem var(--body-font);
+  transition:background-color 150ms,color 150ms,border-color 150ms;
+}
+.chip:hover{border-color:var(--text);color:var(--text)}
+.chip.active{background:var(--gold);border-color:var(--gold);color:#14102A}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tool{padding:28px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.tool::after{
+  content:"";position:absolute;top:-60px;right:-60px;width:150px;height:150px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(91,75,255,.20),rgba(91,75,255,0) 70%);
+  pointer-events:none;
+}
+.tool .tic{
+  width:56px;height:56px;border-radius:14px;overflow:hidden;margin-bottom:16px;
+  background:var(--bg-alt);border:1px solid var(--glass-border);flex:none;
+}
+.tool .tic img{width:100%;height:100%;object-fit:cover}
+.tool h3{font-size:1.25rem;margin:0 0 4px}
+.tool .what{color:var(--gold-text);font:600 .78rem var(--body-font);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.tool p{margin:0 0 18px;font-size:.97rem;flex:1}
+.tool .fine{font-size:.9rem;color:var(--muted);margin:0}
+.tool .arrow-link{
+  font:700 .98rem var(--head);color:var(--gold-text);display:inline-flex;align-items:center;gap:6px;
+}
+.tool .arrow-link:hover{color:var(--gold-2)}
+.tool .btn{align-self:flex-start}
+.tool[hidden]{display:none}
+.price{font:700 1.5rem var(--head);color:var(--text);margin:0 0 4px}
+.price small{font:600 .9rem var(--body-font);color:var(--muted)}
+@media (max-width:900px){.tools-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tools-grid{grid-template-columns:1fr}}
+/* ================= 9. APK DOWNLOADS — app-store style rows ================= */
+.apk-head{display:flex;gap:24px;align-items:center;justify-content:space-between}
+.apk-ill{width:132px;height:132px;flex:none;border-radius:20px;overflow:hidden;border:1px solid var(--glass-border);background:var(--bg-alt);box-shadow:var(--shadow)}
+.apk-ill img{width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){.apk-ill{display:none}}
+.apk-list{display:flex;flex-direction:column;gap:16px}
+.apk-row{display:flex;align-items:center;gap:20px;padding:24px 28px;flex-wrap:wrap}
+.apk-icon{
+  width:72px;height:72px;flex:none;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font:700 2rem var(--head);color:#14102A;background:linear-gradient(135deg,var(--gold),var(--gold-2));
+}
+.apk-icon.calc{background:var(--brand);color:#fff}
+.apk-info{flex:1;min-width:220px}
+.apk-info h3{font-size:1.35rem;margin:0 0 4px}
+.apk-info .spec{font-size:.95rem;color:var(--muted);margin:0 0 8px}
+.apk-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ver-pill{
+  font:600 .75rem var(--body-font);letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--glass-border);border-radius:999px;padding:4px 10px;color:var(--body);
+}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.95rem}
+.apk-row .btn{flex:none}
+.apk-safety{font-size:.9rem;color:var(--muted);margin:20px 0 0}
+/* ================= 10. GIVEAWAY — split banner ================= */
+.giveaway-banner{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  padding:48px;border-radius:28px;box-shadow:var(--shadow);
+}
+@media (max-width:820px){.giveaway-banner{grid-template-columns:1fr;padding:28px 24px;gap:28px}}
+.giveaway-banner .prize{border-radius:20px;border:1px solid var(--glass-border);overflow:hidden}
+.giveaway-banner .prize img{width:100%;height:100%;object-fit:cover}
+.giveaway-banner h2{margin:0 0 14px}
+.giveaway-banner .lede{margin:0 0 24px}
+.giveaway-steps{margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.giveaway-steps li{display:flex;gap:16px;align-items:flex-start;font-size:1rem}
+.giveaway-steps .step-num{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  background:var(--brand);color:#fff;
+  font:600 .85rem var(--mono);display:inline-flex;align-items:center;justify-content:center;
+}
+.giveaway-steps li b{color:var(--text)}
+.giveaway-close{font-size:.92rem;color:var(--muted);margin:18px 0 0}
+/* ================= 11. SOCIAL PROOF — community preview + fact cards ================= */
+.proof-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+@media (max-width:820px){.proof-grid{grid-template-columns:1fr}}
+.proof-preview{overflow:hidden;position:relative}
+.proof-preview img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.proof-preview .illus-tag{
+  position:absolute;top:16px;left:16px;
+  font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(21,18,58,.85);border:1px solid var(--glass-border);
+  color:var(--body);border-radius:999px;padding:6px 12px;
+}
+.proof-facts{display:flex;flex-direction:column;gap:16px}
+.proof-fact{padding:26px 26px;flex:1}
+.proof-fact b{display:block;font:700 2.1rem var(--head);color:var(--text);letter-spacing:-.03em;line-height:1.1}
+.proof-fact b .gold{color:var(--gold-text)}
+.proof-fact span{display:block;margin-top:6px;font-size:.97rem}
+.proof-cta{margin-top:28px}
+.proof-note{font-size:.9rem;color:var(--muted);margin:20px 0 0}
+/* ================= 12. CTA BAND ================= */
+.cta-band{
+  border-radius:28px;padding:72px 48px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#2A1F8F 0%,#5B4BFF 55%,#8B5CF6 100%);
+  border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow);
+}
+.cta-band::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 80% 0%,rgba(255,201,60,.28),rgba(255,201,60,0) 55%);
+}
+.cta-band h2{position:relative;color:#fff;font-size:clamp(2.4rem,5vw,3.4rem)}
+.cta-band p{position:relative;color:rgba(255,255,255,.85);margin:16px auto 30px;max-width:52ch;font-size:1.1rem}
+.cta-band .cta-row{position:relative;justify-content:center}
+.cta-band .btn-glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.cta-band .btn-glass:hover{border-color:#fff}
+@media (max-width:640px){.cta-band{padding:56px 24px}}
+/* ================= 13. CONTACT — two columns ================= */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.contact-info h3{font-size:1.5rem;margin:0 0 10px}
+.contact-info p{margin:0 0 22px}
+.social-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.social-list a{
+  display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;
+  background:var(--glass);border:1px solid var(--glass-border);color:var(--text);
+  font:600 1rem var(--head);text-decoration:none;
+  transition:border-color 150ms,background-color 150ms;
+}
+.social-list a:hover{border-color:var(--violet);text-decoration:none}
+.social-list .sic{color:var(--violet);display:inline-flex;flex:none}
+.social-list .sic svg{width:22px;height:22px;display:block}
+.social-list small{display:block;font:400 .85rem var(--body-font);color:var(--muted)}
+.email-line{margin-top:22px;font-size:1.02rem}
+.email-line a{color:var(--link);font-weight:600;word-break:break-all}
+.about-mini{padding:26px 24px;margin-top:28px}
+.about-mini h3{margin:0 0 10px}
+.about-mini p{font-size:.98rem}
+.about-mini p + p{margin-top:12px}
+.text-link{color:var(--link);font-weight:600}
+.contact-form{padding:30px 28px}
+.contact-form label{display:block;font-weight:600;font-size:.95rem;color:var(--text);margin:0 0 6px}
+.contact-form input,.contact-form textarea{
+  width:100%;padding:14px 16px;margin:0 0 16px;border-radius:14px;
+  border:1px solid var(--glass-border);background:var(--bg);color:var(--text);
+  font:400 1rem var(--body-font);min-height:52px;
+}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted)}
+.form-note{font-size:.88rem;color:var(--muted);margin:12px 0 0}
+/* ================= 14. LATEST VIDEO — LAST section, before the footer ================= */
+.video-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:start}
+@media (max-width:900px){.video-layout{grid-template-columns:1fr;gap:28px}}
+.player-frame{
+  position:relative;border-radius:24px;padding:10px;
+  background:linear-gradient(135deg,var(--violet),var(--gold));
+  box-shadow:var(--shadow);
+}
+.player-frame .frame-bg{
+  position:absolute;inset:10px;border-radius:14px;overflow:hidden;pointer-events:none;
+}
+.player-frame .frame-bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.player-frame .browser-bar{
+  position:relative;display:flex;align-items:center;gap:8px;
+  padding:10px 14px;background:rgba(8,6,22,.9);border-radius:14px 14px 0 0;
+  font:500 .78rem var(--mono);color:var(--muted);letter-spacing:.04em;
+  white-space:nowrap;overflow:hidden;
+}
+.player-frame .browser-bar .b-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.player-frame .browser-bar .b-dot.r{background:#FF5F57}.player-frame .browser-bar .b-dot.y{background:#FEBC2E}.player-frame .browser-bar .b-dot.g{background:#28C840}
+.player-frame .latest-embed{position:relative;aspect-ratio:16/9;background:#000}
+.player-frame .latest-embed iframe{width:100%;height:100%;border:0;display:block}
+.video-side h3{font-size:1.6rem;margin:0 0 10px}
+.video-meta{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.video-side p{margin:0 0 20px}
+.takeaways{margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.takeaways li{padding-left:30px;position:relative;font-size:.98rem}
+.takeaways li::before{
+  content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
+  background:var(--success);color:#06281A;font-size:.8rem;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+/* ================= 15. FOOTER (4 columns) + STICKY WHATSAPP ================= */
+.footer-top{
+  border-top:1px solid var(--glass-border);position:relative;padding:64px 0 40px;
+}
+.footer-top::before{
+  content:"";position:absolute;top:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--violet),var(--gold),transparent);
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
+.footer-col img{height:34px;width:auto;border-radius:6px;margin-bottom:16px}
+.footer-col h4{
+  font:600 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold-text);margin:0 0 16px;
+}
+.footer-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-col a{color:var(--body);text-decoration:none;font-size:.97rem}
+.footer-col a:hover{color:var(--text);text-decoration:underline}
+.footer-col p{font-size:.97rem}
+.footer-bottom{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  padding:22px 0 34px;border-top:1px solid var(--glass-border);
+  color:var(--muted);font-size:.92rem;
+}
+.sticky-wa{
+  position:fixed;right:18px;bottom:18px;z-index:55;
+  display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 20px;
+  border-radius:999px;background:#25D366;color:#06281A;font:700 .98rem var(--head);
+  text-decoration:none;box-shadow:0 8px 24px rgba(2,2,20,.35);
+  transition:background-color 150ms;
+}
+.sticky-wa:hover{background:#4BE07F;text-decoration:none}
+@media (max-width:560px){.sticky-wa span{display:none}.sticky-wa{padding:12px 16px;font-size:1.3rem}}
+
+</style>
+<!-- Subpage-only CSS: article/legal page layout (uses v4 tokens/classes). -->
+<style>
+.page-hero{padding:96px 0 8px}
+.page-hero .wrap{max-width:820px}
+.page-hero h1{font-size:clamp(2.6rem,5.5vw,3.8rem);margin:0 0 16px}
+.page-hero .lede{font-size:1.15rem;color:var(--text);max-width:60ch}
+.article{padding:56px 0 96px}
+.article .wrap{max-width:820px}
+.article h2{font-size:1.9rem;margin:44px 0 12px}
+.article h3{font-size:1.35rem;margin:32px 0 10px}
+.article p{margin:0 0 18px}
+.article ul,.article ol{margin:0 0 18px;padding-left:22px}
+.article li{margin-bottom:10px}
+.article .byline{color:var(--muted);font-size:.95rem;margin:0 0 8px}
+.article .crumb{font:500 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.article .crumb a{color:var(--link)}
+.article .callout{padding:22px 24px;margin:28px 0}
+.article .callout p:last-child{margin-bottom:0}
+.article .related{margin-top:56px;padding:28px}
+.article .related h3{margin:0 0 14px}
+.article .related ul{margin:0;padding:0;list-style:none}
+.article .related li{margin-bottom:10px}
+@media (max-width:820px){.page-hero{padding:64px 0 4px}.article{padding:40px 0 72px}}
+</style>
+</head>
+<body>
+<!-- ================= NAVBAR — floating pill-shaped glass bar ================= -->
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <img class="brand-logo" src="/assets/durrani-logo.png" alt="DURRANI Official Logo" width="1091" height="350" fetchpriority="high">
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#learn">Learn</a>
+      <a href="/#channels">Channels</a>
+      <a href="/#latest-video">Latest Video</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#apk">APK Downloads</a>
+      <a href="/#giveaway">Giveaway</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <a class="btn header-cta" href="https://whatsapp.com/channel/0029VbEniug4SpkCXJriUZ0P" target="_blank" rel="noopener">Join WhatsApp</a>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <!-- Mobile menu: simple show/hide panel, no motion. -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/#learn">Learn</a>
+    <a href="/#channels">Channels</a>
+    <a href="/#latest-video">Latest Video</a>
+    <a href="/#tools">Tools</a>
+    <a href="/#apk">APK Downloads</a>
+    <a href="/#giveaway">Giveaway</a>
+    <a href="/#contact">Contact</a>
+    <a href="https://whatsapp.com/channel/0029VbEniug4SpkCXJriUZ0P" target="_blank" rel="noopener">Join WhatsApp ↗</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Terms of Use</span>
+    <h1>Terms of Use</h1>
+    <p class="lede">The plain-words rules for using fileflip.lol — the free tools, the APK downloads, the giveaway and the content on this site.</p>
+  </div>
+</section>
+<section class="article">
+  <div class="wrap">
+    <p class="byline">Last updated: 8 December 2026</p>
+    <p class="crumb"><a href="/">Home</a> / Terms of Use</p>
+
+    <h2>1. About this website</h2>
+    <p>fileflip.lol is the personal-brand website of Tehseen Durrani, a creator from Pakistan. The site is built around one idea: Learn AI. Earn Online. Build Your Brand.</p>
+    <p>It brings together simple lessons on AI tools and online income, free tools he built, his YouTube channels, and APK downloads. By using this website, you agree to these terms. If you do not agree, please do not use the site.</p>
+
+    <h2>2. Free tools</h2>
+    <p>The tools on this site — Durrani Edit, the Urdu Voice Calculator, the Instagram Auto DM Bot page, Dart and D Calculator — are provided free of charge, "as-is", with no warranties of any kind. Features may change, improve or be removed at any time.</p>
+    <p>The tools run in your browser, and your work stays on your own device. The Urdu Voice Calculator saves your sheets in your own browser's local storage, and its PDF export is a file you download yourself. Keeping a backup of your sheets is your responsibility — if you clear your browser data, your saved sheets are gone.</p>
+    <p>The tools are for learning and everyday use. They are not a substitute for professional software or professional advice.</p>
+
+    <h2>3. APK downloads</h2>
+    <p>This site offers Android APK downloads: the Durrani Edit APK (0.3 MB, version 1.0, Android 7.0 and above) and the D Calculator APK (34 KB, coming soon). You install them at your own risk.</p>
+    <p>Because these apps are not on the Google Play Store, your phone will ask you to allow "Install unknown apps" before installing. That is normal for apps installed from outside the Play Store. Only download the APKs from fileflip.lol, and check the file before installing it.</p>
+    <p>If an APK does not work on your phone, or causes a problem, uninstall it. Tehseen is not responsible for problems caused by installing an APK on your device.</p>
+
+    <h2>4. Giveaway</h2>
+    <p>The giveaway running on this site is "Win a free AI course". Entry is free. Entries close on 12 December 2026.</p>
+    <p>One winner will be picked at random. The winner will be announced on the YouTube channel <a href="https://www.youtube.com/@Tehseen_Durrani.1" target="_blank" rel="noopener">@Tehseen_Durrani.1</a> and on the <a href="https://whatsapp.com/channel/0029VbEniug4SpkCXJriUZ0P" target="_blank" rel="noopener">WhatsApp channel</a>.</p>
+    <p>The prize is a free AI course — the step-by-step AI tools Tehseen uses daily. There is no cash alternative and no sponsor involved.</p>
+
+    <h2>5. Content and ownership</h2>
+    <p>All original text, videos, images and tools on this site belong to Tehseen Durrani, unless stated otherwise. YouTube embeds belong to YouTube and to their creators, and they are governed by YouTube's own terms.</p>
+    <p>Do not copy, re-upload or republish his content without permission. You are welcome to share links to his pages and videos.</p>
+
+    <h2>6. Acceptable use</h2>
+    <p>Use the tools and the site fairly. Do not try to break the site, overload it, or access anything you were not given access to. Do not use the contact form for spam, advertising or anything unlawful.</p>
+    <p>Do not use anything on this site to mislead people, for example by presenting his content or his tools as your own.</p>
+
+    <h2>7. Liability</h2>
+    <p>The tools and lessons on this site are for learning. There is no guarantee of results, and no guarantee of income — nothing on this site promises that you will earn money.</p>
+    <p>Tehseen is not liable for data lost from your browser storage, for problems caused by installing an APK, or for any loss that comes from using the tools or following the lessons on this site. Use them at your own judgement.</p>
+
+    <h2>8. Changes and contact</h2>
+    <p>These terms may be updated from time to time. The date at the top of this page shows when they were last updated. If you keep using the site after a change, that means you accept the updated terms.</p>
+    <p>Questions about these terms can be sent to <a href="mailto:tehseendurraniofficial@gmail.com">tehseendurraniofficial@gmail.com</a>, or through the <a href="/#contact">contact section</a> on the home page.</p>
+
+    <div class="glass callout">
+      <p><strong>Related pages:</strong> read the <a href="/privacy-policy/">Privacy Policy</a> to see what data this site collects and how advertising cookies work, or <a href="/#contact">get in touch</a> with Tehseen.</p>
+    </div>
+
+    <div class="glass related">
+      <h3>More on fileflip.lol</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a> — what data this site collects</li>
+        <li><a href="/learn/ai-basics/">Learn AI Basics</a> — start from zero</li>
+        <li><a href="/durrani-edit/download.html">Download Durrani Edit APK</a> — free, 0.3 MB</li>
+        <li><a href="/voice-calculator/">Urdu Voice Calculator</a> — free tool</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER — 4 columns ================= -->
+<footer>
+  <div class="footer-top">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="/assets/durrani-logo.png" alt="DURRANI Official Logo" width="1091" height="350" loading="lazy">
+          <p>Learn AI. Earn Online. Build Your Brand. — simple lessons on AI tools, income skills and digital growth, from Pakistan.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="/#learn">Learn</a></li>
+            <li><a href="/#channels">Channels</a></li>
+            <li><a href="/#latest-video">Latest Video</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/#tools">Free Tools</a></li>
+            <li><a href="/#apk">APK Downloads</a></li>
+            <li><a href="/#giveaway">Giveaway</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow</h4>
+          <ul>
+            <li><a href="https://www.youtube.com/@Tehseen_Durrani.1" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.instagram.com/tehseendurraniofficial" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/people/Tehseen-Durrani/61594322856912/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://whatsapp.com/channel/0029VbEniug4SpkCXJriUZ0P" target="_blank" rel="noopener">WhatsApp Channel</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Tehseen Durrani</span>
+      <span>Made with care by Tehseen</span>
+      <a href="#hero">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky WhatsApp join button (always visible). -->
+<a class="sticky-wa" href="https://whatsapp.com/channel/0029VbEniug4SpkCXJriUZ0P" target="_blank" rel="noopener" aria-label="Join the WhatsApp channel">💬 <span>Join WhatsApp</span></a>
+
+
+<script>
+/* VANILLA JS — theme toggle + mobile menu only (subpage version of the v4 script). */
+(function(){
+"use strict";
+var root = document.documentElement, toggle = document.getElementById("themeToggle");
+var saved = null;
+try { saved = localStorage.getItem("ff-theme"); } catch (e) {}
+if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+function paintToggle(){ toggle.textContent = root.getAttribute("data-theme") === "light" ? "\u{1F319}" : "\u2600\uFE0F"; }
+paintToggle();
+toggle.addEventListener("click", function(){
+  var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("ff-theme", next); } catch (e) {}
+  paintToggle();
+});
+var menu = document.getElementById("mobileMenu"),
+    openBtn = document.getElementById("menuOpen");
+function setMenu(open){
+  menu.classList.toggle("open", open);
+  openBtn.setAttribute("aria-expanded", String(open));
+  openBtn.textContent = open ? "\u2715" : "\u2630";
+  document.body.style.overflow = open ? "hidden" : "";
+}
+openBtn.addEventListener("click", function(){ setMenu(!menu.classList.contains("open")); });
+menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+})();
+</script>
+</body>
+</html>

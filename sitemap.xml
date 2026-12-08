@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- fileflip.lol sitemap — updated 2026-12-08 for AdSense Phase 1.
+     New in this version: /durrani-edit/, /durrani-edit/download.html,
+     /privacy-policy/, /terms/, and the four /learn/ article pages.
+     Deploy to: sitemap.xml (repo root). robots.txt already points here. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://fileflip.lol/</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://fileflip.lol/about</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://fileflip.lol/contact</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://fileflip.lol/voice-calculator/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/about</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/contact</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/voice-calculator/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/durrani-edit/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/durrani-edit/download.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/privacy-policy/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/terms/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/learn/ai-basics/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/learn/ai-tools/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/learn/online-income/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://fileflip.lol/learn/personal-branding/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
