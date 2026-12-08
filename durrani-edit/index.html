@@ -109,6 +109,7 @@ input[type=range]{accent-color:var(--accent)}
 .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
 .seg button{flex:1;border:none;background:transparent;padding:9px 4px;border-radius:8px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--muted)}
 .seg button.active{background:var(--panel);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
 .preset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .preset{aspect-ratio:1;border-radius:11px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;padding:0}
 .preset span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.68);color:#fff;font-size:10px;font-weight:800;padding:5px 2px;text-align:center}
@@ -183,7 +184,7 @@ input[type=range]{accent-color:var(--accent)}
 .ruler{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted2);padding:0 2px 6px 72px}
 .track{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .track-label{width:64px;flex-shrink:0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.track-lane{flex:1;height:38px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;position:relative;overflow:hidden}
+.track-lane{flex:1;height:38px;cursor:pointer;touch-action:manipulation;background:var(--panel2);border:1px solid var(--line);border-radius:9px;position:relative;overflow:hidden}
 .clip{position:absolute;top:4px;bottom:4px;border-radius:6px;padding:6px 8px;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
 .clip.video{background:#ff4d2e;color:#fff;left:0;right:0}
 .clip.textc{background:#ffb020;color:#231a00}
@@ -452,11 +453,11 @@ input[type=file]{display:none}
   .logo b{font-size:14px}
   .logo span{display:none}
   .proj-input{display:none}
-  #undoBtn,#saveBtn{display:none}
+  #undoBtn{display:none} /* Save Draft stays visible: it really saves (de-draft-v1). Undo has no implementation yet, so it stays hidden rather than faking it. */
   .btn-export{padding:8px 13px;font-size:12px;white-space:nowrap}
 /* tool */
   .preview-col{order:1;flex:0 0 auto;flex-direction:column;align-items:center;gap:6px;padding:8px 12px 7px;background:#08090c}
-  .frame-outer{width:min(168px,46vw);flex-shrink:0}
+  .frame-outer{width:min(188px,50vw);flex-shrink:0}
   .frame-head{margin-bottom:4px}
   .frame-head span{font-size:9px;letter-spacing:.05em}
   .badge{font-size:9px;padding:3px 6px}
@@ -465,12 +466,19 @@ input[type=file]{display:none}
   .play-btn{width:36px;height:36px;font-size:13px}
   .time{font-size:11px}
   .seek{min-width:36px}
+  input[type=range]{min-height:44px}
+  .cat-pill{padding:10px 12px;min-height:44px}
+  .seg button{padding:12px 4px;min-height:44px}
+  .sfx-card .add{width:44px;height:44px}
+  .char-card .try{width:44px;height:44px}
+  .text-item button{width:44px;height:44px}
+  #sheetClose{width:44px;height:44px}
   .transport-sub{display:none}
   .hint{display:none}
 
   /* 2) TOOLS ROW — CapCut toolbar: below the preview, horizontal scroll */
   .tabs{order:2;flex:0 0 auto;padding:8px 8px;background:var(--panel);border-top:1px solid var(--line);gap:4px}
-  .tab{border:none;background:transparent;color:var(--muted);padding:9px 11px;border-radius:9px;font-size:11.5px;min-height:38px}
+  .tab{border:none;background:transparent;color:var(--muted);padding:9px 11px;border-radius:9px;font-size:11.5px;min-height:44px}
   .tab.active{background:var(--panel3);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
   /* 3) TIMELINE — below the tools, compact tracks */
   .timeline-wrap{order:3;flex:0 0 auto;padding:7px 10px 9px;max-height:none;overflow:visible}
@@ -479,14 +487,14 @@ input[type=file]{display:none}
   .tl-head span{font-size:11px}
   .tl-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .tl-tools::-webkit-scrollbar{display:none}
-  .tl-btn{flex:0 0 auto;padding:6px 9px;font-size:11px;min-height:32px}
+  .tl-btn{flex:0 0 auto;padding:8px 12px;font-size:11px;min-height:44px}
   .tl-scroll{padding-bottom:2px}
   .track-lane{height:30px}
   .track{margin-bottom:4px}
   .clip{font-size:10px;padding:4px 6px}
   .ruler{padding-bottom:4px}
 /* tool */
-  .panels{position:absolute;left:0;right:0;bottom:0;z-index:60;height:min(40dvh,430px);display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.5);padding:0 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(106%);transition:transform .28s ease;pointer-events:none}
+  .panels{position:absolute;left:0;right:0;bottom:0;z-index:60;height:min(46dvh,480px);display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.5);padding:0 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(106%);transition:transform .28s ease;pointer-events:none}
   .app.sheet-open .panels{transform:translateY(0);pointer-events:auto}
 /* tool */
   .app.sheet-open .timeline-wrap{visibility:hidden;pointer-events:none}
@@ -497,6 +505,13 @@ input[type=file]{display:none}
   #sheetClose{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:14px;font-weight:800;cursor:pointer;display:grid;place-items:center}
   .panels .panel.active{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:4px}
   .footer-note{display:none}
+}
+@media(max-width:480px){
+  .grid2{grid-template-columns:1fr}
+  .hv-grid{grid-template-columns:repeat(3,1fr)}
+  .voice-presets{grid-template-columns:repeat(3,1fr)!important}
+  .cap-grid{grid-template-columns:repeat(2,1fr)}
+  .frame-outer{width:min(188px,54vw)}
 }
 /* ============ CAPCUT-STYLE OVERVIEW — Home / Templates / AI Lab / Projects / Inbox / Me ============
    After the intro, this Home overview opens first (just like CapCut), with the editor inside it.
@@ -573,9 +588,8 @@ input[type=file]{display:none}
 }
 /* INTRO SPLASH — animated black D logo intro
    plays full-screen, then fades out on its own and the editor opens. Skip / Sound buttons included. */
-#introSplash{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .65s ease}
+#introSplash{position:fixed;inset:0;z-index:9999;background:#f4f4f5;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .65s ease}
 #introSplash.intro-done{opacity:0;pointer-events:none}
-#introSplash{background:#f4f4f5}
 .intro-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
 .intro-ring{position:absolute;width:230px;height:230px;border-radius:50%;border:2px solid rgba(0,0,0,.08);animation:introRing 2.8s ease-out both}
 .intro-ring::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(0,0,0,.14);animation:introSpin 7s linear infinite}
@@ -642,24 +656,24 @@ input[type=file]{display:none}
       <div class="gs-row">
         <button type="button" class="gs-card hero" data-action="newvideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><b>New video</b><small>Import a video or photo to start editing</small></button>
         <button type="button" class="gs-card" data-action="editphoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><b>Edit photo</b><small>Add text, filters and effects to a photo</small></button>
-        <button type="button" class="gs-card" data-open-tab="autotools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg><b>AutoCut</b><small>Smart edits in one tap</small></button>
-        <button type="button" class="gs-card" data-open-tab="enhance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M2 9h20"/></svg><b>Retouch</b><small>Quality enhance and beauty retouch</small></button>
+        <button type="button" class="gs-card" data-open-tab="trim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg><b>Trim &amp; Split</b><small>Cut silences with Trim + Split</small></button>
+        <button type="button" class="gs-card" data-open-tab="enhance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M2 9h20"/></svg><b>Retouch</b><small>Sharpen, clarity and colour grade</small></button>
       </div>
       <h2 class="hv-h">Tools <button type="button" data-action="alltools">All tools ›</button></h2>
       <div class="hv-grid" id="hvToolGrid">
-        <button type="button" class="hv-tool ai" data-open-tab="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg><span>AI generator</span><i class="tag">AI</i></button>
+        <button type="button" class="hv-tool" data-open-tab="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg><span>Script → Video</span></button>
         <button type="button" class="hv-tool" data-open-tab="adjust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/></svg><span>Photo tools</span></button>
-        <button type="button" class="hv-tool" data-open-tab="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Shoot and record</span></button>
-        <button type="button" class="hv-tool ai" data-open-tab="enhance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.21 1.21 0 0 0 1.72 0L21.64 5.36a1.21 1.21 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4M3 8h4M19 16v4M17 18h4"/></svg><span>Auto enhance</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool" data-open-tab="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Cover maker</span></button>
+        <button type="button" class="hv-tool" data-open-tab="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Voiceover</span></button>
+        <button type="button" class="hv-tool" data-open-tab="enhance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.21 1.21 0 0 0 1.72 0L21.64 5.36a1.21 1.21 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4M3 8h4M19 16v4M17 18h4"/></svg><span>Enhance quality</span></button>
+        <button type="button" class="hv-tool" data-open-tab="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Text &amp; titles</span></button>
         <button type="button" class="hv-tool ai" data-open-tab="captions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M13 11h4M7 15h2M13 15h4"/></svg><span>Auto captions</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="chroma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>Remove background</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="filters5000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg><span>AI photo editor</span><i class="tag">AI</i></button>
+        <button type="button" class="hv-tool" data-open-tab="chroma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>Chroma-key BG remove</span></button>
+        <button type="button" class="hv-tool" data-open-tab="filters5000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg><span>Filters — 7000</span></button>
         <button type="button" class="hv-tool" data-open-page="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Space</span></button>
         <button type="button" class="hv-tool" data-open-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg><span>Marketing tools</span></button>
         <button type="button" class="hv-tool" data-open-tab="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>Record</span></button>
-        <button type="button" class="hv-tool ai" data-open-tab="voicechanger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Avatar tools</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Generate media</span><i class="tag">AI</i></button>
+        <button type="button" class="hv-tool" data-open-tab="voicechanger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Voice changer</span></button>
+        <button type="button" class="hv-tool" data-open-tab="sfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Sound effects</span></button>
         <button type="button" class="hv-tool" data-action="desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Desktop editor</span></button>
         <button type="button" class="hv-tool" data-action="alltools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span></button>
         <button type="button" class="hv-tool" data-open-tab="crop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg><span>Crop &amp; rotate</span></button>
@@ -691,21 +705,20 @@ input[type=file]{display:none}
     <!-- AI LAB -->
     <section class="hv-page" data-page="ailab">
       <h2 class="hv-h">AI Lab</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.55">All smart tools in one place — tap one and the editor opens directly on that tool.</p>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.55">All smart tools in one place — tap one and the editor opens directly on that tool. Some tools use on-device templates, not a cloud AI — each tool says how it works.</p>
       <div class="hv-grid">
         <button type="button" class="hv-tool ai" data-open-tab="captions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M13 11h4M7 15h2M13 15h4"/></svg><span>Auto captions</span><i class="tag">AI</i></button>
         <button type="button" class="hv-tool ai" data-open-tab="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6M9 17h6"/></svg><span>Script → Video</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="autotools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 13h.01M15 13h.01M9.5 17h5"/></svg><span>AutoCut</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="chroma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>Remove background</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="enhance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M2 9h20"/></svg><span>Auto enhance</span><i class="tag">AI</i></button>
+        <button type="button" class="hv-tool" data-open-tab="chroma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>Chroma-key BG remove</span></button>
+        <button type="button" class="hv-tool" data-open-tab="enhance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M2 9h20"/></svg><span>Enhance quality</span></button>
         <button type="button" class="hv-tool ai" data-open-tab="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>AI voiceover</span><i class="tag">AI</i></button>
         <button type="button" class="hv-tool ai" data-open-tab="voicechanger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Voice changer</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="filters5000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>AI filters — 7000</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="aistudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>AI script writer</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="aistudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M18.4 5.6a9 9 0 1 1-12.8 0"/></svg><span>Hook maker</span><i class="tag">AI</i></button>
+        <button type="button" class="hv-tool" data-open-tab="filters5000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filters — 7000</span></button>
+        <button type="button" class="hv-tool" data-open-tab="aistudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Script writer</span></button>
+        <button type="button" class="hv-tool" data-open-tab="aistudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M18.4 5.6a9 9 0 1 1-12.8 0"/></svg><span>Hook maker</span></button>
         <button type="button" class="hv-tool ai" data-open-tab="aistudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Audio translator</span><i class="tag">AI</i></button>
         <button type="button" class="hv-tool ai" data-open-tab="aistudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span>AI image generator</span><i class="tag">AI</i></button>
-        <button type="button" class="hv-tool ai" data-open-tab="aistudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M9 21h12V9"/></svg><span>Replicate look</span><i class="tag">AI</i></button>
+        <button type="button" class="hv-tool" data-open-tab="aistudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M9 21h12V9"/></svg><span>Replicate look</span></button>
         <button type="button" class="hv-tool ai" data-open-tab="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>3,600 voice characters</span><i class="tag">AI</i></button>
       </div>
     </section>
@@ -727,13 +740,13 @@ input[type=file]{display:none}
       <h2 class="hv-h">Inbox</h2>
       <div class="inbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg><div><b>7000 filters + 316 sound effects</b><p>7,000 picture-preview filters are ready in Filters, and 316 free sound effects in SFX — auto SFX on transitions included.</p></div></div>
       <div class="inbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M13 11h4M7 15h2M13 15h4"/></svg><div><b>Tip — hook in the first 3 seconds</b><p>Make the first line large and bold. In Captions, the Hormozi or Karaoke word-highlight styles hold attention best.</p></div></div>
-      <div class="inbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><div><b>Export reminder</b><p>Export renders as WebM in your browser. Audio (music / SFX / voiceover) is not recorded in the export — see the note in the relevant panel.</p></div></div>
+      <div class="inbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><div><b>Export reminder</b><p>Export renders as WebM / MP4 in your browser, with audio — video sound, music, SFX and imported voiceover are all recorded into the file. Browser text-to-speech voiceover is the only exception (it cannot be captured).</p></div></div>
     </section>
 
     <!-- ME -->
     <section class="hv-page" data-page="me">
       <h2 class="hv-h">Me</h2>
-      <div class="me-card"><img src="__DE_IMG_A__" alt="Durrani Edit logo"/><div><b>Durrani Edit</b><small>Short video editor — web version<br/>9:16 • 1:1 • 16:9 • WebM export</small></div></div>
+      <div class="me-card"><img src="__DE_IMG_A__" alt="Durrani Edit logo"/><div><b>Durrani Edit</b><small>Short video editor — web version<br/>9:16 • 1:1 • 16:9 • WebM / MP4 export with audio</small></div></div>
       <button type="button" class="me-row" data-open-page="projects">My projects <span>›</span></button>
       <button type="button" class="me-row" data-open-page="templates">Templates <span>›</span></button>
       <button type="button" class="me-row" data-open-page="ailab">AI Lab <span>›</span></button>
@@ -1146,7 +1159,7 @@ input[type=file]{display:none}
           <div class="divider"></div>
           <div class="toggle-row"><span>Reverse playback (visual)</span><div class="switch" id="reverseToggle"></div></div>
           <div class="toggle-row"><span>Loop clip</span><div class="switch on" id="loopToggle"></div></div>
-          <div class="toggle-row"><span>Freeze at end frame</span><div class="switch" id="freezeToggle"></div></div>
+          <div class="toggle-row"><span>Freeze preview frame</span><div class="switch" id="freezeToggle"></div></div>
         </div>
 
         <!-- AUDIO -->
@@ -1167,7 +1180,7 @@ input[type=file]{display:none}
           <div class="toggle-row"><span>Noise Removal ON</span><div class="switch" id="nrToggle"></div></div>
           <div class="field"><label>Strength <output id="nrOut">60%</output></label><input type="range" id="nrRange" min="0" max="100" value="60"/></div>
           <p class="tts-status" id="nrStatus">Off — original audio.</p>
-          <p class="desc">It cleans the sound while the media plays in the app. Like all audio in this tool, the WebM export does not carry an audio track — screen-record the playing preview if you need the cleaned sound in a file.</p>
+          <p class="desc">It cleans the sound while the media plays in the app. When Noise Removal is ON, the cleaned sound is also what gets recorded into the export.</p>
         </div>
 
         <!-- VOICEOVER TTS -->
@@ -1226,9 +1239,11 @@ input[type=file]{display:none}
           <div class="divider"></div>
           <div class="sec-title">⚡ ElevenLabs — Real AI Voices (Free Key)</div>
           <div class="el-box">
-            <p class="desc" style="margin-bottom:10px">Real ElevenLabs AI voices — paste your <b>free ElevenLabs API key</b>, and the tool loads their voice library (Adam, Rachel, Antoni, Elli and other free-tier voices) and speaks your script in them. Your key goes only from your browser to ElevenLabs and is never saved.</p>
+            <p class="desc" style="margin-bottom:10px">Real ElevenLabs AI voices — paste your <b>free ElevenLabs API key</b>, and the tool loads their voice library (Adam, Rachel, Antoni, Elli and other free-tier voices) and speaks your script in them. Your key is saved only on this device (localStorage) so you don’t have to paste it again, and it is sent only to ElevenLabs — never to any other server. Use “Clear saved key” below to delete it.</p>
             <div class="field"><label>ElevenLabs API Key</label><input type="password" id="elKey" placeholder="sk_… paste your free key here" autocomplete="off"/></div>
             <button class="btn btn-dark" id="elLoadBtn" type="button">⚡ Load ElevenLabs Voices</button>
+            <div style="height:8px"></div>
+            <button class="btn btn-ghost" id="elClearKey" type="button">Clear saved key</button>
             <div class="field" style="margin-top:12px"><label>ElevenLabs Voice <output id="elCountOut">load a key first</output></label><select id="elVoiceSel"><option value="">— Load voices —</option></select></div>
             <button class="btn btn-teal" id="elSpeakBtn" type="button">🎙️ Create Voiceover with ElevenLabs</button>
             <audio id="elAudio" controls style="display:none"></audio>
@@ -1265,7 +1280,7 @@ input[type=file]{display:none}
           <button class="btn btn-primary" id="ttsApplyBtn" type="button">🎙️ Add Voiceover to Timeline + Captions</button>
           <div class="sec-title">Lines — tap any line to start speaking from there</div>
           <div id="ttsLines"></div>
-          <p class="desc" style="margin-top:12px">Note: TTS speaks live in the preview and while the video plays on your phone. The browser WebM export does not record audio — for voiceover in the exported file, screen-record while playing the voiceover, or take the export into CapCut and generate the same script with TTS there. An Urdu voice is not available on every phone — if missing, a Hindi / English voice will speak the same script.</p>
+          <p class="desc" style="margin-top:12px">Note: TTS speaks live in the preview and while the video plays on your phone. Browser text-to-speech cannot be recorded into the exported file — the browser speaks it but does not hand the audio to the app. For a voiceover inside the exported file, use the ElevenLabs MP3 above and import it from the Audio tab, or generate the same script with TTS in CapCut. An Urdu voice is not available on every phone — if missing, a Hindi / English voice will speak the same script.</p>
         </div>
 
         <!-- STICKERS -->
@@ -1393,7 +1408,7 @@ input[type=file]{display:none}
           <div class="field"><label>Background Colour to Remove</label><input type="color" id="chromaColor" value="#00ff00"/></div>
           <button class="btn btn-ghost" id="chromaToBg" type="button">Choose a Backdrop Behind the Subject →</button>
           <p class="tts-status" id="chromaStatus">Off. Import a video with a solid-colour background, then turn it ON.</p>
-          <p class="desc" style="margin-top:10px">Note: the cutout is live in the preview. The WebM export renders the original video — per-pixel keying is too heavy to bake into a phone export. To keep the cutout in a file, screen-record the preview, or export first and re-key in CapCut.</p>
+          <p class="desc" style="margin-top:10px">Note: the cutout is live in the preview and is also baked into the export (drawn from the keyed preview canvas, at preview sharpness — the keyed image is rendered at a smaller size, so fine edges look softer in the export than on screen).</p>
         </div>
 
         <!-- BACKDROP -->
@@ -1426,23 +1441,23 @@ input[type=file]{display:none}
 
         <!-- AUTO TOOLS -->
         <div class="panel" data-panel="autotools">
-          <h3>Auto Tools</h3><p class="desc">Automatic work in one tap — auto captions, silence cut, background removal and retouch.</p>
+          <h3>Auto Tools</h3><p class="desc">Shortcuts to the automatic tools — auto captions, manual silence trim, chroma-key background removal and a retouch colour grade.</p>
           <div class="grid2">
             <button class="btn btn-teal" id="capAutoCap">Auto Captions →</button>
-            <button class="btn btn-ghost" id="capAutoCut">Auto Cut (Silence Remove)</button>
+            <button class="btn btn-ghost" id="capAutoCut">Silence trim — manual guide</button>
           </div>
           <div style="height:8px"></div>
           <div class="grid2">
-            <button class="btn btn-ghost" id="capBgRemove">Remove Background</button>
-            <button class="btn btn-ghost" id="capRetouch">Retouch / Beauty</button>
+            <button class="btn btn-ghost" id="capBgRemove">Remove Background — solid colour</button>
+            <button class="btn btn-ghost" id="capRetouch">Retouch grade</button>
           </div>
           <p class="desc" style="margin-top:12px">Note: Auto Captions opens the Captions tab. Remove Background opens Chroma Key — real background removal for solid-colour backgrounds, live in the preview. Retouch applies a real colour grade that also stays in the export.</p>
         </div>
 
         <!-- ENHANCER -->
         <div class="panel" data-panel="enhance">
-          <h3>Enhance — Video &amp; Photo Quality <span class="badge-count">AI STYLE</span></h3>
-          <p class="desc">Video / photo quality only — sharpness, clarity, detail and upscale. For audio, use Audio FX; to change a voice, use Voice Changer.</p>
+          <h3>Enhance — Video &amp; Photo Quality <span class="badge-count">CSS GRADE</span></h3>
+          <p class="desc">Video / photo quality only — sharpness, clarity, detail and export profile. For audio, use Audio FX; to change a voice, use Voice Changer.</p>
 
           <div class="sec-title">💎 Quality Presets</div>
           <div class="enh-grid" id="enhPresetGrid">
@@ -1460,8 +1475,8 @@ input[type=file]{display:none}
           <div class="field"><label>Clarity (Contrast Detail) <output id="enhClarOut">100%</output></label><input type="range" id="enhClar" min="80" max="150" value="100"/></div>
           <div class="field"><label>Detail / Color Pop <output id="enhDetOut">100%</output></label><input type="range" id="enhDet" min="80" max="170" value="100"/></div>
           <div class="field"><label>Denoise (Reduce Noise) <output id="enhDenOut">0%</output></label><input type="range" id="enhDen" min="0" max="100" value="0"/></div>
-          <div class="field"><label>Upscale — Export Quality</label>
-            <div class="seg" id="enhUpscaleSeg"><button class="active" data-up="1" type="button">1× Normal</button><button data-up="15" type="button">1.5× HD+</button><button data-up="2" type="button">2× Ultra</button></div>
+          <div class="field"><label>Export profile — browser render max 720×1280</label>
+            <div class="seg" id="enhUpscaleSeg"><button class="active" data-up="1" type="button">Standard</button><button data-up="15" type="button">HD+ · 1080 profile</button><button data-up="2" type="button">Full HD · 1080 profile</button></div>
           </div>
           <p class="tts-status" id="enhStatus">Enhance applies instantly to video and photo in the preview. Brightness / contrast / saturation are included in the export; sharpness looks best in the preview at higher export resolution.</p>
           <button class="btn btn-ghost" id="enhResetBtn" type="button">Reset Enhance</button>
@@ -1486,6 +1501,7 @@ input[type=file]{display:none}
           <div class="field"><label>Voice Clarity <output id="audClarOut">0 dB</output></label><input type="range" id="audClar" min="0" max="12" value="0"/></div>
           <div class="field"><label>Volume Boost <output id="audGainOut">100%</output></label><input type="range" id="audGain" min="50" max="200" value="100"/></div>
           <p class="tts-status" id="audStatus">The audio enhancer connects to the browser audio engine the first time you turn it on — play the video to hear the difference.</p>
+          <p class="desc" style="margin-top:10px">Note: Audio Enhancer and Noise Removal cannot both tap the same audio at once — if one is already on, the other will say so. Use one at a time.</p>
 
         </div>
 
@@ -1501,13 +1517,13 @@ input[type=file]{display:none}
           <div style="height:10px"></div>
           <button class="btn btn-dark" id="sfxMore" type="button">Load More Sounds ↓</button>
           <p class="tts-status" id="sfxStatus">Tap any sound to hear it — if you like it, add it to the timeline with ＋.</p>
-          <p class="desc" style="margin-top:10px">Note: SFX play live in the preview and on transitions / splits. The browser WebM export does not record audio — add the same sounds in CapCut, or screen-record while playing the SFX.</p>
+          <p class="desc" style="margin-top:10px">Note: SFX play live in the preview and on transitions / splits — and they are now recorded into the export too, including the transition sound at each split.</p>
         </div>
 
         <!-- VOICE CHANGER -->
         <div class="panel" data-panel="voicechanger">
           <h3>Voice Changer</h3>
-          <p class="desc" style="margin-bottom:10px">Change the pitch of the voiceover (TTS), and change imported voice / music live — chipmunk, deep, robot and more.</p>
+          <p class="desc" style="margin-bottom:10px">Change the pitch of the voiceover (TTS) and of an imported music / voice file (playback rate) — chipmunk, deep, robot and more. The main video’s own sound is not pitch-shifted.</p>
           <div class="enh-grid" id="vcGrid">
             <button class="enh-card active" type="button" data-vc="normal"><i>🎙️</i><b>Normal</b><small>Original voice</small></button>
             <button class="enh-card" type="button" data-vc="deep"><i>😈</i><b>Deep / Villain</b><small>Lower pitch — heavy voice</small></button>
@@ -1536,7 +1552,8 @@ input[type=file]{display:none}
             <div class="seg" id="stockSourceSeg"><button class="active" data-src="photos">📷 Photos — Free (No Key)</button><button data-src="videos">🎥 Videos — Free (No Key OK)</button></div>
           </div>
           <div class="field" id="pexelsKeyField" style="display:none"><label>Pexels API Key</label><input type="password" id="pexelsKey" placeholder="Paste your free Pexels API key here" autocomplete="off"/>
-            <p class="desc" style="margin:8px 0 0">With a key, videos come from Pexels first. <b>With no key — or if Pexels returns nothing — the tool automatically fetches free videos from Wikimedia Commons with no key</b>, so it never gets stuck. Get a free key at <a href="https://www.pexels.com/api/" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">pexels.com/api</a> . Source, licence and creator credit are shown with every Commons result.</p>
+            <p class="desc" style="margin:8px 0 0">With a key, videos come from Pexels first. <b>With no key — or if Pexels returns nothing — the tool automatically fetches free videos from Wikimedia Commons with no key</b>, so it never gets stuck. Your key is saved only on this device (localStorage) and sent only to Pexels. Get a free key at <a href="https://www.pexels.com/api/" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">pexels.com/api</a> . Source, licence and creator credit are shown with every Commons result.</p>
+            <button class="btn btn-ghost" id="pexelsClearKey" type="button">Clear saved Pexels key</button>
           </div>
           <div class="toggle-row"><span>Ken Burns effect (gentle zoom movement)</span><div class="switch on" id="kenBurnsToggle"></div></div>
           <div class="toggle-row"><span>Auto-add captions for scenes</span><div class="switch on" id="scriptCapToggle"></div></div>
@@ -1553,11 +1570,11 @@ input[type=file]{display:none}
         <!-- AI STUDIO -->
         <div class="panel" data-panel="aistudio">
           <h3>AI Studio <span class="badge-count">FREE • NO KEY</span></h3>
-          <p class="desc">Every tool on this page is 100% free — no API key, no sign-up, nothing to paste. Script writing and hooks are generated on your device, translation and image generation use free public services, and voices use your phone's own text-to-speech.</p>
+          <p class="desc">Every tool on this page is 100% free — no API key, no sign-up, nothing to paste. Script writing and hooks use built-in templates on your device (not a cloud AI model), translation and image generation use free public services, and voices use your phone's own text-to-speech.</p>
 
           <div class="divider"></div>
-          <div class="sec-title">✍️ AI Script Writer</div>
-          <p class="desc" style="margin-bottom:10px">Type a topic — the writer builds a complete Shorts script: hook first, one line per scene, a twist near the end and a call-to-action. Works fully offline.</p>
+          <div class="sec-title">✍️ Script Writer — templates, offline</div>
+          <p class="desc" style="margin-bottom:10px">Type a topic — the writer builds a complete Shorts script from built-in templates: hook first, one line per scene, a twist near the end and a call-to-action. Works fully offline — no AI model, no internet.</p>
           <div class="field"><label>Topic</label><input type="text" id="aiTopic" placeholder="e.g. How the world's richest man lost everything in one day"/></div>
           <div class="grid2">
             <div class="field"><label>Category</label><select id="aiNiche"><option value="facts">Amazing Facts</option><option value="money">Money &amp; Business</option><option value="story">Story</option><option value="motivation">Motivation</option><option value="horror">Horror</option><option value="tech">Tech &amp; AI</option><option value="health">Health</option><option value="history">History</option></select></div>
@@ -1668,7 +1685,7 @@ input[type=file]{display:none}
   <!-- TIMELINE -->
   <footer class="timeline-wrap">
     <div class="tl-head">
-      <div><b>Timeline</b> <span id="tlInfo">• 0 clips • Drag the playhead or use the seek bar</span></div>
+      <div><b>Timeline</b> <span id="tlInfo">• 0 clips • Tap a timeline lane to seek, or use the seek bar</span></div>
       <div class="tl-tools">
         <button class="tl-btn" id="tlSplit">✂ Split at Playhead</button>
         <button class="tl-btn" id="tlText">+ Text</button>
@@ -1684,21 +1701,27 @@ input[type=file]{display:none}
       <div class="track"><div class="track-label">Audio</div><div class="track-lane" id="laneAudio"><div class="playhead" id="ph4" style="left:0%"></div></div></div>
     </div></div>
   </footer>
-  <p class="footer-note">This is the web version — it works like an app on your phone. Export renders in your browser (WebM); longer videos take a little longer.</p>
+  <p class="footer-note">This is the web version — it works like an app on your phone. Export renders in your browser (WebM / MP4, with audio); longer videos take a little longer.</p>
 </div>
 
 <!-- EXPORT MODAL -->
 <div class="modal" id="exportModal">
   <div class="modal-card">
     <h2>Export Video</h2>
-    <p>Choose settings, then tap Export. The video renders on your phone / in your browser and downloads — nothing is uploaded to a server.</p>
-    <div class="field"><label>Resolution</label><div class="seg" id="resSeg"><button data-res="720">720 × 1280 HD</button><button class="active" data-res="1080">1080 × 1920 Full HD</button></div></div>
+    <p>Choose settings, then tap Export. The video renders on your phone / in your browser and downloads — nothing is uploaded to a server. Audio (video sound, music, SFX and imported voiceover) is recorded into the file.</p>
+    <div class="field"><label>Resolution</label><div class="seg" id="resSeg"><button data-res="720">720 × 1280 HD</button><button class="active" data-res="1080">1080 × 1920 Full HD</button><button data-res="1440">1440 × 2560 QHD</button></div></div>
+    <div class="field"><label>Frame rate</label><div class="seg" id="fpsSeg"><button data-fps="24">24 fps</button><button class="active" data-fps="30">30 fps</button><button data-fps="60">60 fps</button></div></div>
     <div class="field"><label>Quality</label><div class="seg" id="qSeg"><button data-q="fast">Fast</button><button class="active" data-q="high">High Quality</button></div></div>
-    <div class="field"><label>Format</label><select id="fmtSel"><option value="webm">WebM (browser export — works on all phones)</option></select></div>
+    <div class="field"><label>Format</label><select id="fmtSel"><option value="">Checking what this browser can record…</option></select></div>
+    <div class="field"><label>Video bitrate</label><select id="vbitSel"><option value="5000000">5 Mbps — smaller file</option><option value="8000000">8 Mbps — balanced</option><option value="12000000" selected>12 Mbps — high quality</option><option value="20000000">20 Mbps — maximum</option></select></div>
+    <div class="field"><label>Audio bitrate</label><select id="abitSel"><option value="96000">96 kbps</option><option value="128000" selected>128 kbps</option><option value="192000">192 kbps — best</option></select></div>
+    <p id="expAudioNote" style="margin:0 0 10px;font-size:12px"></p>
     <div class="progress" id="expProg"><i id="expBar"></i></div>
     <p id="expStatus" style="margin:0 0 10px"></p>
+    <a class="btn btn-primary" id="expDownload" style="display:none;margin-bottom:10px;text-align:center;text-decoration:none" download>⬇ Download</a>
     <div class="grid2"><button class="btn btn-ghost" id="closeExport">Cancel</button><button class="btn btn-primary" id="startExport">Start Export</button></div>
-    <p style="margin-top:12px;font-size:12px">Note: If you haven't imported a video, the demo canvas (text + background) will export — it's best to add your video from the Media tab first.</p>
+    <div class="grid2" style="margin-top:8px"><button class="btn btn-ghost" id="cancelExport" style="display:none">■ Stop Export</button></div>
+    <p style="margin-top:12px;font-size:12px">Note: If you haven't imported a video, the demo canvas (text + background) will export — it's best to add your video from the Media tab first. Exports are up to 30 seconds. Browser text-to-speech voiceover cannot be recorded into the file — import an ElevenLabs MP3 from the Audio tab to include a voiceover.</p>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1709,6 +1732,7 @@ input[type=file]{display:none}
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.from(document.querySelectorAll(s))};
 var video=$('#videoEl'), audio=$('#audioEl'), frame=$('#frame'), overlays=$('#overlays'), seek=$('#seek');
 var state={duration:30, hasVideo:false, isDemo:false, playing:false, texts:[], selectedId:null, keyframes:[], splits:[], captions:[], captionStyle:'box', exportRes:1080, stickerSize:44, filters:{b:100,c:100,s:100,blur:0}, transform:{scale:100,rot:0,op:100,x:0,y:0}};
+window.__DE_state=state; /* exposed for the draft-restore block in a later <script> tag */
 var toastTimer;
 function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.style.display='none'},2600)}
 function fmt(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s}
@@ -1727,8 +1751,8 @@ bindSwitch('#wmToggle',function(on){$('#wm').style.display=on?'none':'block'; if
 $('#wmToggle').addEventListener('click',function(){ $('#wm').style.display=this.classList.contains('on')?'none':'block' });
 bindSwitch('#guideToggle',function(on){document.querySelector('.safe-guides').style.display=on?'block':'none'});
 bindSwitch('#loopToggle',function(on){video.loop=on});
-bindSwitch('#reverseToggle',function(on){toast(on?'Reverse visual mode on — the export gets a negative-speed effect':'Reverse off')});
-bindSwitch('#freezeToggle',function(){});
+bindSwitch('#reverseToggle',function(on){toast(on?'Reverse visual mode on — preview only; the export plays forward. Screen-record the preview to keep a reversed clip.':'Reverse off')});
+bindSwitch('#freezeToggle',function(on){ if(!video.src){ toast('Import a video first — Freeze needs a video'); return; } if(on){ video.pause(); toast('Preview frozen — tap again to resume'); } else { video.play().catch(function(){}); toast('Playing'); } });
 bindSwitch('#fadeInT',function(){}); bindSwitch('#fadeOutT',function(){}); bindSwitch('#duckT',function(){});
 
 /* Media load */
@@ -1814,6 +1838,7 @@ function addText(content,opts){
   addClipToLane('#laneText','textc','T: '+content, 4, Math.min(60, 18+content.length*1.2), tx.id);
   renderTextList(); updateTLInfo(); return tx;
 }
+window.__DE_addText=addText; /* exposed for the draft-restore block in a later <script> tag */
 function applyTextStyle(el,tx){
   el.style.fontSize=tx.size+'px'; el.style.color=tx.color;
   if(tx.fontFam){ el.style.fontFamily='"'+tx.fontFam+'",sans-serif'; el.style.fontWeight=tx.fontW||400; el.style.fontStyle=tx.fontI?'italic':'normal'; el.style.letterSpacing=tx.fontTrack||''; el.style.textTransform=tx.fontCase||''; }
@@ -1871,6 +1896,7 @@ function addClipToLane(laneSel,cls,label,leftPct,widthPct,tid){
 }
 function updateTLInfo(){ var n=1+state.texts.length+(state.captions.length?1:0); $('#tlInfo').textContent='• '+n+' clips • '+state.splits.length+' splits • '+state.keyframes.length+' keyframes' }
 $('#tlZoomIn').addEventListener('click',function(){ $('#tlInner').style.minWidth='900px'; toast('Timeline zoom in') });
+$('#tlInner').addEventListener('click',function(e){ var lane=e.target.closest('.track-lane'); if(!lane) return; var r=lane.getBoundingClientRect(); if(!r.width) return; var f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); var t2=f*state.duration; seek.value=t2; seek.dispatchEvent(new Event('input')); });
 
 /* CAPTIONS */
 function showCaptionAt(t){
@@ -1985,32 +2011,389 @@ $('#stickerSize').addEventListener('input',function(){ $('#stickerSizeOut').text
 var history=[];
 function pushHist(){ history.push(JSON.stringify({texts:state.texts})); if(history.length>20)history.shift() }
 $('#undoBtn').addEventListener('click',function(){ if(!state.texts.length){toast('Nothing to undo');return} var last=state.texts[state.texts.length-1]; removeText(last.id); toast('Last text removed') });
-$('#saveBtn').addEventListener('click',function(){ toast('Draft saved (for this session) — "'+$('#projName').value+'"') });
+$('#saveBtn').addEventListener('click',function(){ try{ var d={name:$('#projName').value||'My Short — 01', texts:state.texts.map(function(tx){ return {content:tx.content,x:tx.x,y:tx.y,size:tx.size,color:tx.color,bg:tx.bg,style:tx.style,anim:tx.anim,isSticker:tx.isSticker,fontFam:tx.fontFam,fontW:tx.fontW,fontI:tx.fontI,fontCase:tx.fontCase,fontTrack:tx.fontTrack,scale:tx.scale,rot:tx.rot,op:tx.op,ct:tx.ct,cb:tx.cb,cl:tx.cl,cr:tx.cr}; }), captions:state.captions.slice(), captionStyle:state.captionStyle}; localStorage.setItem('de-draft-v1',JSON.stringify(d)); toast('Draft saved on this device — it reloads when you reopen this page'); }catch(e){ toast('Could not save the draft in this browser'); } });
 
-/* EXPORT */
-$('#openExport').addEventListener('click',function(){ $('#exportModal').classList.add('open') });
-$('#closeExport').addEventListener('click',function(){ $('#exportModal').classList.remove('open') });
-$('#resSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return; $$('#resSeg button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active'); state.exportRes=parseInt(b.dataset.res)});
-$('#qSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return; $$('#qSeg button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active')});
+/* EXPORT — rebuilt with audio (see EXPORT-REPAIR-NOTES.md).
+   Video: an offscreen canvas at the chosen resolution, drawn with the same
+   render path as the preview (filters, text, captions, stickers, crop,
+   keyframes, chroma). Audio: one shared AudioContext mixes the video's own
+   sound, the imported music/voiceover file, the ElevenLabs MP3, the PiP
+   sound and synthesised SFX into a MediaStreamDestination, whose audio
+   track is recorded together with the canvas video track. */
+var expRunning=false, expCancel=false, expRec=null, expChunks=[];
+var expCtx=null, expMix=null, expDest=null, expSrcs={}, expGains={}, expDuckGains={}, expAnalyser=null;
+var expSfxRouted=false, expNrRerouted=false, expOldLoop=true, expOldRate=1, expOldMuted=false;
+var expFadeIn=false, expFadeOut=false, expDuckOn=false, expSplitsFired=[];
+var EXP_FORMATS=[
+  {mime:'video/webm;codecs=vp9,opus', ext:'webm', label:'WebM • VP9 + Opus (best quality)'},
+  {mime:'video/webm;codecs=vp8,opus', ext:'webm', label:'WebM • VP8 + Opus'},
+  {mime:'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext:'mp4', label:'MP4 • H.264 + AAC (best for sharing)'},
+  {mime:'video/mp4', ext:'mp4', label:'MP4 • H.264 + AAC'},
+  {mime:'video/webm', ext:'webm', label:'WebM • default codecs'}
+];
+function expSupportedFormats(){
+  if(typeof MediaRecorder==='undefined'||!MediaRecorder.isTypeSupported) return [];
+  return EXP_FORMATS.filter(function(f){ try{ return MediaRecorder.isTypeSupported(f.mime); }catch(e){ return false; } });
+}
+function expPopulateFormats(){
+  var sel=$('#fmtSel'); if(!sel) return;
+  var list=expSupportedFormats();
+  sel.innerHTML='';
+  if(!list.length){ var o=document.createElement('option'); o.value=''; o.textContent='No supported export format in this browser — try Chrome / Android'; sel.appendChild(o); return; }
+  list.forEach(function(f){ var o=document.createElement('option'); o.value=f.mime; o.textContent=f.label; sel.appendChild(o); });
+  sel.value=list[0].mime;
+}
+function expGateRes(){
+  var b=document.querySelector('#resSeg button[data-res="1440"]'); if(!b) return;
+  var dm=navigator.deviceMemory;
+  if(dm&&dm<=4){ b.disabled=true; b.title='1440p needs more memory — this device reports '+dm+' GB RAM'; if(b.classList.contains('active')){ b.classList.remove('active'); var b1080=document.querySelector('#resSeg button[data-res="1080"]'); if(b1080){ b1080.classList.add('active'); state.exportRes=1080; } } }
+  else { b.disabled=false; b.title=''; }
+}
+function expCanvasSize(res){
+  /* res is the SHORT edge: 1080 = 1080x1920 in 9:16, 1920x1080 in 16:9, 1080x1080 in 1:1 — matches the labelled buttons. */
+  var L=res||1080, w, h;
+  if(frame.classList.contains('ratio-1')){ w=L; h=L; }
+  else if(frame.classList.contains('ratio-16')){ w=Math.round(L*16/9); h=L; }
+  else if(frame.classList.contains('ratio-45')){ w=L; h=Math.round(L*5/4); }
+  else if(frame.classList.contains('ratio-34')){ w=L; h=Math.round(L*4/3); }
+  else { w=L; h=Math.round(L*16/9); }
+  w-=w%2; h-=h%2;
+  return {w:w,h:h};
+}
+function expSyncBitrate(){
+  var q='high'; var qb=document.querySelector('#qSeg button.active'); if(qb) q=qb.dataset.q;
+  var r=state.exportRes||1080;
+  var map={720:{fast:'5000000',high:'8000000'},1080:{fast:'5000000',high:'12000000'},1440:{fast:'8000000',high:'20000000'}};
+  var v=((map[r]||map[1080])[q])||'12000000';
+  var sel=$('#vbitSel'); if(sel) sel.value=v;
+}
+function expSyncAudioNote(){
+  var n=$('#expAudioNote'); if(!n) return;
+  var parts=[];
+  if(state.hasVideo&&video.src) parts.push('video sound');
+  var a=$('#audioEl'); if(a&&a.src) parts.push('music / audio file');
+  var ea=$('#elAudio'); if(ea&&ea.src) parts.push('ElevenLabs voiceover MP3');
+  var pv=$('#pipVid'); if(pv&&pv.src&&pv.style.display!=='none') parts.push('overlay sound');
+  parts.push('SFX');
+  var t='';
+  if(parts.length>1) t='🎧 Audio in this export: '+parts.join(' • ')+'. ';
+  else t='🎧 No audio sources loaded — the export will be silent apart from SFX. ';
+  var tt=$('#ttsText'); var at=$('#ttsAutoToggle');
+  if(tt&&tt.value.trim()&&at&&at.classList.contains('on')) t+='⚠️ Browser voiceover (TTS) cannot be recorded — import an ElevenLabs MP3 to include it.';
+  var nr=$('#nrToggle');
+  if(nr&&nr.classList.contains('on')) t+=' Noise Removal is ON — the cleaned sound is recorded.';
+  n.textContent=t;
+}
+function expRequestCancel(){
+  if(!expRunning) return;
+  expCancel=true;
+  var st=$('#expStatus'); if(st) st.textContent='Stopping export…';
+  try{ if(expRec&&expRec.state==='recording') expRec.stop(); }catch(e){}
+}
+$('#openExport').addEventListener('click',function(){ expPopulateFormats(); expGateRes(); expSyncAudioNote(); expSyncBitrate(); $('#exportModal').classList.add('open') });
+$('#closeExport').addEventListener('click',function(){ if(expRunning){ expRequestCancel(); return; } $('#exportModal').classList.remove('open') });
+$('#cancelExport').addEventListener('click',function(){ expRequestCancel(); });
+$('#resSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return; $$('#resSeg button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active'); state.exportRes=parseInt(b.dataset.res); expSyncBitrate();});
+$('#qSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return; $$('#qSeg button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active'); expSyncBitrate();});
+$('#fpsSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return; $$('#fpsSeg button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active'); state.expFps=parseInt(b.dataset.fps)||30;});
 
 $('#startExport').addEventListener('click',function(){
-  var W=state.exportRes===1080?540:360, H=state.exportRes===1080?960:640; // half-res render for phone performance, labelled by chosen profile
-  // Use chosen res scaled: keep canvas at 720x1280 max for reliability on phones
-  W=state.exportRes===1080?720:540; H=state.exportRes===1080?1280:960;
-  var canvas=document.createElement('canvas'); canvas.width=W; canvas.height=H; var ctx=canvas.getContext('2d');
-  var prog=$('#expProg'), bar=$('#expBar'), status=$('#expStatus'); prog.style.display='block'; bar.style.width='2%'; status.textContent='Rendering is starting… the video will play — please do not close the tab.';
-  var stream=canvas.captureStream(30);
-  var rec; try{ rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9',videoBitsPerSecond:8000000}); }catch(e){ try{rec=new MediaRecorder(stream,{mimeType:'video/webm'})}catch(e2){ status.textContent='MediaRecorder is not supported in this browser — try Chrome / Android.'; return; } }
-  var chunks=[]; rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-  rec.onstop=function(){
-    var blob=new Blob(chunks,{type:'video/webm'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=($('#projName').value||'short').replace(/[^\w\- ]/g,'').trim().replace(/\s+/g,'-')+'.webm'; document.body.appendChild(a); a.click(); a.remove();
-    bar.style.width='100%'; status.textContent='Export complete! The file has downloaded ('+Math.round(blob.size/1024)+' KB, WebM). You can also import it into your Gallery / CapCut to make an MP4.'; toast('Export complete — file downloaded');
-    if(state.hasVideo&&video.src){video.pause()}
-  };
+  if(expRunning) return;
+  var prog=$('#expProg'), bar=$('#expBar'), status=$('#expStatus'), dl=$('#expDownload');
+  var btn=$('#startExport'), cancelBtn=$('#cancelExport');
+  function expErr(m){ status.textContent='⚠️ '+m; prog.style.display='none'; toast(m); }
+  dl.style.display='none';
+  /* ---- guards: never claim success before a real file exists ---- */
+  if(!state.hasVideo && !state.isDemo){ expErr('No video loaded — import a video from the Media tab, or tap Demo Canvas to export the demo.'); return; }
+  if(typeof MediaRecorder==='undefined'){ expErr('MediaRecorder is not supported in this browser — try Chrome / Android.'); return; }
+  var fmts=expSupportedFormats();
+  if(!fmts.length){ expErr('Codec not supported — this browser cannot record WebM or MP4. Try Chrome / Android.'); return; }
+  var fmtSel=$('#fmtSel');
+  var mime=fmtSel.value||fmts[0].mime;
+  var fmtObj=null; fmts.forEach(function(f){ if(f.mime===mime) fmtObj=f; });
+  if(!fmtObj){ fmtObj=fmts[0]; mime=fmtObj.mime; }
+  var ext=fmtObj.ext;
+  /* ---- canvas size follows the frame ratio; long edge = chosen resolution ---- */
+  var size=expCanvasSize(state.exportRes||1080);
+  var W=size.w, H=size.h;
+  var fps=state.expFps||30;
+  var vbit=parseInt((($('#vbitSel')||{}).value)||'12000000',10)||12000000;
+  var abit=parseInt((($('#abitSel')||{}).value)||'128000',10)||128000;
+  /* ---- trim range (media seconds), capped at 30 s ---- */
   var dur=Math.min(state.duration, parseFloat($('#trimEnd').value)||state.duration);
   var startT=parseFloat($('#trimStart').value)||0;
-  var exportDur=Math.max(1, dur-startT); if(!state.hasVideo&&!state.isDemo) exportDur=Math.min(6,exportDur);
+  var exportDur=Math.max(1, dur-startT);
   if(exportDur>30) exportDur=30;
+  var trimEnd=startT+exportDur;
+  var rate=(state.hasVideo&&video.src)?(video.playbackRate||1):1;
+  var wallDur=state.hasVideo?(exportDur/rate):exportDur;
+  expFadeIn=$('#fadeInT').classList.contains('on');
+  expFadeOut=$('#fadeOutT').classList.contains('on');
+  expDuckOn=$('#duckT').classList.contains('on');
+  /* ---- canvas ---- */
+  var canvas=document.createElement('canvas'); canvas.width=W; canvas.height=H;
+  var ctx=null;
+  try{ ctx=canvas.getContext('2d'); }catch(e){ ctx=null; }
+  if(!ctx){ expErr('Could not create the export canvas at '+W+'×'+H+' — try 720p.'); return; }
+  prog.style.display='block'; bar.style.width='2%';
+  status.textContent='Preparing audio…';
+  /* ---- audio graph (one shared AudioContext) ---- */
+  var ab=expBuildAudio();
+  if(!ab.ok){ expErr('Audio graph failed — WebAudio is not available in this browser, so the export cannot include sound. Try Chrome / Android.'); return; }
+  var audioNote='🎧 Audio in this export: '+(ab.sources.length?ab.sources.join(' • '):'none — silent apart from any SFX')+'.';
+  if(ab.warns.length) audioNote+=' ⚠️ '+ab.warns.join(' ');
+  var tt=$('#ttsText');
+  if(tt&&tt.value.trim()&&$('#ttsAutoToggle').classList.contains('on')) audioNote+=' ⚠️ Browser voiceover (TTS) cannot be recorded — import an ElevenLabs MP3 to include it.';
+  $('#expAudioNote').textContent=audioNote;
+  var fadeGains=ab.gains.slice();
+  var drawStart=0, rec=null;
+  var pipEl=$('#pipVid');
+  var pipActive=!!(pipEl&&pipEl.style.display!=='none'&&pipEl.src);
+
+  /* ---------- audio graph ---------- */
+  function expTapSource(el,key){
+    if(!el) return null;
+    var has=false; try{ has=!!(el.src||el.currentSrc||el.getAttribute('src')); }catch(e){}
+    if(!has) return null;
+    var g=expGains[key], dg=expDuckGains[key];
+    if(!g){
+      g=expCtx.createGain(); g.gain.value=1;
+      dg=expCtx.createGain(); dg.gain.value=1;
+      try{ g.connect(dg); dg.connect(expMix); }catch(e){}
+      expGains[key]=g; expDuckGains[key]=dg;
+    } else {
+      /* re-attach after a previous export detached this feed */
+      try{ g.disconnect(); g.connect(dg); dg.disconnect(); dg.connect(expMix); }catch(e){}
+    }
+    if(!expSrcs[key]){
+      try{ var s=expCtx.createMediaElementSource(el); expSrcs[key]=s; s.connect(g); }
+      catch(e){ return 'claimed'; }
+    }
+    return {gain:g, duck:dg};
+  }
+  function expTapNrFeed(){
+    if(!window.__DE_NR||!window.__DE_NR.gain) return null;
+    var g=expGains.__nr, dg=expDuckGains.__nr;
+    if(!g){
+      g=expCtx.createGain(); g.gain.value=1;
+      dg=expCtx.createGain(); dg.gain.value=1;
+      try{ g.connect(dg); dg.connect(expMix); }catch(e){}
+      expGains.__nr=g; expDuckGains.__nr=dg;
+    } else {
+      try{ g.disconnect(); g.connect(dg); dg.disconnect(); dg.connect(expMix); }catch(e){}
+    }
+    try{
+      var ng=window.__DE_NR.gain;
+      ng.disconnect(); /* stop direct monitoring — the mix monitors instead */
+      ng.connect(g);
+      expNrRerouted=true;
+      return {gain:g, duck:dg};
+    }catch(e){ return null; }
+  }
+  function expBuildAudio(){
+    var res={ok:false, sources:[], warns:[], gains:[]};
+    var AC=null;
+    try{ if(window.__DE_sfxCtx) AC=window.__DE_sfxCtx(); }catch(e){ AC=null; }
+    if(!AC){
+      try{ var ACC=window.AudioContext||window.webkitAudioContext; if(ACC) AC=new ACC(); }catch(e2){ AC=null; }
+    }
+    if(!AC) return res;
+    try{ if(AC.state==='suspended'&&AC.resume) AC.resume(); }catch(e){}
+    expCtx=AC;
+    if(!expMix){
+      expMix=AC.createGain(); expMix.gain.value=1;
+      try{ expMix.connect(AC.destination); }catch(e){}
+    }
+    expDest=AC.createMediaStreamDestination();
+    try{ expMix.connect(expDest); }catch(e){}
+    /* SFX bus -> mix (same context, so it can be recorded) */
+    try{
+      var bus=(window.__DE_sfxBus?window.__DE_sfxBus():null);
+      if(bus){
+        if(!expSfxRouted){ try{ bus.disconnect(); }catch(e){} try{ bus.connect(expMix); expSfxRouted=true; }catch(e2){} }
+        res.sources.push('SFX');
+      }
+    }catch(e){}
+    /* main video + music. A media element can only be tapped by ONE
+       AudioContext: if Noise Removal already claimed them, both live in
+       its cleaned feed and we use that single feed instead. */
+    var vt=expTapSource(video,'video');
+    var at=expTapSource(audio,'music');
+    if(vt==='claimed'||at==='claimed'){
+      if(vt&&vt!=='claimed'){ try{ vt.gain.disconnect(); }catch(e){} }
+      if(at&&at!=='claimed'){ try{ at.gain.disconnect(); }catch(e){} }
+      if(window.__DE_NR&&window.__DE_NR.gain){
+        var nf=expTapNrFeed();
+        if(nf){ res.sources.push('video + music (noise-cleaned)'); res.gains.push(nf.gain); }
+        else res.warns.push('Noise Removal owns the video/music audio and its feed could not be tapped — the export may be missing video / music sound.');
+      } else {
+        res.warns.push('Some audio is already used by another audio tool and could not be tapped — the export may be missing video / music sound.');
+      }
+    } else {
+      if(vt){ res.sources.push('video sound'); res.gains.push(vt.gain); }
+      if(at){ res.sources.push('music / audio file'); res.gains.push(at.gain); }
+    }
+    /* ElevenLabs voiceover MP3 + PiP sound (never claimed by other tools) */
+    var et=expTapSource($('#elAudio'),'voice');
+    if(et&&et!=='claimed'){ res.sources.push('ElevenLabs voiceover'); res.gains.push(et.gain); }
+    var pt=expTapSource($('#pipVid'),'pip');
+    if(pt&&pt!=='claimed'){ res.sources.push('overlay (PiP) sound'); res.gains.push(pt.gain); }
+    /* analyser on the video feed, for music ducking */
+    try{
+      if(expSrcs.video){ if(!expAnalyser) expAnalyser=AC.createAnalyser(); expAnalyser.fftSize=512; expSrcs.video.connect(expAnalyser); }
+    }catch(e){}
+    res.ok=true;
+    return res;
+  }
+  var duckBuf=new Uint8Array(256);
+  function expApplyFades(gains){
+    if(!expCtx) return;
+    var t0=expCtx.currentTime+0.05;
+    var doOut=expFadeOut&&wallDur>2.2;
+    gains.forEach(function(g){
+      if(!g) return;
+      try{
+        g.gain.cancelScheduledValues(t0);
+        if(expFadeIn){ g.gain.setValueAtTime(0.0001,t0); g.gain.linearRampToValueAtTime(1,t0+1); }
+        else g.gain.setValueAtTime(1,t0);
+        if(doOut){ var fe=t0+wallDur; g.gain.setValueAtTime(1,Math.max(t0+0.05,fe-1)); g.gain.linearRampToValueAtTime(0.0001,fe); }
+      }catch(e){}
+    });
+    Object.keys(expDuckGains).forEach(function(k){ try{ expDuckGains[k].gain.setValueAtTime(1,expCtx.currentTime); }catch(e){} });
+  }
+  function expDuckTick(){
+    if(!expDuckOn||!expCtx) return;
+    var mg=expDuckGains.music||expDuckGains.__nr; if(!mg) return;
+    var active=false;
+    if(expAnalyser&&expSrcs.video){
+      try{
+        expAnalyser.getByteTimeDomainData(duckBuf);
+        var sum=0; for(var i=0;i<duckBuf.length;i++){ var v=(duckBuf[i]-128)/128; sum+=v*v; }
+        if(Math.sqrt(sum/duckBuf.length)>0.02) active=true;
+      }catch(e){}
+    }
+    var ea=$('#elAudio'); if(ea&&ea.src&&!ea.paused) active=true;
+    try{ mg.gain.setTargetAtTime(active?0.35:1, expCtx.currentTime, 0.08); }catch(e){}
+  }
+  function expTeardownMedia(){
+    try{ if(video.src) video.pause(); }catch(e){}
+    try{ if(audio.src) audio.pause(); }catch(e){}
+    try{ var ea=$('#elAudio'); if(ea&&ea.src) ea.pause(); }catch(e){}
+    try{ var pv=$('#pipVid'); if(pv&&pv.src) pv.pause(); }catch(e){}
+    state.playing=false; try{ setPlayUI(); }catch(e){}
+    try{ video.loop=expOldLoop; video.playbackRate=expOldRate; video.muted=expOldMuted; }catch(e){}
+    if(expCtx){
+      var now=expCtx.currentTime;
+      Object.keys(expGains).forEach(function(k){
+        try{ var g=expGains[k]; g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(1,now); }catch(e){}
+        try{ var dg=expDuckGains[k]; dg.gain.cancelScheduledValues(now); dg.gain.setValueAtTime(1,now); }catch(e){}
+      });
+    }
+    if(expNrRerouted){
+      try{ var ng=window.__DE_NR.gain; ng.disconnect(); ng.connect(expCtx.destination); }catch(e){}
+      expNrRerouted=false;
+    }
+    try{ if(expMix&&expDest) expMix.disconnect(expDest); }catch(e){}
+    expDest=null;
+  }
+  function expAbort(m){
+    expRunning=false;
+    try{ if(expRec){ expRec.onstop=null; if(expRec.state==='recording'||expRec.state==='paused') expRec.stop(); } }catch(e){}
+    expRec=null;
+    expTeardownMedia();
+    expChunks=[];
+    status.textContent='⚠️ '+m; prog.style.display='none';
+    btn.disabled=false; btn.textContent='Start Export'; cancelBtn.style.display='none';
+    toast(m);
+  }
+  function expFinishRecording(){
+    var wasCancel=expCancel;
+    expRunning=false;
+    expTeardownMedia();
+    expRec=null;
+    btn.disabled=false; btn.textContent='Start Export'; cancelBtn.style.display='none';
+    if(wasCancel){ expChunks=[]; status.textContent='Export cancelled — the partial file was discarded.'; prog.style.display='none'; toast('Export cancelled'); return; }
+    var type=mime.split(';')[0];
+    var blob=new Blob(expChunks,{type:type});
+    if(!blob.size){ status.textContent='⚠️ Export failed — the recording came back empty (0 bytes). Try a lower resolution or Chrome.'; prog.style.display='none'; toast('Export failed — empty recording'); return; }
+    var url=URL.createObjectURL(blob);
+    var fname=(($('#projName').value||'short').replace(/[^\w\- ]/g,'').trim().replace(/\s+/g,'-')||'short')+'.'+ext;
+    var settled=false;
+    function settle(kind,durVal){
+      if(settled) return; settled=true;
+      bar.style.width='100%';
+      var kb=Math.round(blob.size/1024);
+      dl.href=url; dl.download=fname; dl.style.display='inline-flex';
+      dl.textContent='⬇ Download '+ext.toUpperCase()+' ('+kb+' KB)';
+      if(kind==='ok'){
+        status.textContent='Export complete! '+kb+' KB • '+ext.toUpperCase()+' • '+W+'×'+H+' • '+fps+' fps • '+durVal.toFixed(1)+'s with audio. The file has downloaded — if it did not, tap the button below.';
+      } else if(kind==='bad'){
+        status.textContent='⚠️ Export failed — the file has no playable duration (0s). Try again, or use a lower resolution.';
+        dl.style.display='none';
+        toast('Export failed — no playable duration');
+        return;
+      } else {
+        status.textContent='Export finished ('+kb+' KB • '+ext.toUpperCase()+' • '+W+'×'+H+'). The duration could not be verified in this browser — play the file to check it. The file has downloaded — if it did not, tap the button below.';
+      }
+      try{ var a=document.createElement('a'); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+      toast('Export complete — file downloaded');
+    }
+    /* duration check where the browser can report it (WebM from
+       MediaRecorder often reports Infinity until probed with a seek) */
+    var probe=document.createElement('video'); probe.preload='metadata'; probe.muted=true; probe.playsInline=true;
+    var to2=setTimeout(function(){ settle('unverified',0); },5000);
+    probe.onloadedmetadata=function(){
+      var d=probe.duration;
+      if(isFinite(d)&&d>0){ clearTimeout(to2); settle('ok',d); }
+      else if(d===Infinity){
+        probe.onseeked=function(){ var d2=probe.duration; clearTimeout(to2); if(isFinite(d2)&&d2>0) settle('ok',d2); else settle('unverified',0); };
+        try{ probe.currentTime=1e7; }catch(e){ clearTimeout(to2); settle('unverified',0); }
+      }
+      else if(isFinite(d)){ clearTimeout(to2); settle('bad',0); }
+      else { clearTimeout(to2); settle('unverified',0); }
+    };
+    probe.onerror=function(){ clearTimeout(to2); settle('unverified',0); };
+    probe.src=url;
+  }
+  function beginRecording(){
+    if(!expRunning||expCancel){
+      expRunning=false;
+      expTeardownMedia();
+      expChunks=[];
+      status.textContent='Export cancelled — the partial file was discarded.'; prog.style.display='none';
+      btn.disabled=false; btn.textContent='Start Export'; cancelBtn.style.display='none';
+      return;
+    }
+    var stream=null;
+    try{
+      var vStream=canvas.captureStream(fps);
+      if(!vStream.getVideoTracks().length) throw new Error('no video track');
+      var tracks=vStream.getVideoTracks().slice();
+      if(expDest) tracks=tracks.concat(expDest.stream.getAudioTracks());
+      stream=new MediaStream(tracks);
+    }catch(e){ expAbort('Could not capture the canvas ('+(e&&e.message?e.message:e)+'). Try a lower resolution.'); return; }
+    var tried=[mime].concat(fmts.map(function(f){return f.mime;}).filter(function(m){return m!==mime;}));
+    var made=null;
+    for(var mi=0;mi<tried.length;mi++){
+      try{ made=new MediaRecorder(stream,{mimeType:tried[mi], videoBitsPerSecond:vbit, audioBitsPerSecond:abit}); mime=tried[mi]; ext=(mime.indexOf('video/mp4')===0)?'mp4':'webm'; break; }
+      catch(e){ made=null; }
+    }
+    if(!made){ expAbort('Codec not supported — this browser refused every recording format. Try Chrome / Android.'); return; }
+    rec=made; expRec=rec;
+    rec.ondataavailable=function(e){ if(e.data&&e.data.size) expChunks.push(e.data); };
+    rec.onstop=function(){ expFinishRecording(); };
+    rec.onerror=function(){ expAbort('Recording error — the export stopped. Try a lower resolution.'); };
+    try{ rec.start(250); }catch(e){ expAbort('Could not start the recorder. Try Chrome / Android.'); return; }
+    drawStart=Date.now();
+    expApplyFades(fadeGains);
+    if(state.hasVideo&&video.src){
+      try{ video.muted=false; var vp=video.play(); if(vp&&vp.catch) vp.catch(function(){}); }catch(e){}
+      if(audio.src){ try{ audio.currentTime=0; var ap=audio.play(); if(ap&&ap.catch) ap.catch(function(){}); }catch(e){} }
+      var ea=$('#elAudio'); if(ea&&ea.src){ try{ ea.currentTime=0; var ep=ea.play(); if(ep&&ep.catch) ep.catch(function(){}); }catch(e){} }
+      if(pipActive){ try{ var pp=pipEl.play(); if(pp&&pp.catch) pp.catch(function(){}); }catch(e){} }
+    } else { state.playing=true; }
+    requestAnimationFrame(draw);
+  }
   function canvasLook(){ var s=(window.__DE_LOOK||'').replace(/url\([^)]*\)/g,'').trim(); if(s) return s; var f=state.filters; return 'brightness('+f.b+'%) contrast('+f.c+'%) saturate('+f.s+'%)'; }
   function rgF(c,x,y,r,stops){ var g=c.createRadialGradient(x,y,0,x,y,Math.max(1,r)); for(var i=0;i<stops.length;i++) g.addColorStop(stops[i][0],stops[i][1]); return g; }
   function drawOvFx(c,key,W,H){
@@ -2025,26 +2408,71 @@ $('#startExport').addEventListener('click',function(){
     else if(key==='rain'){ c.fillStyle='rgba(40,70,110,.25)'; c.fillRect(0,0,W,H); c.strokeStyle='rgba(180,220,255,.20)'; c.lineWidth=1; c.beginPath(); for(var x=-H;x<W;x+=9){ c.moveTo(x,0); c.lineTo(x+H*0.19,H); } c.stroke(); }
     else if(key==='rays'){ if(c.createConicGradient){ var cg=c.createConicGradient(-0.21,W/2,-H*0.1); for(var a=0;a<1;a+=0.088){ cg.addColorStop(a,'rgba(255,220,150,.20)'); cg.addColorStop(Math.min(1,a+0.039),'rgba(255,220,150,0)'); } cg.addColorStop(1,'rgba(255,220,150,0)'); c.fillStyle=cg; c.fillRect(0,0,W,H); } }
   }
+  /* Draw any preview layer with the Crop-tab geometry baked in (edge crop,
+     zoom, rotate, flip, translate) plus the Transform-tab geometry for the
+     main video — the preview applies the same values through CSS. */
+  function expDrawMedia(srcEl, srcW, srcH, withTransform){
+    var cr=(window.__DE_CROP&&window.__DE_CROP.getCrop())||null;
+    var fitC=(cr&&cr.fit)||'cover';
+    var cl=cr?(cr.l||0):0, crr=cr?(cr.r||0):0, ctt=cr?(cr.t||0):0, cbb=cr?(cr.b||0):0;
+    var sw=srcW*(1-(cl+crr)/100), sh=srcH*(1-(ctt+cbb)/100);
+    var sx=srcW*cl/100, sy=srcH*ctt/100;
+    if(sw<2||sh<2){ sw=srcW; sh=srcH; sx=0; sy=0; }
+    var tr=state.transform;
+    var zoom=((cr?cr.zoom:100)||100)/100;
+    var rot=(((withTransform?tr.rot:0)+(cr?cr.rot||0:0))*Math.PI)/180;
+    var fh=cr?(cr.flipH||1):1, fv=cr?(cr.flipV||1):1;
+    var sc=(withTransform?tr.scale/100:1)*zoom;
+    var tx=(withTransform?tr.x*(W/360):0)+((cr?cr.x:0)||0)/100*W;
+    var ty=(withTransform?tr.y*(H/640):0)+((cr?cr.y:0)||0)/100*H;
+    ctx.save();
+    ctx.filter=canvasLook();
+    ctx.translate(W/2+tx, H/2+ty);
+    ctx.rotate(rot);
+    ctx.scale(sc*fh, sc*fv);
+    ctx.globalAlpha=withTransform?tr.op/100:1;
+    if(fitC==='fill'){ ctx.drawImage(srcEl, sx, sy, sw, sh, -W/2/sc, -H/2/sc, W/sc, H/sc); }
+    else{
+      var k=fitC==='contain'?Math.min(W/sw,H/sh):Math.max(W/sw,H/sh);
+      var dw=sw*k/sc, dh=sh*k/sc;
+      ctx.drawImage(srcEl, sx, sy, sw, sh, -dw/2, -dh/2, dw, dh);
+    }
+    ctx.restore(); ctx.filter='none'; ctx.globalAlpha=1;
+  }
   function draw(now){
+    var elapsed=(Date.now()-drawStart)/1000;
+    var mt=(state.hasVideo&&video.src)?video.currentTime:(elapsed+startT);
+    /* keyframes: same interpolation as the preview (applyKfAt) */
+    try{ applyKfAt(mt); }catch(e){}
+    /* transition SFX at splits */
+    if(state.splits.length){
+      for(var si=0;si<state.splits.length;si++){
+        var st=state.splits[si];
+        if(st>=startT&&st<=trimEnd&&mt>=st&&expSplitsFired.indexOf(st)===-1){
+          expSplitsFired.push(st);
+          try{ var tg=$('#sfxTransToggle'); if(tg&&tg.classList.contains('on')&&window.__DE_playSfx) window.__DE_playSfx((($('#sfxTransSel')||{}).value)||'whoosh'); }catch(e){}
+        }
+      }
+    }
+    expDuckTick();
     // bg
     var BG=window.__DE_BG, BIM=window.__DE_BGIMG;
     if(BIM&&BIM.complete&&BIM.naturalWidth){ var bs=Math.max(W/BIM.naturalWidth,H/BIM.naturalHeight); ctx.drawImage(BIM,(W-BIM.naturalWidth*bs)/2,(H-BIM.naturalHeight*bs)/2,BIM.naturalWidth*bs,BIM.naturalHeight*bs); }
     else if(BG&&BG.type==='solid'){ ctx.fillStyle=BG.c1; ctx.fillRect(0,0,W,H); }
     else if(BG&&BG.type==='grad'){ var g2=ctx.createLinearGradient(0,0,W,H); g2.addColorStop(0,BG.c1); g2.addColorStop(1,BG.c2); ctx.fillStyle=g2; ctx.fillRect(0,0,W,H); }
     else { var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1a1033'); g.addColorStop(.55,'#3b0f0f'); g.addColorStop(1,'#111827'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
+    /* main video — chroma key + crop/rotate/flip/zoom baked in */
     if(state.hasVideo&&video.src&&video.readyState>=2){
-      ctx.save(); ctx.filter=canvasLook();
-      // cover draw
-      var vw=video.videoWidth||W, vh=video.videoHeight||H, fitC=(window.__DE_CROP&&window.__DE_CROP.getCrop().fit)||'cover', scale=fitC==='contain'?Math.min(W/vw,H/vh):Math.max(W/vw,H/vh), dw=vw*scale, dh=vh*scale;
-      var tr=state.transform; ctx.translate(W/2+tr.x*(W/360), H/2+tr.y*(H/640)); ctx.rotate(tr.rot*Math.PI/180); ctx.scale(tr.scale/100,tr.scale/100); ctx.globalAlpha=tr.op/100;
-      ctx.drawImage(video,-dw/2,-dh/2,dw,dh); ctx.restore(); ctx.filter='none'; ctx.globalAlpha=1;
+      var ckC=$('#ckCanvas');
+      if(ckC&&ckC.style.display==='block'&&ckC.width>0){ try{ expDrawMedia(ckC, ckC.width, ckC.height, true); }catch(e){} }
+      else { try{ expDrawMedia(video, video.videoWidth||W, video.videoHeight||H, true); }catch(e){} }
     }
     // Photo / script-to-video stock photo (current scene) — with the active look applied
     var simg=window.__DE_scriptImgEl;
-    if(simg && simg.style.display!=='none' && simg.complete && simg.naturalWidth){ try{ ctx.save(); ctx.filter=canvasLook(); var ss2=Math.max(W/simg.naturalWidth,H/simg.naturalHeight); ctx.drawImage(simg,(W-simg.naturalWidth*ss2)/2,(H-simg.naturalHeight*ss2)/2,simg.naturalWidth*ss2,simg.naturalHeight*ss2); ctx.restore(); ctx.filter='none'; }catch(e){} }
+    if(simg && simg.style.display!=='none' && simg.complete && simg.naturalWidth){ try{ expDrawMedia(simg, simg.naturalWidth, simg.naturalHeight, false); }catch(e){} }
     // Script-to-video stock video (current scene)
     var svidE=$('#scriptVid');
-    if(svidE && svidE.style.display!=='none' && svidE.readyState>=2 && svidE.videoWidth){ try{ ctx.save(); ctx.filter=canvasLook(); var svs=Math.max(W/svidE.videoWidth,H/svidE.videoHeight); ctx.drawImage(svidE,(W-svidE.videoWidth*svs)/2,(H-svidE.videoHeight*svs)/2,svidE.videoWidth*svs,svidE.videoHeight*svs); ctx.restore(); ctx.filter='none'; }catch(e){} }
+    if(svidE && svidE.style.display!=='none' && svidE.readyState>=2 && svidE.videoWidth){ try{ expDrawMedia(svidE, svidE.videoWidth, svidE.videoHeight, false); }catch(e){} }
     // Picture-in-picture overlay — drawn with its size, position, rotation, opacity, blend, crop and the active look
     var pipH=window.__DE_CROP;
     if(pipH){ var pp=pipH.getPip(); if(pp&&pp.has){
@@ -2081,15 +2509,32 @@ $('#startExport').addEventListener('click',function(){
     });
     // caption
     if(state.captions.length){ var t=state.hasVideo&&video.src?video.currentTime:((Date.now()-drawStart)/1000+startT); var ctimes=window.__DE_CAPTIMES, cidx=-1; if(ctimes&&ctimes.length===state.captions.length){ for(var ci2=0;ci2<ctimes.length;ci2++){ if(t>=ctimes[ci2].s&&t<ctimes[ci2].e){ cidx=ci2; break; } } } else { cidx=Math.min(state.captions.length-1, Math.floor(((t-startT)/exportDur)*state.captions.length)); } var line=cidx>=0?state.captions[cidx]:null; if(line){ ctx.save(); var cf=window.__DE_CAPFONT; var dline=cf&&cf.tcase==='uppercase'?line.toUpperCase():(cf&&cf.tcase==='lowercase'?line.toLowerCase():line); ctx.font=(cf?(cf.italic?'italic ':'')+(cf.weight||800)+' ':'800 ')+'26px "'+(cf?cf.family:'Plus Jakarta Sans')+'",sans-serif'; ctx.textAlign='center'; var wdt=Math.min(W-40,ctx.measureText(dline).width+24); ctx.fillStyle=state.captionStyle==='yellow'?'#ffde59':'rgba(0,0,0,.85)'; roundRect(ctx,(W-wdt)/2,H-150,wdt,44,9); ctx.fill(); ctx.fillStyle=state.captionStyle==='yellow'?'#111':'#fff'; ctx.fillText(dline,W/2,H-128); ctx.restore(); } }
-    var elapsed=(Date.now()-drawStart)/1000; bar.style.width=Math.min(98,(elapsed/exportDur*100))+'%'; status.textContent='Rendering… '+Math.round(Math.min(100,elapsed/exportDur*100))+'% — '+fmt(elapsed)+' / '+fmt(exportDur);
-    if(elapsed<exportDur && rec.state==='recording'){ requestAnimationFrame(draw); } else { setTimeout(function(){ if(rec.state!=='inactive') rec.stop(); },300); }
+    var progFrac=state.hasVideo?Math.min(1,Math.max(0,(video.currentTime-startT)/exportDur)):Math.min(1,elapsed/exportDur);
+    bar.style.width=Math.min(98,progFrac*100)+'%';
+    status.textContent='Rendering… '+Math.round(progFrac*100)+'% — '+fmt(Math.min(exportDur,Math.max(0,mt-startT)))+' / '+fmt(exportDur);
+    if(expCancel){ try{ if(rec.state!=='inactive') rec.stop(); }catch(e){} return; }
+    var done=state.hasVideo?((video.currentTime>=trimEnd-0.05)||elapsed>=wallDur+2):(elapsed>=exportDur);
+    if(done||elapsed>=wallDur+5){ setTimeout(function(){ try{ if(rec.state!=='inactive') rec.stop(); }catch(e){} },300); }
+    else if(rec.state==='recording'){ requestAnimationFrame(draw); }
+    else { setTimeout(function(){ try{ if(rec.state!=='inactive') rec.stop(); }catch(e){} },300); }
   }
   function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-  var drawStart=Date.now();
-  rec.start(200);
-  if(state.hasVideo&&video.src){ video.currentTime=startT; video.muted=false; video.play(); if(audio.src){audio.currentTime=0; audio.play()} }
-  else { state.playing=true; }
-  requestAnimationFrame(draw);
+  /* ---- start: pause, seek to the in-point, then record ---- */
+  expRunning=true; expCancel=false; expChunks=[]; expSplitsFired=[];
+  expOldLoop=video.loop; expOldRate=video.playbackRate||1; expOldMuted=video.muted;
+  try{ video.loop=false; }catch(e){}
+  btn.disabled=true; btn.textContent='Rendering…';
+  cancelBtn.style.display='';
+  status.textContent='Rendering '+W+'×'+H+' • '+fps+' fps • '+fmtObj.label+' — the video will play, please do not close the tab.';
+  try{ if(state.hasVideo&&video.src) video.pause(); }catch(e){}
+  try{ if(audio.src) audio.pause(); }catch(e){}
+  if(state.hasVideo&&video.src){
+    var seeked=false;
+    var to=setTimeout(function(){ if(!seeked){ seeked=true; beginRecording(); } },1500);
+    var onSeek=function(){ if(!seeked){ seeked=true; clearTimeout(to); beginRecording(); } };
+    video.addEventListener('seeked', onSeek, {once:true});
+    try{ video.currentTime=startT; }catch(e){ onSeek(); }
+  } else { beginRecording(); }
 });
 
 /* ===== TAP-TO-SELECT: TRANSFORM BAR, HANDLES, PINCH ===== */
@@ -2312,8 +2757,8 @@ $$('.cap-anim-btn').forEach(function(b){
 /* Pro tools */
 $('#capFlipH').addEventListener('click',function(){ flipH*=-1; applyScaleProp(); this.classList.toggle('active',flipH<0); toast(flipH<0?'Flip Horizontal ON (mirror)':'Flip Horizontal OFF'); });
 $('#capFlipV').addEventListener('click',function(){ flipV*=-1; applyScaleProp(); this.classList.toggle('active',flipV<0); toast(flipV<0?'Flip Vertical ON':'Flip Vertical OFF'); });
-$('#capFreeze').addEventListener('click',function(){ if(video&&video.src){ video.pause(); toast('Freeze Frame — 3s hold, then press Play'); setTimeout(function(){ toast('Freeze finished — press Play to continue'); },3000); } else toast('Import a video first, then Freeze will work'); });
-$('#capReverse').addEventListener('click',function(){ toast('Reverse: the real reverse renders on export — the clip is marked in the preview'); frame.style.outline='2px dashed #ffb020'; setTimeout(function(){frame.style.outline=''},2500); });
+$('#capFreeze').addEventListener('click',function(){ if(video&&video.src){ video.pause(); toast('Freeze Frame — preview paused. Press Play to continue. (Preview only — the export does not add a hold.)'); } else toast('Import a video first, then Freeze will work'); });
+$('#capReverse').addEventListener('click',function(){ toast('Reverse is preview-only — the export plays forward. Screen-record the preview to keep a reversed clip.'); frame.style.outline='2px dashed #ffb020'; setTimeout(function(){frame.style.outline=''},2500); });
 $('#capStabilize').addEventListener('click',function(){ extraScale=extraScale===1?1.08:1; applyScaleProp(); this.classList.toggle('active',extraScale>1); toast(extraScale>1?'Stabilize ON — a slight crop zoom reduces shake':'Stabilize OFF'); });
 $('#capEnhance').addEventListener('click',function(){ activeFilter={id:-1,name:'Enhance Quality',b:106,c:118,s:128,hue:0,sep:0}; applyActiveFilter(); $('#activeFilterLabel').textContent='Active: Enhance Quality'; toast('Enhance Quality applied — sharp, strong grading'); });
 
@@ -2333,9 +2778,11 @@ function bindSwitch2(id,fn){ var el=$(id); if(!el) return; el.addEventListener('
 
 /* Auto tools */
 $('#capAutoCap').addEventListener('click',function(){ openTab('captions'); toast('Auto Captions — tap Generate and it writes captions from the speech itself'); setTimeout(function(){ var b=$('#autoCapStart'); if(b) b.scrollIntoView({block:'center',behavior:'smooth'}); },350); });
-$('#capAutoCut').addEventListener('click',function(){ toast('Auto Cut marked — trim silent parts with the Trim sliders, make cuts with Split'); openTab('media'); });
+$('#capAutoCut').addEventListener('click',function(){ toast('Silence trim is manual here — Trim sliders cut silent ends, Split cuts mid-clip silences. No automatic silence detection yet.'); openTab('trim'); });
 $('#capBgRemove').addEventListener('click',function(){ openTab('chroma'); toast('Chroma Key — real background removal for a solid-colour background'); });
-$('#capRetouch').addEventListener('click',function(){ activeFilter={id:-2,name:'Retouch / Beauty',b:110,c:94,s:112,hue:0,sep:6}; applyActiveFilter(); toast('Retouch / Beauty applied — soft, clean look'); });
+$('#capRetouch').addEventListener('click',function(){ activeFilter={id:-2,name:'Retouch / Beauty',b:110,c:94,s:112,hue:0,sep:6}; applyActiveFilter(); toast('Retouch grade applied — soft, clean look (colour grade, not AI face retouch)'); });
+/* Restore a saved draft (Save Draft) — texts + captions, on this device only */
+try{ var __saved=JSON.parse(localStorage.getItem('de-draft-v1')||'null'); var __st=window.__DE_state, __add=window.__DE_addText; if(__saved&&__st&&__add){ if(__saved.name) $('#projName').value=__saved.name; (__saved.texts||[]).forEach(function(tx){ __add(tx.content,tx); }); if(__saved.captions&&__saved.captions.length){ __st.captionStyle=__saved.captionStyle||__st.captionStyle; $('#captionInput').value=__saved.captions.join('\n'); var __ab=$('#applyCaption'); if(__ab) __ab.click(); } if((__saved.texts&&__saved.texts.length)||(__saved.captions&&__saved.captions.length)) toast('Draft restored from this device'); } }catch(__e){}
 })();
 </script>
 <script>
@@ -2352,6 +2799,8 @@ bindSw('#kenBurnsToggle'); bindSw('#scriptCapToggle');
 
 var STOP={the:1,a:1,an:1,and:1,or:1,of:1,to:1,in:1,on:1,at:1,is:1,was:1,were:1,are:1,be:1,been:1,it:1,its:1,this:1,that:1,he:1,she:1,they:1,we:1,you:1,i:1,ek:1,ka:1,ki:1,ke:1,ko:1,me:1,mein:1,ne:1,se:1,tha:1,thi:1,thay:1,hai:1,hain:1,ho:1,aur:1,phir:1,bhi:1,ye:1,wo:1,woh:1,kay:1,ky:1,liya:1,gaya:1,din:1,roz:1,log:1};
 var sourceMode='photos';
+try{ var __pxSaved=localStorage.getItem('de-pexels-key'); if(__pxSaved){ var __pxIn=$('#pexelsKey'); if(__pxIn) __pxIn.value=__pxSaved; } }catch(__e){}
+var __pxClear=$('#pexelsClearKey'); if(__pxClear) __pxClear.addEventListener('click',function(){ try{ localStorage.removeItem('de-pexels-key'); }catch(__e2){} var __pxIn2=$('#pexelsKey'); if(__pxIn2) __pxIn2.value=''; toast('Saved Pexels key cleared'); });
 var scenes=[]; // {text, keyword, results:[], selected:idx, card}
 var scriptMode=false, shownIdx=-1;
 
@@ -2439,6 +2888,7 @@ function searchCommonsPhoto(q){ return searchCommons(q,'image'); }
 function searchStock(q){
   if(sourceMode==='videos'){
     var key=($('#pexelsKey').value||'').trim();
+    if(key){ try{ localStorage.setItem('de-pexels-key',key); }catch(__e){} }
     if(key){
       // Pexels first — if nothing is found or it fails, use Commons (no key)
       return searchPexelsVideo(q,key).then(function(res){
@@ -2858,9 +3308,11 @@ renderChars();
 /* tool */
 var elVoices=[], elAudioUrl=null;
 function elSetStatus(m, ok){ var s=$('#elStatus'); if(!s) return; s.innerHTML=m; s.className='tts-status'+(ok?' ok':''); }
+try{ var __elSaved=localStorage.getItem('de-el-key'); if(__elSaved){ var __elIn=$('#elKey'); if(__elIn) __elIn.value=__elSaved; } }catch(__e){}
 $('#elLoadBtn').addEventListener('click',function(){
   var key=($('#elKey').value||'').trim();
   if(!key){ elSetStatus('⚠️ Paste your ElevenLabs API key first — it is free from elevenlabs.io.'); return; }
+  try{ localStorage.setItem('de-el-key',key); }catch(__e){}
   elSetStatus('<span class="spin"></span>Loading voices from ElevenLabs…');
   fetch('https://api.elevenlabs.io/v1/voices',{headers:{'xi-api-key':key}}).then(function(r){
     if(!r.ok) throw new Error('HTTP '+r.status);
@@ -2881,6 +3333,7 @@ $('#elLoadBtn').addEventListener('click',function(){
     elSetStatus('⚠️ Voices failed to load ('+err.message+'). Check that your key is correct, keep the internet on, and try again. Free account keys also work.');
   });
 });
+$('#elClearKey').addEventListener('click',function(){ try{ localStorage.removeItem('de-el-key'); }catch(__e){} var __elIn2=$('#elKey'); if(__elIn2) __elIn2.value=''; elSetStatus('Saved ElevenLabs key cleared — paste a key to use ElevenLabs voices again.'); });
 $('#elSpeakBtn').addEventListener('click',function(){
   var key=($('#elKey').value||'').trim();
   var sel=$('#elVoiceSel'); var vi=parseInt(sel.value);
@@ -2966,15 +3419,15 @@ $('#enhUpscaleSeg').addEventListener('click',function(e){
   $$('#enhUpscaleSeg button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
   var up=b.dataset.up;
   if(up!=='1'){ var rb=document.querySelector('#resSeg button[data-res="1080"]'); if(rb) rb.click(); }
-  var st=$('#enhStatus'); if(st) st.textContent= up==='1' ? 'Upscale 1× — original export size.' : '✅ Upscale '+up.replace('15','1.5')+'× set — the export will render at the highest resolution (1080 profile), and sharpness will lift the quality further.';
-  toast('Upscale: '+up.replace('15','1.5')+'×');
+  var st=$('#enhStatus'); if(st) st.textContent= up==='1' ? 'Standard profile — the browser export renders at 540×960.' : '✅ 1080 profile set — the browser export still renders at 720×1280 max, so this lifts sharpness, not pixels beyond that.';
+  toast('Export profile: '+(up==='1'?'Standard':(up==='15'?'HD+ (1080 profile)':'Full HD (1080 profile)')));
 });
 
 /* ---------- AUDIO ENHANCER (WebAudio) ---------- */
-var actx=null, nodes=null, audVals={bass:0,treb:0,clar:0,gain:100};
+var actx=null, nodes=null, audConnected=false, audVals={bass:0,treb:0,clar:0,gain:100};
 function audStatus(m,ok){ var s=$('#audStatus'); if(s){ s.textContent=m; s.className='tts-status'+(ok?' ok':''); } }
 function ensureAudio(){
-  if(actx){ if(actx.resume) actx.resume(); return true; }
+  if(actx){ if(actx.resume) actx.resume(); if(audConnected) return true; try{ actx.close(); }catch(e){} actx=null; nodes=null; }
   try{
     var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
     actx=new AC();
@@ -2986,13 +3439,16 @@ function ensureAudio(){
     var gn=actx.createGain();
     bass.connect(treb); treb.connect(clar); clar.connect(lp); lp.connect(comp); comp.connect(gn); gn.connect(actx.destination);
     nodes={bass:bass,treb:treb,clar:clar,lp:lp,comp:comp,gain:gn};
+    var tapped=false;
     [['#videoEl'],['#audioEl']].forEach(function(sel){
       var el=$(sel[0]); if(!el) return;
-/* tool */
+      try{ var src=actx.createMediaElementSource(el); src.connect(bass); tapped=true; }catch(e){ /* already tapped by another audio context (e.g. Noise Removal) */ }
     });
+    audConnected=tapped;
+    if(!tapped){ audStatus('⚠️ Could not tap the audio — turn Noise Removal off and try Audio Enhancer again.'); return false; }
     applyAudVals();
     return true;
-  }catch(e){ return false; }
+  }catch(e){ audStatus('⚠️ WebAudio is not supported in this browser — try Chrome.'); return false; }
 }
 function applyAudVals(){
   $('#audBassOut').textContent=audVals.bass+' dB'; $('#audTrebOut').textContent=audVals.treb+' dB'; $('#audClarOut').textContent=audVals.clar+' dB'; $('#audGainOut').textContent=audVals.gain+'%';
@@ -3011,7 +3467,7 @@ $('#audPresetGrid').addEventListener('click',function(e){
   audVals={bass:p[0],treb:p[1],clar:p[2],gain:p[3]};
   $('#audBass').value=p[0]; $('#audTreb').value=p[1]; $('#audClar').value=p[2]; $('#audGain').value=p[3];
   if(b.dataset.aud==='off'){ applyAudVals(); audStatus('Audio enhancer off — original audio.'); return; }
-  if(!ensureAudio()){ audStatus('⚠️ WebAudio is not supported in this browser — try Chrome.'); return; }
+  if(!ensureAudio()){ return; }
   if(nodes) nodes.lp.frequency.setTargetAtTime(p[4], actx.currentTime, 0.05);
   applyAudVals();
   audStatus('✅ Audio Enhance applied: '+b.querySelector('b').textContent+' — play the video to hear the difference in the sound.', true);
@@ -3020,7 +3476,8 @@ $('#audPresetGrid').addEventListener('click',function(e){
 [['#audBass','bass'],['#audTreb','treb'],['#audClar','clar'],['#audGain','gain']].forEach(function(pair){
   $(pair[0]).addEventListener('input',function(){
     audVals[pair[1]]=parseInt(this.value);
-    if(actx) applyAudVals(); else { $('#audBassOut').textContent=audVals.bass+' dB'; $('#audTrebOut').textContent=audVals.treb+' dB'; $('#audClarOut').textContent=audVals.clar+' dB'; $('#audGainOut').textContent=audVals.gain+'%'; }
+    if(!nodes){ if(!ensureAudio()){ $('#audBassOut').textContent=audVals.bass+' dB'; $('#audTrebOut').textContent=audVals.treb+' dB'; $('#audClarOut').textContent=audVals.clar+' dB'; $('#audGainOut').textContent=audVals.gain+'%'; return; } }
+    applyAudVals();
   });
 });
 
@@ -3230,6 +3687,10 @@ var toastEl=$('#toast'), toastT2;
 function toast2(m){ if(!toastEl) return; toastEl.textContent=m; toastEl.style.display='block'; clearTimeout(toastT2); toastT2=setTimeout(function(){toastEl.style.display='none'},2400); }
 var AC=null, sfxBus=null;
 function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); sfxBus=AC.createGain(); sfxBus.gain.value=(parseInt($('#sfxVol').value)||80)/100; sfxBus.connect(AC.destination); }catch(e){ AC=null; } } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+/* Export hook: the export engine records through this same AudioContext so
+   synthesised SFX (which live on sfxBus) can be mixed into the file. */
+window.__DE_sfxCtx=function(){ ac(); return AC; };
+window.__DE_sfxBus=function(){ ac(); return sfxBus; };
 function noiseBuf(dur){ var d=AC.createBuffer(1,Math.max(1,Math.floor(AC.sampleRate*dur)),AC.sampleRate), ch=d.getChannelData(0); for(var i=0;i<ch.length;i++)ch[i]=Math.random()*2-1; return d; }
 function adsr(g,t0,peak,dur){ g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(Math.max(0.0002,peak),t0+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur); }
 function tone(type,f0,f1,dur,peak,when){ if(!ac())return; var t0=AC.currentTime+(when||0); var o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(Math.max(1,f0),t0); if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t0+dur); adsr(g,t0,peak||0.5,dur); o.connect(g); g.connect(sfxBus); o.start(t0); o.stop(t0+dur+0.05); }
@@ -3402,7 +3863,7 @@ var tg=$('#transGrid'); if(tg)tg.addEventListener('click',function(e){ if(e.targ
     if(a==='newvideo'){ enterEditor('media'); var vf=document.getElementById('videoFile'); if(vf) setTimeout(function(){ vf.click(); },120); }
     else if(a==='editphoto'){ enterEditor('media'); var vf2=document.getElementById('videoFile'); if(vf2) setTimeout(function(){ vf2.click(); },120); hvToast('Select a photo — add text / filters in the editor'); }
     else if(a==='openproject'){ enterEditor(); }
-    else if(a==='desktop'){ enterEditor(); hvToast('This editor opens full-size on desktop'); }
+    else if(a==='desktop'){ enterEditor(); hvToast('You are already in the editor — on a desktop, widen the window for the full two-column layout'); }
     else if(a==='alltools'){ document.getElementById('allToolsSheet').classList.add('open'); }
   });
 /* tool */
@@ -3743,8 +4204,13 @@ function nrApply(){
 function nrInit(){
   if(nrCtx){ if(nrCtx.resume)nrCtx.resume(); return true; }
   try{
-    var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ nrStatus('WebAudio is not supported in this browser — try Chrome.'); return false; }
-    nrCtx=new AC();
+    /* Share the SFX/export AudioContext (instead of a private one) so the
+       noise-cleaned audio can also be mixed into an export. A media element
+       can only be tapped by ONE AudioContext, so sharing is what makes the
+       export able to use this cleaned feed. */
+    var shared=(window.__DE_sfxCtx?window.__DE_sfxCtx():null);
+    if(!shared){ nrStatus('WebAudio is not supported in this browser — try Chrome.'); return false; }
+    nrCtx=shared;
     var hp=nrCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=10;
     var lp=nrCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=18000;
     var gate=nrCtx.createDynamicsCompressor(); gate.threshold.value=-100; gate.knee.value=18; gate.ratio.value=12; gate.attack.value=0.004; gate.release.value=0.24;
@@ -3753,7 +4219,9 @@ function nrInit(){
     var ok=false;
     ['#videoEl','#audioEl'].forEach(function(sel){ var el=$(sel); if(!el)return; try{ var src=nrCtx.createMediaElementSource(el); src.connect(hp); ok=true; }catch(e){} });
     if(!ok){ nrStatus('Could not tap the audio in this browser — noise removal is unavailable here.'); return false; }
-    nrNodes={hp:hp,lp:lp,gate:gate,gain:gn}; return true;
+    nrNodes={hp:hp,lp:lp,gate:gate,gain:gn};
+    window.__DE_NR={ctx:nrCtx,gain:gn}; /* export hook: cleaned audio feed */
+    return true;
   }catch(e){ nrStatus('Could not start audio processing in this browser.'); return false; }
 }
 var nrTgl=$('#nrToggle');
