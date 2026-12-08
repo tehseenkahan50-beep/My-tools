@@ -1,0 +1,26 @@
+{
+  "background_color": "#0a1633",
+  "description": "Urdu voice calculator aur naam-wala lena-dena ledger — hisab bolo, sheet banao, PDF download karo.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "com.durrani.voicecalculator",
+  "name": "Urdu Voice Calculator",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Voice Calculator",
+  "start_url": "./index.html",
+  "theme_color": "#0a1633"
+}

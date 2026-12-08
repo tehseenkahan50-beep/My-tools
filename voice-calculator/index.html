@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1633" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Voice Calculator" />
+<meta name="description" content="Urdu voice calculator aur naam-wala lena-dena ledger. Hisab bolo, sheet banao, PDF download karo." />
+<link rel="icon" href="./icon.svg" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAFZElEQVR4nO3dy3HjOhBG4fat2XgCmACcwoTkuJya0/D2Llil0lCiJOLvBtCN8y3nYZPAIUi9qLfff/4a0Oq/0RuA3AgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIkl+jN2Dv++t99CZM7ePzZ/Qm/ONt+PuBKEYxvKdhAdGNr1ElDQiIdOL0z6hrQK+kM3xNntxsY9gpoMe7TTRtZhjVHgEd7SfdeBk4wrEBkU5PQ0Y7MKC7+0M60ToPe1RAt7tBOj11G/+QlzKoZ7jbAQ969sR/BdptKOmMFT0dzisQ9cxmNwXu65BnQNQzp9CG3AKinpnFNeQTEPXML6ghh4CoJ4uIhpwvoqlnctM9CuO9Ganp0yc9D1T15FX+JTzHiXN7T3SBwX16OF7+Qfad/fj8GX8RXezkdWp3Vt73HZ+L6NRH5PfXe8MItv2veXhNWWNAqcfumrgjjIPDCpR3+XGZ/rwNuUxcS0B5h+ya416sPCDqCpR3+YF5TN+in413XzNqLEINTgdUYKSCdmHNkZFWIM5fBYiTuOgpDF6WCyj0RFPgLHbWcgHB17mAro8wLoDKuJ7Ks4soKxAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUGyXECht7de8N7ZywUEXwQEyYoBBZ1oFjx/mdmv0Rtwwu5rHCpNWN5dW3EFsoAZSjTlvhYNyFynfNl6bOWAzGniV67HFg/I5OlfvB4jIBMioB7LFdBuwhy/oPTj8+dUDWf//WN5H4JZrofx0S4zd5Rmrqntg4DuIJTXZTqFYUK5AyrwPe3ZdyFZQOVPLul2MFlAmE36gFKfAlJv/CZfQOkW+ddl3LV8Ad1Kehwn3eydlAFlPFKfSrpTKQO6le5oTrfBR7IGlPR4PZJ3d7IGdCvRMZ1oU59KHNDtUZtiYm43Mu/yY6kDsoQNFavHsgeE4dIHlGgRqrf8WIGALElDJeuxGgHZ9A1VrcfKBGQHDQ3P6O42lKnHKgVkBxMzsKG7v7pSPVYsIJupoRXqsXoB2XFD3TI6+l316rGSAdnxVEVn9ODnl6zHqgZkDycsIqPHP7NqPVb7c2HbtB3N6+XPldl9GmLhdDaVA9p8fP48nubrv31lvl9fvcrXYysEZM+Womtep7YV0tksEdDm9Yz037KOhQLaxGW0Wjqb5QLaPL0RR8OPWtOiAV003HNo8WJ2Vg9o5zqO1Pd96qbsE4nog4AgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIknMBPXitEXmdfVPvNVYgSAgIEgKCRAqIy6ACxEk8HRBvzCusYXJ5S+shDpVXqAF9f71PNdDzn1WLDVfLNdBUQwAvbdPq8Chs/oMed7lMXGNALELFNE+oz/NALELpeE1Z+0X009umDMHS2EAZNLdnoieMCUccJ0sKqOGD5RjO9yPb6grEKSM1ffqcX0xlEZqc+wQ5BMSJLIuI+434rEA0NL+gu9W4ncJoaGZx9zryvAaioTmF3inL+SKahmYTfZ+1t99//vr+RCv9/WqJ9JmFkPdET/79gSvodgyHrECbdb7yaCqdhz0wIDteeMgowpDRjg1oQ0bRBo5wj4Ds2TUQJbWZYVQ7BbThPvC62cawa0AbHpHF6X/4DQhoQ0a+Rq3cwwK6oCTF8DP++IB26Omx4cXsTBcQcuH2LpAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECT/A28NAqmcJLgeAAAAAElFTkSuQmCC" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<title>Urdu Voice Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<script src="./jspdf.umd.min.js"></script>
+<style>
+:root{
+  color-scheme:dark;
+  --navy-950:#060f26; --navy-900:#0a1633; --navy-850:#0d1d42; --navy-800:#12234e; --navy-700:#1a2f63;
+  --gold:#e8b33c; --gold-2:#f5cd6b; --gold-deep:#b9831c;
+  --ink:#f4f6fd; --muted:#9fb0d8; --faint:#6d7fae;
+  --card:#101f45; --card-2:#0c1836; --line:rgba(159,176,216,.16);
+  --red:#ff8a7a; --green:#5fd68b;
+  --r-lg:22px; --r-md:16px; --r-sm:11px;
+  --tabbar-h:64px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  margin:0; font-family:"Manrope",system-ui,sans-serif; color:var(--ink);
+  background:radial-gradient(120% 60% at 50% -10%, #16295c 0%, var(--navy-950) 55%) fixed, var(--navy-950);
+  overflow:hidden;
+}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input{font-family:inherit;}
+svg{display:block;}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+.ic.sm{width:15px;height:15px;}
+.ic.lg{width:26px;height:26px;}
+
+/* ---------- App shell : aik screen, scroll nahi ---------- */
+#app{height:100dvh; max-width:520px; margin:0 auto; display:flex; flex-direction:column; position:relative;
+  padding:10px 14px calc(var(--tabbar-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 12px);}
+@media(min-width:640px){ #app{border-left:1px solid var(--line); border-right:1px solid var(--line);} }
+
+.topbar{display:flex; align-items:center; gap:8px; padding:2px 0 8px;}
+.brand{display:flex; align-items:center; gap:9px; min-width:0; flex:1;}
+.brand .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,var(--navy-800),var(--navy-950));
+  border:1px solid rgba(232,179,60,.45); display:grid; place-items:center; color:var(--gold);}
+.brand b{font-family:"Sora",sans-serif; font-size:14.5px; letter-spacing:.2px; display:block; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.brand span{font-size:10.5px; color:var(--muted); display:block;}
+.iconbtn{width:36px;height:36px; min-height:36px; border-radius:50%; background:var(--card); border:1px solid var(--line);
+  display:grid; place-items:center; color:var(--muted);}
+.iconbtn:active{transform:scale(.94);}
+.iconbtn.on{color:#14100a; background:linear-gradient(145deg,var(--gold-2),var(--gold)); border-color:transparent;}
+
+.view{display:none; flex:1; min-height:0; flex-direction:column;}
+.view.active{display:flex;}
+
+/* ---------- Calculator ---------- */
+.sheetbar{display:flex; align-items:center; gap:7px; background:var(--card-2); border:1px solid var(--line);
+  border-radius:999px; padding:4px 5px 4px 13px; margin-bottom:8px;}
+.sheetbar .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;}
+.sheetbar b{font-size:12.5px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.chipbtn{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:var(--gold);
+  background:rgba(232,179,60,.12); border:1px solid rgba(232,179,60,.35); border-radius:999px; padding:5px 10px; min-height:30px;}
+.chipbtn:active{transform:scale(.96);}
+.chipbtn.ghost{color:var(--muted); background:var(--card); border-color:var(--line);}
+
+.modebar{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+.seg{display:flex; background:var(--card-2); border:1px solid var(--line); border-radius:999px; padding:3px; gap:3px;}
+.seg button{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:var(--muted);
+  padding:6px 14px; border-radius:999px; min-height:32px;}
+.seg button.on{background:linear-gradient(145deg,var(--gold-2),var(--gold)); color:#171106; box-shadow:0 4px 14px rgba(232,179,60,.35);}
+.soundwrap{margin-left:auto; display:flex; align-items:center; gap:7px; font-size:11px; font-weight:700; color:var(--muted);}
+.switch{width:42px; height:24px; min-height:24px; border-radius:999px; background:var(--navy-700); position:relative; transition:.2s; flex:none;}
+.switch::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#cdd8f5; transition:.2s;}
+.switch.on{background:linear-gradient(145deg,var(--gold-2),var(--gold-deep));}
+.switch.on::after{left:21px; background:#171106;}
+
+.display{background:linear-gradient(160deg,#13265a,#081230 70%); border:1px solid var(--line); border-radius:var(--r-lg);
+  padding:13px 16px 11px; min-height:104px; display:flex; flex-direction:column; justify-content:flex-end; text-align:right;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);}
+.display .heard{font-size:11.5px; color:var(--gold-2); min-height:15px; text-align:left; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.display .expr{font-size:14px; color:var(--muted); min-height:19px; word-break:break-all; line-height:1.3;}
+.display .result{font-family:"Sora",sans-serif; font-size:clamp(34px,9vw,46px); font-weight:800; line-height:1.05; word-break:break-all;}
+.display .result.small{font-size:27px;}
+
+.voicebar{display:none; align-items:center; gap:10px; margin-top:8px; background:var(--card-2); border:1px solid rgba(232,179,60,.3);
+  border-radius:var(--r-md); padding:8px 10px;}
+.voicebar.show{display:flex;}
+.micbtn{width:46px;height:46px; min-height:46px; border-radius:50%; flex:none; display:grid; place-items:center; color:#171106;
+  background:linear-gradient(145deg,var(--gold-2),var(--gold)); box-shadow:0 6px 18px rgba(232,179,60,.4); position:relative;}
+.micbtn:active{transform:scale(.95);}
+.micbtn.live{animation:pulse 1.1s ease-out infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,179,60,.55);}100%{box-shadow:0 0 0 16px rgba(232,179,60,0);}}
+@media(prefers-reduced-motion:reduce){ .micbtn.live{animation:none;} }
+.voicebar .vtext{flex:1; min-width:0;}
+.voicebar .vtext b{font-size:12.5px; display:block;}
+.voicebar .vtext span{font-size:11px; color:var(--muted); display:block; line-height:1.35;}
+
+.addrow{display:flex; justify-content:flex-end; margin:8px 0 7px;}
+.keypad{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; flex:1; min-height:0;}
+.key{border-radius:999px; background:var(--navy-800); border:1px solid rgba(159,176,216,.08);
+  font-family:"Sora",sans-serif; font-size:clamp(17px,4.6vw,21px); font-weight:700; color:var(--ink);
+  display:grid; place-items:center; min-height:44px; transition:transform .06s;}
+.key:active{transform:scale(.93); background:var(--navy-700);}
+.key.op{color:var(--gold); background:#16264f;}
+.key.fn{color:var(--muted); font-size:15px;}
+.key.clear{color:var(--red); background:#2a1830;}
+.key.eq{background:linear-gradient(145deg,var(--gold-2),var(--gold)); color:#171106; box-shadow:0 8px 20px rgba(232,179,60,.35); font-size:24px;}
+
+.sheetopen{margin-top:9px; width:100%; display:flex; align-items:center; gap:9px; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r-md); padding:9px 13px; min-height:44px; text-align:left;}
+.sheetopen b{font-size:13px; flex:1;}
+.sheetopen span{font-size:11px; color:var(--muted);}
+.sheetopen .chev{color:var(--gold);}
+
+/* ---------- Section panels (History / Backup / Login) ---------- */
+.ptitle{font-family:"Sora",sans-serif; font-size:19px; font-weight:800; margin:2px 0 2px;}
+.psub{font-size:12px; color:var(--muted); margin:0 0 10px;}
+.chips{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
+.chips button{font-size:11.5px; font-weight:700; color:var(--muted); background:var(--card-2); border:1px solid var(--line);
+  border-radius:999px; padding:6px 12px; min-height:32px;}
+.chips button.on{color:#171106; background:linear-gradient(145deg,var(--gold-2),var(--gold)); border-color:transparent;}
+.panel{display:none; flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-right:2px; scrollbar-width:thin;}
+.panel.active{display:block;}
+.panel::-webkit-scrollbar{width:4px;} .panel::-webkit-scrollbar-thumb{background:var(--navy-700); border-radius:4px;}
+
+.pcard{background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 13px; margin-bottom:9px;}
+.pcard .prow{display:flex; align-items:center; gap:10px;}
+.avatar{width:38px;height:38px;border-radius:12px;flex:none; display:grid; place-items:center; font-family:"Sora",sans-serif;
+  font-weight:800; font-size:15px; color:#171106; background:linear-gradient(145deg,var(--gold-2),var(--gold-deep));}
+.pcard .pname{flex:1; min-width:0;}
+.pcard .pname b{font-size:14.5px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.pcard .pname span{font-size:11px; color:var(--muted);}
+.baqaya{text-align:right;}
+.baqaya small{display:block; font-size:9.5px; letter-spacing:.12em; color:var(--faint); font-weight:800;}
+.baqaya b{font-family:"Sora",sans-serif; font-size:17px; color:var(--gold-2);}
+.triple{display:grid; grid-template-columns:1fr 1fr 1fr; gap:7px; margin-top:10px;}
+.triple div{background:var(--card-2); border-radius:10px; padding:7px 9px;}
+.triple small{display:block; font-size:9.5px; letter-spacing:.1em; color:var(--faint); font-weight:800;}
+.triple b{font-size:13.5px; font-family:"Sora",sans-serif;}
+.lines{margin-top:9px; border-top:1px dashed var(--line); padding-top:7px; display:none;}
+.pcard.open .lines{display:block;}
+.line{display:flex; gap:8px; font-size:12px; padding:4px 0; color:var(--muted); align-items:baseline;}
+.line b{color:var(--ink); margin-left:auto; font-family:"Sora",sans-serif; font-size:12.5px;}
+.line .tag{font-size:9.5px; font-weight:800; letter-spacing:.06em; padding:2px 7px; border-radius:999px; flex:none;}
+.tag.dena{background:rgba(232,179,60,.15); color:var(--gold-2);}
+.tag.diya{background:rgba(95,214,139,.14); color:var(--green);}
+.tag.kata{background:rgba(255,138,122,.14); color:var(--red);}
+.cardbtns{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;}
+.minibtn{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:var(--muted);
+  background:var(--card-2); border:1px solid var(--line); border-radius:999px; padding:5px 11px; min-height:30px;}
+.minibtn.gold{color:var(--gold); border-color:rgba(232,179,60,.4); background:rgba(232,179,60,.1);}
+.minibtn:active{transform:scale(.96);}
+
+.totalsband{background:linear-gradient(145deg,#16295c,#0c1836); border:1px solid rgba(232,179,60,.35); border-radius:var(--r-md);
+  padding:11px 13px; margin-bottom:10px; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center;}
+.totalsband small{display:block; font-size:9px; letter-spacing:.1em; color:var(--faint); font-weight:800;}
+.totalsband b{font-family:"Sora",sans-serif; font-size:14.5px;}
+.totalsband .tb b{color:var(--gold-2); font-size:16.5px;}
+
+.empty{border:1.5px dashed var(--line); border-radius:var(--r-md); padding:20px 14px; text-align:center; color:var(--muted); font-size:12.5px;}
+.empty b{color:var(--ink); display:block; font-size:13.5px; margin-bottom:3px;}
+
+.setrow{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:11px 13px; margin-bottom:9px;}
+.setrow .st{flex:1;} .setrow .st b{font-size:13.5px; display:block;} .setrow .st span{font-size:11.5px; color:var(--muted); display:block; margin-top:1px;}
+.bigbtn{width:100%; display:flex; align-items:center; justify-content:center; gap:8px; font-size:13.5px; font-weight:800;
+  border-radius:var(--r-md); padding:12px; min-height:46px; margin-bottom:9px;}
+.bigbtn.gold{background:linear-gradient(145deg,var(--gold-2),var(--gold)); color:#171106; box-shadow:0 8px 20px rgba(232,179,60,.3);}
+.bigbtn.dark{background:var(--card); border:1px solid var(--line); color:var(--ink);}
+.bigbtn.danger{background:rgba(255,138,122,.1); border:1px solid rgba(255,138,122,.4); color:var(--red);}
+.bigbtn:active{transform:scale(.98);}
+.field{margin-bottom:10px;}
+.field label{font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--faint); display:block; margin-bottom:5px;}
+.field input{width:100%; background:var(--card-2); border:1px solid var(--line); border-radius:var(--r-sm); color:var(--ink);
+  font-size:15px; padding:11px 13px; min-height:44px; outline:none;}
+.field input:focus{border-color:var(--gold);}
+.note{font-size:11.5px; color:var(--muted); line-height:1.55;}
+.toast{position:fixed; left:50%; bottom:calc(var(--tabbar-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 22px);
+  transform:translate(-50%,16px); background:#f7ead0; color:#241a05; font-size:12.5px; font-weight:700; padding:10px 16px;
+  border-radius:999px; box-shadow:0 12px 30px rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:.25s; z-index:80; max-width:88vw; text-align:center;}
+.toast.show{opacity:1; transform:translate(-50%,0);}
+
+/* ---------- Bottom tab bar ---------- */
+.tabbar{position:fixed; left:50%; transform:translateX(-50%); width:min(520px,100%);
+  bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  padding:8px 12px 10px; z-index:50;}
+.tabbar .inner{background:rgba(10,20,46,.92); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:20px;
+  display:grid; grid-template-columns:repeat(4,1fr); padding:5px; box-shadow:0 14px 34px rgba(0,0,0,.5);}
+.tabbar button{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:700; color:var(--faint);
+  padding:6px 2px; border-radius:14px; min-height:46px; justify-content:center;}
+.tabbar button .ic{width:19px;height:19px;}
+.tabbar button.on{color:#171106; background:linear-gradient(145deg,var(--gold-2),var(--gold));}
+
+/* ---------- Overlays : sheet, lock, modal, splash ---------- */
+.overlay{position:fixed; inset:0; z-index:60; background:var(--navy-950); display:none; flex-direction:column;
+  max-width:520px; margin:0 auto; padding:12px 14px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+.overlay.show{display:flex;}
+.overlay .ohead{display:flex; align-items:center; gap:9px; margin-bottom:10px;}
+.overlay .ohead b{font-family:"Sora",sans-serif; font-size:16.5px; flex:1;}
+.overlay .obody{flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;}
+.overlay .obody::-webkit-scrollbar{width:4px;} .overlay .obody::-webkit-scrollbar-thumb{background:var(--navy-700); border-radius:4px;}
+.addform{background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:12px; margin-bottom:10px;}
+.addform .grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.addform input{background:var(--card-2); border:1px solid var(--line); border-radius:var(--r-sm); color:var(--ink); font-size:14px; padding:9px 11px; width:100%; min-height:40px; outline:none;}
+.addform input:focus{border-color:var(--gold);}
+.ledger-voice{display:flex; gap:8px; margin-bottom:10px;}
+.ledger-voice input{flex:1; background:var(--card-2); border:1px solid var(--line); border-radius:999px; color:var(--ink); font-size:13px; padding:9px 14px; min-height:42px; outline:none;}
+.ledger-voice input:focus{border-color:var(--gold);}
+
+#lockScreen{background:radial-gradient(120% 60% at 50% -10%, #16295c, var(--navy-950) 60%); z-index:90; align-items:center; justify-content:center; text-align:center;}
+#lockScreen .mark{width:74px;height:74px;border-radius:22px;background:linear-gradient(145deg,var(--navy-800),var(--navy-950)); border:1px solid rgba(232,179,60,.5); display:grid; place-items:center; color:var(--gold); margin-bottom:14px;}
+.pinrow{display:flex; gap:10px; justify-content:center; margin:16px 0 6px;}
+.pinrow i{width:13px;height:13px;border-radius:50%;border:2px solid var(--gold); display:block;}
+.pinrow i.fill{background:var(--gold);}
+.pinkpad{display:grid; grid-template-columns:repeat(3,64px); gap:10px; justify-content:center; margin-top:12px;}
+.pinkpad button{height:56px; border-radius:50%; background:var(--card); border:1px solid var(--line); font-family:"Sora",sans-serif; font-size:19px; font-weight:700;}
+.pinkpad button:active{background:var(--navy-700); transform:scale(.94);}
+
+.modalwrap{position:fixed; inset:0; z-index:95; background:rgba(3,7,18,.72); display:none; align-items:flex-end; justify-content:center;}
+.modalwrap.show{display:flex;}
+.modal{background:var(--navy-850); border:1px solid var(--line); border-radius:22px 22px 0 0; width:min(520px,100%);
+  padding:18px 16px calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+.modal h3{font-family:"Sora",sans-serif; margin:0 0 6px; font-size:16px;}
+.modal p{font-size:12.5px; color:var(--muted); line-height:1.55; margin:0 0 14px;}
+.modal .mrow{display:flex; flex-direction:column; gap:8px;}
+
+#splash{position:fixed; inset:0; z-index:120; background:radial-gradient(120% 70% at 50% 0%, #1a2f63, var(--navy-950) 62%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; transition:opacity .45s;}
+#splash.hide{opacity:0; pointer-events:none; visibility:hidden;}
+#splash .mark{width:88px;height:88px;border-radius:26px;background:linear-gradient(145deg,var(--navy-800),var(--navy-950)); border:1px solid rgba(232,179,60,.55); display:grid; place-items:center; color:var(--gold);}
+#splash b{font-family:"Sora",sans-serif; font-size:20px;}
+#splash span{font-size:12px; color:var(--muted);}
+.privacy-body{font-size:13px; line-height:1.7; color:var(--muted);}
+.privacy-body b{color:var(--ink);}
+</style>
+</head>
+<body>
+
+<div id="splash" aria-hidden="true">
+  <div class="mark"><svg class="ic" style="width:42px;height:42px" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+  <b>Urdu Voice Calculator</b>
+  <span>Hisab bolo — sheet tayyar</span>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+      <div><b>Urdu Voice Calculator</b><span>Hisab · Voice · Ledger</span></div>
+    </div>
+    <button class="iconbtn" id="btnInstall" title="App install karo" style="display:none"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></button>
+    <button class="iconbtn" id="btnPrivacy" title="Privacy Policy"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></button>
+  </div>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="view active" id="view-calc">
+    <div class="sheetbar">
+      <span class="dot"></span><b id="sheetNameLbl">Meri Hisab Sheet</b>
+      <button class="chipbtn" id="btnRenameSheet"><svg class="ic sm" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg>Rename</button>
+    </div>
+
+    <div class="modebar">
+      <div class="seg" role="group" aria-label="Type ya Voice">
+        <button id="modeType" class="on"><svg class="ic sm" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg>Type</button>
+        <button id="modeVoice"><svg class="ic sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>Voice</button>
+      </div>
+      <div class="soundwrap">
+        <svg class="ic sm" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span id="soundLbl">Awaz ON</span>
+        <button class="switch on" id="soundToggle" aria-label="Keypad awaz on off"></button>
+      </div>
+    </div>
+
+    <div class="display">
+      <div class="heard" id="heardLbl"></div>
+      <div class="expr" id="exprLbl">&nbsp;</div>
+      <div class="result" id="resultLbl">0</div>
+    </div>
+
+    <div class="voicebar" id="voiceBar">
+      <button class="micbtn" id="micBtn" aria-label="Bolna shuru karo"><svg class="ic lg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
+      <div class="vtext"><b id="micState">Mic dabao aur bolo</b><span id="micHint">Bolo: "panch sau jama teen sau, barabar"</span></div>
+    </div>
+
+    <div class="addrow">
+      <button class="chipbtn" id="btnAddToSheet"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Sheet me Add</button>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button class="key clear" data-k="C">C</button>
+      <button class="key fn" data-k="back"><svg class="ic" viewBox="0 0 24 24"><path d="M21 5H9L3 12l6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m12 9.5 5 5m0-5-5 5"/></svg></button>
+      <button class="key fn" data-k="%">%</button>
+      <button class="key op" data-k="/">÷</button>
+      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+      <button class="key op" data-k="*">×</button>
+      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+      <button class="key op" data-k="-">−</button>
+      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+      <button class="key op" data-k="+">+</button>
+      <button class="key fn" data-k="neg">±</button>
+      <button class="key" data-k="0">0</button>
+      <button class="key" data-k=".">.</button>
+      <button class="key eq" data-k="=">=</button>
+    </div>
+
+    <button class="sheetopen" id="btnOpenSheet">
+      <svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg>
+      <b>Hisab Sheet Kholo</b><span id="sheetSummary">0 log · Baqaya Rs 0</span>
+      <svg class="ic chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="view" id="view-history">
+    <h2 class="ptitle">History</h2>
+    <p class="psub">Sab logon ka ledger, saari sheets aur hisab lines — har cheez apne section me.</p>
+    <div class="chips" id="histChips">
+      <button data-p="ledger" class="on">Ledger · Sab Log</button>
+      <button data-p="sheets">Sheets</button>
+      <button data-p="lines">Hisab Lines</button>
+      <button data-p="setting">Auto-Delete Setting</button>
+    </div>
+    <div class="panel active" id="panel-ledger"></div>
+    <div class="panel" id="panel-sheets"></div>
+    <div class="panel" id="panel-lines"></div>
+    <div class="panel" id="panel-setting">
+      <div class="setrow">
+        <div class="st"><b>History 3 mahine tak rakho</b><span>ON ho to 90 din se purani history khud delete ho jati hai. Delete se pehle backup ki yaad-dihani aati hai.</span></div>
+        <button class="switch on" id="autoDelToggle" aria-label="Auto delete on off"></button>
+      </div>
+      <div class="setrow">
+        <div class="st"><b>Abhi purani history check karo</b><span>90 din se purani lines abhi gin kar dikhao.</span></div>
+        <button class="minibtn gold" id="btnCheckOld">Check</button>
+      </div>
+      <p class="note">Note: Auto-delete sirf hisab lines aur ledger entries par lagta hai jo 90 din se purani hon. Backup lena hamesha mehfooz rehta hai — Backup tab se .json file save kar lo.</p>
+    </div>
+  </section>
+
+  <!-- ============ BACKUP ============ -->
+  <section class="view" id="view-backup">
+    <h2 class="ptitle">Backup</h2>
+    <p class="psub">Poora hisab aik .json file me save karo, ya purani backup wapas lao. Data sirf tumhare phone par rehta hai.</p>
+    <div class="panel active" style="display:block">
+      <button class="bigbtn gold" id="btnBackupDl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Backup Download Karo (.json)</button>
+      <label class="bigbtn dark" for="restoreFile" style="cursor:pointer"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3m0 0 4 4m-4-4L8 7M4 19h16"/></svg>Backup Restore Karo</label>
+      <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" />
+      <button class="bigbtn dark" id="btnFullPdf"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Poori Sheet ki PDF</button>
+      <div class="setrow"><div class="st"><b>Aakhri backup</b><span id="lastBackupLbl">Abhi tak koi backup nahi liya</span></div></div>
+      <button class="bigbtn danger" id="btnWipe"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg>Saara Data Delete Karo</button>
+      <p class="note">Restore karne se maujooda data backup file wale data se badal jaye ga. Pehle confirm manga jaye ga.</p>
+    </div>
+  </section>
+
+  <!-- ============ LOGIN ============ -->
+  <section class="view" id="view-login">
+    <h2 class="ptitle">Login · Profile</h2>
+    <p class="psub">Naam aur PIN sirf is phone par save hote hain — koi server nahi, koi account online nahi banta.</p>
+    <div class="panel active" style="display:block">
+      <div class="pcard"><div class="prow">
+        <div class="avatar" id="profAvatar">T</div>
+        <div class="pname"><b id="profNameLbl">Mehmaan</b><span id="profState">Login nahi hai</span></div>
+        <button class="minibtn gold" id="btnLoginOut">Login</button>
+      </div></div>
+      <div class="field"><label>TUMHARA NAAM</label><input id="inpName" type="text" placeholder="Masalan: Tehseen Durrani" maxlength="40" /></div>
+      <div class="field"><label>NAYA PIN (4 RAKAM)</label><input id="inpPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" /></div>
+      <button class="bigbtn gold" id="btnSaveProfile">Profile Save Karo</button>
+      <div class="setrow">
+        <div class="st"><b>App khulte hi PIN lock</b><span>ON ho to app kholne par pehle PIN manga jaye ga.</span></div>
+        <button class="switch" id="pinLockToggle" aria-label="PIN lock on off"></button>
+      </div>
+      <button class="bigbtn dark" id="btnPrivacy2">Privacy Policy Parho</button>
+      <p class="note">App ki maloomat: Urdu Voice Calculator · Version 1.0.0 · Package com.durrani.voicecalculator</p>
+    </div>
+  </section>
+</div>
+
+<!-- Bottom tabs -->
+<nav class="tabbar"><div class="inner">
+  <button data-view="calc" class="on"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>Calculator</button>
+  <button data-view="history"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8m-4.5 0L6 9.5M12 7.5V12l3.5 2"/></svg>History</button>
+  <button data-view="backup"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></svg>Backup</button>
+  <button data-view="login"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>Login</button>
+</div></nav>
+
+<!-- ============ SHEET OVERLAY ============ -->
+<div class="overlay" id="sheetOverlay">
+  <div class="ohead">
+    <button class="iconbtn" data-close="sheetOverlay"><svg class="ic" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <b id="sheetOverlayTitle">Hisab Sheet</b>
+    <button class="chipbtn" id="btnSheetPdf"><svg class="ic sm" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>PDF</button>
+  </div>
+  <div class="ledger-voice">
+    <input id="ledgerInput" type="text" placeholder='Likho ya bolo: "Ahmed ko 5000 dene thay, 2000 diye, 1000 katay"' />
+    <button class="micbtn" id="ledgerMic" style="width:42px;height:42px;min-height:42px" aria-label="Ledger ke liye bolo"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
+  </div>
+  <button class="bigbtn gold" id="btnLedgerAdd" style="min-height:42px;padding:9px">Ye Hisab Sheet me Add Karo</button>
+  <div class="obody" id="sheetBody"></div>
+</div>
+
+<!-- ============ PRIVACY OVERLAY ============ -->
+<div class="overlay" id="privacyOverlay">
+  <div class="ohead">
+    <button class="iconbtn" data-close="privacyOverlay"><svg class="ic" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <b>Privacy Policy</b>
+  </div>
+  <div class="obody privacy-body">
+    <p><b>Urdu Voice Calculator</b> tumhari privacy ka pura khayal rakhta hai.</p>
+    <p><b>Data kahan rehta hai:</b> Tumhara saara hisab — sheets, ledger, naam, PIN aur settings — sirf tumhare phone ki local storage me rehta hai. Koi server nahi hai, data kahin upload nahi hota.</p>
+    <p><b>Voice:</b> Mic sirf tab chalta hai jab tum khud mic dabate ho. Bol kar pehchanna (speech recognition) tumhare browser / phone ki apni service se hota hai; app khud koi recording save nahi karti.</p>
+    <p><b>Ads aur tracking:</b> Is app me koi ads nahi, koi tracking nahi, koi analytics nahi.</p>
+    <p><b>Backup:</b> Backup file (.json) tum khud download karte ho aur jahan chaho rakh sakte ho. Wo file tumhari apni zimmedari hai.</p>
+    <p><b>Data delete:</b> Backup tab se "Saara Data Delete Karo" dabane par is phone se saara hisab khatam ho jata hai. History ki auto-delete setting ON ho to 90 din purani history khud saaf ho jati hai.</p>
+    <p><b>Rabta:</b> Ye app Tehseen Durrani ki hai. Sawal ho to app ke owner se rabta karo.</p>
+  </div>
+</div>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div class="overlay" id="lockScreen">
+  <div class="mark"><svg class="ic" style="width:36px;height:36px" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+  <b style="font-family:Sora,sans-serif;font-size:18px">PIN daalo</b>
+  <p class="note" id="lockMsg">App lock hai — 4 rakam ka PIN daalo</p>
+  <div class="pinrow" id="pinDots"><i></i><i></i><i></i><i></i></div>
+  <div class="pinkpad" id="pinPad">
+    <button data-p="1">1</button><button data-p="2">2</button><button data-p="3">3</button>
+    <button data-p="4">4</button><button data-p="5">5</button><button data-p="6">6</button>
+    <button data-p="7">7</button><button data-p="8">8</button><button data-p="9">9</button>
+    <button data-p="clr" style="font-size:12px">Saaf</button><button data-p="0">0</button><button data-p="del" style="font-size:12px">⌫</button>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modalwrap" id="modalWrap"><div class="modal">
+  <h3 id="modalTitle">Confirm</h3><p id="modalText"></p>
+  <div class="mrow" id="modalBtns"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ================= Urdu Voice Calculator ================= */
+var $ = function (id) { return document.getElementById(id); };
+var LS_KEY = 'uvc_data_v1';
+
+/* ---------- State ---------- */
+function blankSheet(name) { return { id: 's' + Date.now() + Math.floor(Math.random() * 999), name: name || 'Meri Hisab Sheet', createdAt: Date.now(), entries: [], calcLines: [] }; }
+var DB = loadDB();
+function loadDB() {
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) { var d = JSON.parse(raw); if (d && d.sheets && d.sheets.length) return d; }
+  } catch (e) {}
+  var s = blankSheet('Meri Hisab Sheet');
+  return { sheets: [s], activeSheetId: s.id, settings: { sound: true, autoDelete: true, pinLock: false, pin: '', profileName: '', loggedIn: false }, lastBackupAt: 0, remindedFor: '' };
+}
+function saveDB() { try { localStorage.setItem(LS_KEY, JSON.stringify(DB)); } catch (e) {} }
+function sheet() { return DB.sheets.find(function (s) { return s.id === DB.activeSheetId; }) || DB.sheets[0]; }
+
+/* ---------- Helpers ---------- */
+function fmt(n) { var v = Math.round((+n || 0) * 100) / 100; return (v % 1 === 0 ? v.toLocaleString('en-US') : v.toLocaleString('en-US', { maximumFractionDigits: 2 })); }
+function fmtDate(ts) { var d = new Date(ts); return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var toastTimer = null;
+function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+function personTotals(e) { return { dena: e.dena || 0, diya: e.diya || 0, kata: e.kata || 0, baqaya: (e.dena || 0) - (e.diya || 0) - (e.kata || 0) }; }
+function sheetTotals(sh) { var t = { dena: 0, diya: 0, kata: 0, baqaya: 0 }; sh.entries.forEach(function (e) { var p = personTotals(e); t.dena += p.dena; t.diya += p.diya; t.kata += p.kata; t.baqaya += p.baqaya; }); return t; }
+function allEntries() { var out = []; DB.sheets.forEach(function (sh) { sh.entries.forEach(function (e) { out.push({ sheet: sh, e: e }); }); }); return out; }
+function mergedPeople() {
+  var map = {};
+  allEntries().forEach(function (it) { var k = it.e.person.toLowerCase(); if (!map[k]) map[k] = { person: it.e.person, dena: 0, diya: 0, kata: 0, lines: [] }; var m = map[k]; m.dena += it.e.dena || 0; m.diya += it.e.diya || 0; m.kata += it.e.kata || 0; m.lines.push({ sheetName: it.sheet.name, e: it.e }); });
+  return Object.keys(map).map(function (k) { var m = map[k]; m.baqaya = m.dena - m.diya - m.kata; return m; }).sort(function (a, b) { return b.baqaya - a.baqaya; });
+}
+
+/* ---------- Modal ---------- */
+function showModal(title, text, buttons, inputCfg) {
+  $('modalTitle').textContent = title; $('modalText').textContent = text || '';
+  var old = $('modalInput'); if (old) old.remove();
+  if (inputCfg) { var inp = document.createElement('input'); inp.id = 'modalInput'; inp.type = 'text'; inp.value = inputCfg.value || ''; inp.placeholder = inputCfg.placeholder || ''; inp.maxLength = 60; inp.style.cssText = 'width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:11px;color:var(--ink);font-size:15px;padding:11px 13px;margin-bottom:12px;outline:none;'; $('modalText').after(inp); setTimeout(function () { inp.focus(); }, 60); }
+  var box = $('modalBtns'); box.innerHTML = '';
+  buttons.forEach(function (b) { var btn = document.createElement('button'); btn.className = 'bigbtn ' + (b.cls || 'dark'); btn.style.marginBottom = '0'; btn.textContent = b.label; btn.onclick = function () { hideModal(); if (b.fn) b.fn($('modalInput') ? $('modalInput').value : ''); }; box.appendChild(btn); });
+  var cancel = document.createElement('button'); cancel.className = 'bigbtn dark'; cancel.style.marginBottom = '0'; cancel.textContent = 'Cancel'; cancel.onclick = hideModal; box.appendChild(cancel);
+  $('modalWrap').classList.add('show');
+}
+function hideModal() { $('modalWrap').classList.remove('show'); }
+$('modalWrap').addEventListener('click', function (e) { if (e.target === this) hideModal(); });
+
+/* ---------- Bolna (TTS) ---------- */
+function speakUr(text) {
+  if (!DB.settings.sound) return;
+  try {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    var voices = speechSynthesis.getVoices();
+    var v = voices.find(function (x) { return /ur/i.test(x.lang); }) || voices.find(function (x) { return /hi/i.test(x.lang); });
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'ur-PK'; }
+    u.rate = 1.02;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function () { speechSynthesis.getVoices(); }; } catch (e) {} }
+
+/* ---------- Urdu number words ---------- */
+var NUMWORDS = {
+  zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
+  twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+  ek: 1, do: 2, teen: 3, char: 4, chaar: 4, panch: 5, paanch: 5, chhe: 6, chay: 6, che: 6, saat: 7, aath: 8, nau: 9, das: 10,
+  gyarah: 11, barah: 12, terah: 13, chaudah: 14, pandrah: 15, solah: 16, satrah: 17, atharah: 18, unnees: 19,
+  bees: 20, tees: 30, chalees: 40, chalis: 40, pachas: 50, pachaas: 50, saath: 60, sattar: 70, assi: 80, nabbe: 90, navay: 90,
+  ik: 1, ikkis: 21, bais: 22, teis: 23, chaubees: 24, pachees: 25, pachis: 25, chhabbees: 26, sattais: 27, athais: 28, untees: 29,
+  ikattees: 31, battees: 32, teintees: 33, chauntees: 34, paintees: 35, chhattees: 36, saintees: 37, artees: 38, unchalees: 39
+};
+var BIGWORDS = { sau: 100, so: 100, hundred: 100, hazar: 1000, hazaar: 1000, thousand: 1000, lakh: 100000, lac: 100000, crore: 10000000, karor: 10000000 };
+var OPWORDS = { jama: '+', plus: '+', add: '+', minus: '-', ghatao: '-', manfi: '-', subtract: '-', zarb: '*', multiply: '*', guna: '*', into: '*', taqseem: '/', divide: '/', divided: '/', bata: '/' };
+function wordsToNumbers(text) {
+  var words = String(text).toLowerCase().replace(/[,\u060C]/g, ' ').split(/\s+/).filter(Boolean);
+  var out = [], i = 0;
+  while (i < words.length) {
+    var w = words[i];
+    if (/^\d+(\.\d+)?$/.test(w)) { out.push(w); i++; continue; }
+    if (NUMWORDS[w] !== undefined || BIGWORDS[w] !== undefined) {
+      var total = 0, cur = 0, started = false;
+      while (i < words.length) {
+        var x = words[i];
+        if (NUMWORDS[x] !== undefined) { cur += NUMWORDS[x]; started = true; i++; }
+        else if (BIGWORDS[x] !== undefined) { var b = BIGWORDS[x]; if (b === 100) { cur = (cur || 1) * 100; } else { total += (cur || 1) * b; cur = 0; } started = true; i++; }
+        else break;
+      }
+      if (started) out.push(String(total + cur));
+      continue;
+    }
+    if (OPWORDS[w] !== undefined) { out.push(OPWORDS[w]); i++; continue; }
+    if (w === 'barabar' || w === 'equals' || w === 'equal' || w === 'kitna' || w === 'hua' || w === 'total') { out.push('='); i++; continue; }
+    if (w === 'point' || w === 'asharia' || w === 'dasharia') { out.push('.'); i++; continue; }
+    i++;
+  }
+  return out.join(' ');
+}
+function urduNumberName(n) {
+  var ones = ['zero', 'ek', 'do', 'teen', 'char', 'panch', 'chhe', 'saat', 'aath', 'nau', 'das', 'gyarah', 'barah', 'terah', 'chaudah', 'pandrah', 'solah', 'satrah', 'atharah', 'unnees'];
+  var tens = ['', '', 'bees', 'tees', 'chalees', 'pachas', 'saath', 'sattar', 'assi', 'nabbe'];
+  function two(x) { if (x < 20) return ones[x]; var t = Math.floor(x / 10), r = x % 10; return tens[t] + (r ? ' ' + ones[r] : ''); }
+  function three(x) { var h = Math.floor(x / 100), r = x % 100; return (h ? two(h) + ' sau' + (r ? ' ' : '') : '') + (r ? two(r) : ''); }
+  n = Math.round(Math.abs(n));
+  if (n === 0) return 'zero';
+  var parts = [];
+  var cr = Math.floor(n / 10000000); n %= 10000000;
+  var lk = Math.floor(n / 100000); n %= 100000;
+  var th = Math.floor(n / 1000); n %= 1000;
+  if (cr) parts.push(three(cr) + ' crore');
+  if (lk) parts.push(two(lk) + ' lakh');
+  if (th) parts.push(two(th) + ' hazar');
+  if (n) parts.push(three(n));
+  return parts.join(' ');
+}
+
+/* ---------- Calculator engine ---------- */
+var expr = '';           /* masalan "500+300" */
+var lastResult = null;
+var justEvaluated = false;
+function evalExpr(e) {
+  var tokens = e.match(/(\d+\.?\d*|\.\d+|[+\-*/%])/g);
+  if (!tokens) return null;
+  var prec = { '+': 1, '-': 1, '*': 2, '/': 2, '%': 2 };
+  var out = [], ops = [], expectNum = true, vals = tokens.slice();
+  /* unary minus handle */
+  var cleaned = [];
+  for (var i = 0; i < vals.length; i++) {
+    if ((vals[i] === '-' || vals[i] === '+') && (i === 0 || /[+\-*/%]/.test(vals[i - 1]))) {
+      if (vals[i + 1] && /[\d.]/.test(vals[i + 1])) { cleaned.push((vals[i] === '-' ? '-' : '') + vals[i + 1]); i++; continue; }
+      continue;
+    }
+    cleaned.push(vals[i]);
+  }
+  for (var j = 0; j < cleaned.length; j++) {
+    var t = cleaned[j];
+    if (/^-?[\d.]/.test(t)) { out.push(parseFloat(t)); }
+    else if (prec[t]) { while (ops.length && prec[ops[ops.length - 1]] >= prec[t]) { out.push(ops.pop()); } ops.push(t); }
+  }
+  while (ops.length) out.push(ops.pop());
+  var st = [];
+  for (var k = 0; k < out.length; k++) {
+    var tk = out[k];
+    if (typeof tk === 'number') st.push(tk);
+    else { var b = st.pop(), a = st.pop(); if (a === undefined || b === undefined) return null; if (tk === '+') st.push(a + b); else if (tk === '-') st.push(a - b); else if (tk === '*') st.push(a * b); else if (tk === '/') { if (b === 0) return null; st.push(a / b); } else if (tk === '%') st.push(a * b / 100); }
+  }
+  return st.length === 1 && isFinite(st[0]) ? st[0] : null;
+}
+function prettyExpr(e) { return e.replace(/\*/g, ' × ').replace(/\//g, ' ÷ ').replace(/\+/g, ' + ').replace(/-/g, ' − ').replace(/%/g, ' %'); }
+function exprInUrdu(e) {
+  return e.replace(/(\d+\.?\d*)/g, function (m) { return urduNumberName(parseFloat(m)); }).replace(/\+/g, ' jama ').replace(/-/g, ' manfi ').replace(/\*/g, ' zarb ').replace(/\//g, ' taqseem ').replace(/%/g, ' percent ');
+}
+function renderCalc() {
+  $('exprLbl').innerHTML = expr ? esc(prettyExpr(expr)) : '&nbsp;';
+  var lbl = $('resultLbl');
+  if (expr) { var live = evalExpr(expr); lbl.textContent = live === null ? '…' : fmt(live); lbl.classList.toggle('small', String(fmt(live)).length > 11); }
+  else { lbl.textContent = '0'; lbl.classList.remove('small'); }
+}
+function pressKey(k, silent) {
+  if (k === 'C') { expr = ''; lastResult = null; if (!silent) speakUr('saaf kar diya'); }
+  else if (k === 'back') { expr = expr.slice(0, -1); }
+  else if (k === 'neg') { if (expr) { var m = expr.match(/(\d+\.?\d*)$/); if (m) { var start = expr.length - m[1].length; var before = start > 0 ? expr[start - 1] : ''; if (before === '-') expr = expr.slice(0, start - 1) + expr.slice(start); else expr = expr.slice(0, start) + '-' + expr.slice(start); } } }
+  else if (k === '=') {
+    var r = evalExpr(expr);
+    if (r === null) { toast('Hisab mukammal nahi hai'); return; }
+    lastResult = r;
+    if (!silent) speakUr(exprInUrdu(expr) + ' barabar ' + urduNumberName(r));
+    var sh = sheet(); sh.calcLines.push({ id: 'c' + Date.now(), expr: prettyExpr(expr), result: r, date: Date.now() }); saveDB(); renderSheetBits();
+    expr = String(Math.round(r * 1e10) / 1e10); justEvaluated = true;
+  }
+  else {
+    if (justEvaluated && /[\d.]/.test(k)) expr = '';
+    justEvaluated = false;
+    if (/[+\-*/%]/.test(k) && (expr === '' || /[+\-*/%]$/.test(expr))) { if (expr === '' && k !== '-') { renderCalc(); return; } if (/[+\-*/%]$/.test(expr)) expr = expr.slice(0, -1); }
+    expr += k;
+    if (!silent) {
+      if (/^\d$/.test(k)) speakUr(urduNumberName(parseInt(k, 10)));
+      else if (k === '+') speakUr('jama'); else if (k === '-') speakUr('manfi'); else if (k === '*') speakUr('zarb'); else if (k === '/') speakUr('taqseem'); else if (k === '%') speakUr('percent'); else if (k === '.') speakUr('asharia');
+    }
+  }
+  renderCalc();
+}
+$('keypad').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) pressKey(b.dataset.k); });
+
+/* ---------- Voice recognition ---------- */
+var recog = null, listening = false, recogTarget = 'calc';
+function startListening(target) {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Is browser me voice support nahi hai — Chrome use karo'); return; }
+  if (listening) { try { recog.stop(); } catch (e) {} return; }
+  recogTarget = target || 'calc';
+  try {
+    recog = new SR();
+    recog.lang = 'ur-PK'; recog.interimResults = true; recog.continuous = false; recog.maxAlternatives = 1;
+    var triedEn = false;
+    recog.onstart = function () { listening = true; $('micBtn').classList.add('live'); $('ledgerMic').classList.add('live'); $('micState').textContent = 'Sun raha hun… bolo'; };
+    recog.onresult = function (ev) {
+      var txt = '';
+      for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+      if (recogTarget === 'ledger') { $('ledgerInput').value = txt; return; }
+      $('heardLbl').textContent = '🎙 ' + txt;
+      var conv = wordsToNumbers(txt);
+      var isFinal = ev.results[ev.results.length - 1].isFinal;
+      if (conv) {
+        var eq = conv.indexOf('=') >= 0;
+        var body = conv.replace(/=/g, ' ').replace(/\s+/g, ' ').trim().replace(/\.\s/g, ' ').replace(/\s\./g, '.');
+        /* ledger wala jumla pehchano */
+        if (/(dene|dena|diye|diya|katay|kata|ko mujhe)/i.test(txt) && /\d/.test(body)) { handleLedgerText(txt); return; }
+        var parts = body.split(' ').filter(Boolean);
+        var rebuilt = '';
+        parts.forEach(function (p) { rebuilt += p; });
+        expr = rebuilt.replace(/^[+*/%]+/, '');
+        renderCalc();
+        if (isFinal && eq) pressKey('=', true), speakUr(exprInUrdu(body.replace(/ /g, '')) + ' barabar ' + urduNumberName(evalExpr(expr) || 0));
+      }
+    };
+    recog.onerror = function (ev) {
+      if (!triedEn && (ev.error === 'no-speech' || ev.error === 'language-not-supported')) { triedEn = true; try { recog.stop(); } catch (e) {} var r2 = new SR(); r2.lang = 'en-US'; r2.interimResults = true; recog = r2; wireRecog(r2); try { r2.start(); } catch (e) {} return; }
+      if (ev.error === 'not-allowed') { $('micState').textContent = 'Mic ki ijazat chahiye'; toast('Mic ki ijazat do — browser ki setting se allow karo'); }
+    };
+    recog.onend = function () { listening = false; $('micBtn').classList.remove('live'); $('ledgerMic').classList.remove('live'); if ($('micState').textContent.indexOf('Sun raha') === 0) $('micState').textContent = 'Mic dabao aur bolo'; };
+    recog.start();
+  } catch (e) { toast('Mic shuru nahi ho saka'); }
+}
+function wireRecog(r) { /* fallback recognizer ke liye wahi handlers dobara lagao */ var old = recog; r.onstart = old.onstart; r.onresult = old.onresult; r.onerror = old.onerror; r.onend = old.onend; }
+$('micBtn').addEventListener('click', function () { setMode('voice'); startListening('calc'); });
+$('ledgerMic').addEventListener('click', function () { startListening('ledger'); });
+
+/* ---------- Type / Voice mode ---------- */
+function setMode(m) {
+  $('modeType').classList.toggle('on', m === 'type');
+  $('modeVoice').classList.toggle('on', m === 'voice');
+  $('voiceBar').classList.toggle('show', m === 'voice');
+}
+$('modeType').addEventListener('click', function () { setMode('type'); });
+$('modeVoice').addEventListener('click', function () { setMode('voice'); });
+
+/* ---------- Awaz toggle ---------- */
+function renderSound() { $('soundToggle').classList.toggle('on', DB.settings.sound); $('soundLbl').textContent = DB.settings.sound ? 'Awaz ON' : 'Awaz OFF'; }
+$('soundToggle').addEventListener('click', function () { DB.settings.sound = !DB.settings.sound; saveDB(); renderSound(); if (DB.settings.sound) speakUr('awaz on hai'); else try { speechSynthesis.cancel(); } catch (e) {} });
+
+/* ---------- Ledger parse ---------- */
+function extractNums(text) { var conv = wordsToNumbers(text); var m = conv.match(/\d+(\.\d+)?/g); return m ? m.map(Number) : []; }
+function parseLedger(text) {
+  var t = ' ' + String(text).toLowerCase().replace(/,/g, ' ') + ' ';
+  var nameM = t.match(/\b([a-z][a-z'-]{1,30})\s+ko\b/) || t.match(/\b([a-z][a-z'-]{1,30})\s+ka\s+hisab/);
+  var person = nameM ? nameM[1] : '';
+  if (person) person = person.charAt(0).toUpperCase() + person.slice(1);
+  function near(words) {
+    for (var i = 0; i < words.length; i++) {
+      var idx = t.indexOf(words[i]);
+      if (idx >= 0) {
+        /* raqam aam tor par lafz se pehle aati hai: "5000 dene thay", "2000 diye" */
+        var before = extractNums(t.slice(0, idx));
+        if (before.length) return before[before.length - 1];
+        var after = extractNums(t.slice(idx, idx + words[i].length + 24));
+        if (after.length) return after[0];
+      }
+    }
+    return 0;
+  }
+  var dena = near(['dene thay', 'dene hain', 'dena hai', 'dene', 'dena', 'lena hai', 'lene']);
+  var diya = near(['diye', 'diya', 'de diye', 'ada kiye']);
+  var kata = near(['katay', 'kata', 'katay gaye', 'cut']);
+  if (!dena && !diya && !kata) { var all = extractNums(t); if (all.length) { dena = all[0] || 0; diya = all[1] || 0; kata = all[2] || 0; } }
+  return { person: person, dena: dena || 0, diya: diya || 0, kata: kata || 0 };
+}
+function addLedgerEntry(person, dena, diya, kata) {
+  var sh = sheet();
+  var found = sh.entries.find(function (e) { return e.person.toLowerCase() === person.toLowerCase(); });
+  if (found) { found.dena += dena; found.diya += diya; found.kata += kata; found.lines.push({ kind: 'mix', dena: dena, diya: diya, kata: kata, date: Date.now() }); }
+  else { sh.entries.push({ id: 'e' + Date.now(), person: person, dena: dena, diya: diya, kata: kata, date: Date.now(), lines: [{ kind: 'mix', dena: dena, diya: diya, kata: kata, date: Date.now() }] }); }
+  saveDB(); renderSheetBits(); renderSheetBody(); renderHistory();
+}
+function handleLedgerText(txt) {
+  var p = parseLedger(txt);
+  if (!p.person) { toast('Naam samajh nahi aaya — "Ahmed ko 5000 dene thay…" aise bolo'); return; }
+  if (!p.dena && !p.diya && !p.kata) { toast('Raqam samajh nahi aayi'); return; }
+  addLedgerEntry(p.person, p.dena, p.diya, p.kata);
+  var b = p.dena - p.diya - p.kata;
+  toast(p.person + ' ki sheet me add ho gaya — Baqaya Rs ' + fmt(b));
+  speakUr(p.person + ' ka hisab add ho gaya. baqaya ' + urduNumberName(b) + ' rupay');
+  openSheet();
+}
+$('btnLedgerAdd').addEventListener('click', function () { var v = $('ledgerInput').value.trim(); if (!v) { toast('Pehle hisab likho ya mic se bolo'); return; } handleLedgerText(v); $('ledgerInput').value = ''; });
+
+/* ---------- Sheet render ---------- */
+function totalsBandHTML(t) { return '<div class="totalsband"><div><small>DENA</small><b>Rs ' + fmt(t.dena) + '</b></div><div><small>DIYA</small><b>Rs ' + fmt(t.diya) + '</b></div><div><small>KATA</small><b>Rs ' + fmt(t.kata) + '</b></div><div class="tb"><small>BAQAYA</small><b>Rs ' + fmt(t.baqaya) + '</b></div></div>'; }
+function personCardHTML(e, withSheetTag) {
+  var t = personTotals(e);
+  var lines = (e.lines || []).map(function (l) {
+    var bits = [];
+    if (l.dena) bits.push('<span class="line"><span class="tag dena">DENA</span>' + fmtDate(l.date) + '<b>Rs ' + fmt(l.dena) + '</b></span>');
+    if (l.diya) bits.push('<span class="line"><span class="tag diya">DIYA</span>' + fmtDate(l.date) + '<b>Rs ' + fmt(l.diya) + '</b></span>');
+    if (l.kata) bits.push('<span class="line"><span class="tag kata">KATA</span>' + fmtDate(l.date) + '<b>Rs ' + fmt(l.kata) + '</b></span>');
+    return bits.join('');
+  }).join('');
+  return '<div class="pcard" data-person="' + esc(e.person) + '">' +
+    '<div class="prow"><div class="avatar">' + esc(e.person.charAt(0).toUpperCase()) + '</div>' +
+    '<div class="pname"><b>' + esc(e.person) + '</b><span>' + (withSheetTag ? esc(withSheetTag) + ' · ' : '') + fmtDate(e.date) + '</span></div>' +
+    '<div class="baqaya"><small>BAQAYA</small><b>Rs ' + fmt(t.baqaya) + '</b></div></div>' +
+    '<div class="triple"><div><small>DENA</small><b>Rs ' + fmt(t.dena) + '</b></div><div><small>DIYA</small><b>Rs ' + fmt(t.diya) + '</b></div><div><small>KATA</small><b>Rs ' + fmt(t.kata) + '</b></div></div>' +
+    '<div class="lines">' + (lines || '<span class="line">Koi tafseel nahi</span>') + '</div>' +
+    '<div class="cardbtns"><button class="minibtn" data-act="toggle">Tafseel</button>' +
+    '<button class="minibtn gold" data-act="pdf">PDF Download Karo</button>' +
+    '<button class="minibtn" data-act="rename">Rename</button>' +
+    '<button class="minibtn" data-act="del">Delete</button></div></div>';
+}
+function renderSheetBits() {
+  var sh = sheet(); var t = sheetTotals(sh);
+  $('sheetNameLbl').textContent = sh.name;
+  $('sheetOverlayTitle').textContent = sh.name;
+  $('sheetSummary').textContent = sh.entries.length + ' log · Baqaya Rs ' + fmt(t.baqaya);
+}
+function renderSheetBody() {
+  var sh = sheet(); var t = sheetTotals(sh);
+  var html = totalsBandHTML(t);
+  if (!sh.entries.length) html += '<div class="empty"><b>Sheet khaali hai</b>Upar wale khane me hisab likho ya mic se bolo — masalan "Ahmed ko 5000 dene thay, 2000 diye, 1000 katay".</div>';
+  sh.entries.slice().reverse().forEach(function (e) { html += personCardHTML(e, ''); });
+  html += '<div class="addform"><b style="font-size:13px">Haath se entry add karo</b><div class="grid" style="margin-top:9px">' +
+    '<input id="afName" placeholder="Naam" style="grid-column:1/-1" />' +
+    '<input id="afDena" type="number" inputmode="numeric" placeholder="Dena (Rs)" /><input id="afDiya" type="number" inputmode="numeric" placeholder="Diya (Rs)" />' +
+    '<input id="afKata" type="number" inputmode="numeric" placeholder="Kata (Rs)" /><button class="chipbtn" id="afAdd" style="justify-content:center">Add Karo</button></div></div>';
+  $('sheetBody').innerHTML = html;
+  $('afAdd').addEventListener('click', function () {
+    var nm = $('afName').value.trim(); if (!nm) { toast('Naam likho'); return; }
+    addLedgerEntry(nm, +$('afDena').value || 0, +$('afDiya').value || 0, +$('afKata').value || 0);
+    toast(nm + ' ki entry add ho gayi');
+  });
+}
+function openSheet() { renderSheetBody(); $('sheetOverlay').classList.add('show'); }
+$('btnOpenSheet').addEventListener('click', openSheet);
+document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { $(b.dataset.close).classList.remove('show'); }); });
+
+/* card actions (sheet + history dono par) */
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-act]'); if (!btn) return;
+  var card = btn.closest('[data-person]'); if (!card) return;
+  var person = card.dataset.person; var act = btn.dataset.act;
+  if (act === 'toggle') { card.classList.toggle('open'); btn.textContent = card.classList.contains('open') ? 'Band Karo' : 'Tafseel'; }
+  if (act === 'pdf') { var mp = mergedPeople().find(function (p) { return p.person === person; }); if (mp) makePersonPDF(mp); }
+  if (act === 'rename') {
+    showModal('Naam badlo', person + ' ka naya naam likho:', [{ label: 'Save Karo', cls: 'gold', fn: function (v) { v = (v || '').trim(); if (!v) return; DB.sheets.forEach(function (sh) { sh.entries.forEach(function (en) { if (en.person === person) en.person = v; }); }); saveDB(); renderAll(); toast('Naam badal gaya: ' + v); } }], { value: person, placeholder: 'Naya naam' });
+  }
+  if (act === 'del') {
+    showModal('Entry delete karo?', person + ' ki entry is sheet se delete ho jaye gi.', [{ label: 'Delete Karo', cls: 'danger', fn: function () { DB.sheets.forEach(function (sh) { sh.entries = sh.entries.filter(function (en) { return en.person !== person; }); }); saveDB(); renderAll(); toast(person + ' ki entry delete ho gayi'); } }]);
+  }
+});
+
+/* ---------- Sheet rename + add result ---------- */
+$('btnRenameSheet').addEventListener('click', function () {
+  showModal('Sheet ka naam badlo', 'Is hisab sheet ka naya naam likho:', [{ label: 'Save Karo', cls: 'gold', fn: function (v) { v = (v || '').trim(); if (!v) return; sheet().name = v; saveDB(); renderSheetBits(); renderHistory(); toast('Sheet ka naam: ' + v); } }], { value: sheet().name, placeholder: 'Masalan: Ahmed ka hisab' });
+});
+$('btnAddToSheet').addEventListener('click', function () {
+  var r = lastResult !== null ? lastResult : evalExpr(expr);
+  if (r === null || r === undefined) { toast('Pehle koi hisab karo, phir add karo'); return; }
+  var sh = sheet(); sh.calcLines.push({ id: 'c' + Date.now(), expr: prettyExpr(expr || String(r)), result: r, date: Date.now(), manual: true }); saveDB(); renderHistory(); toast('Jawab Rs ' + fmt(r) + ' sheet me add ho gaya'); speakUr('jawab sheet me add ho gaya');
+});
+
+/* ---------- History render ---------- */
+function renderHistory() {
+  /* Ledger panel */
+  var people = mergedPeople();
+  var gt = { dena: 0, diya: 0, kata: 0, baqaya: 0 }; people.forEach(function (p) { gt.dena += p.dena; gt.diya += p.diya; gt.kata += p.kata; gt.baqaya += p.baqaya; });
+  var lh = totalsBandHTML(gt);
+  if (!people.length) lh += '<div class="empty"><b>Abhi koi ledger nahi</b>Calculator se sheet khol kar pehli entry add karo.</div>';
+  people.forEach(function (p) { lh += personCardHTML({ person: p.person, dena: p.dena, diya: p.diya, kata: p.kata, date: Date.now(), lines: p.lines.map(function (x) { return x.e; }).reduce(function (acc, e) { return acc.concat(e.lines || []); }, []) }, p.lines[0] ? p.lines[0].sheetName : ''); });
+  if (people.length) lh += '<button class="bigbtn gold" id="histFullPdf">Sab ki PDF Download Karo</button>';
+  $('panel-ledger').innerHTML = lh;
+  var fp = $('histFullPdf'); if (fp) fp.addEventListener('click', makeFullPDF);
+
+  /* Sheets panel */
+  var sh = DB.sheets.map(function (s) {
+    var t = sheetTotals(s);
+    return '<div class="pcard"><div class="prow"><div class="avatar">' + esc(s.name.charAt(0).toUpperCase()) + '</div><div class="pname"><b>' + esc(s.name) + '</b><span>' + s.entries.length + ' log · ' + fmtDate(s.createdAt) + (s.id === DB.activeSheetId ? ' · Active' : '') + '</span></div><div class="baqaya"><small>BAQAYA</small><b>Rs ' + fmt(t.baqaya) + '</b></div></div>' +
+      '<div class="cardbtns">' + (s.id !== DB.activeSheetId ? '<button class="minibtn gold" data-sheet-open="' + s.id + '">Ye Sheet Kholo</button>' : '') +
+      '<button class="minibtn" data-sheet-rename="' + s.id + '">Rename</button><button class="minibtn gold" data-sheet-pdf="' + s.id + '">PDF</button>' +
+      (DB.sheets.length > 1 ? '<button class="minibtn" data-sheet-del="' + s.id + '">Delete</button>' : '') + '</div></div>';
+  }).join('');
+  sh += '<button class="bigbtn dark" id="btnNewSheet">+ Nayi Sheet Banao</button>';
+  $('panel-sheets').innerHTML = sh;
+  $('btnNewSheet').addEventListener('click', function () { showModal('Nayi sheet', 'Nayi hisab sheet ka naam likho:', [{ label: 'Banao', cls: 'gold', fn: function (v) { var ns = blankSheet((v || '').trim() || 'Nayi Sheet'); DB.sheets.push(ns); DB.activeSheetId = ns.id; saveDB(); renderAll(); switchView('calc'); toast('Nayi sheet ban gayi'); } }], { placeholder: 'Masalan: Dukaan ka hisab' }); });
+  $('panel-sheets').querySelectorAll('[data-sheet-open]').forEach(function (b) { b.addEventListener('click', function () { DB.activeSheetId = b.dataset.sheetOpen; saveDB(); renderAll(); switchView('calc'); }); });
+  $('panel-sheets').querySelectorAll('[data-sheet-rename]').forEach(function (b) { b.addEventListener('click', function () { var s = DB.sheets.find(function (x) { return x.id === b.dataset.sheetRename; }); showModal('Sheet rename', 'Naya naam likho:', [{ label: 'Save Karo', cls: 'gold', fn: function (v) { v = (v || '').trim(); if (v) { s.name = v; saveDB(); renderAll(); } } }], { value: s.name }); }); });
+  $('panel-sheets').querySelectorAll('[data-sheet-pdf]').forEach(function (b) { b.addEventListener('click', function () { var s = DB.sheets.find(function (x) { return x.id === b.dataset.sheetPdf; }); makeSheetPDF(s); }); });
+  $('panel-sheets').querySelectorAll('[data-sheet-del]').forEach(function (b) { b.addEventListener('click', function () { showModal('Sheet delete?', 'Ye sheet aur is ka saara hisab delete ho jaye ga.', [{ label: 'Delete Karo', cls: 'danger', fn: function () { DB.sheets = DB.sheets.filter(function (x) { return x.id !== b.dataset.sheetDel; }); if (DB.activeSheetId === b.dataset.sheetDel) DB.activeSheetId = DB.sheets[0].id; saveDB(); renderAll(); } }]); }); });
+
+  /* Lines panel */
+  var lines = [];
+  DB.sheets.forEach(function (s) { s.calcLines.forEach(function (c) { lines.push({ sheetName: s.name, c: c }); }); });
+  lines.sort(function (a, b) { return b.c.date - a.c.date; });
+  var ll = lines.length ? lines.slice(0, 60).map(function (it) { return '<div class="pcard" style="padding:9px 13px"><div class="prow"><div class="pname"><b style="font-size:13.5px">' + esc(it.c.expr) + ' = ' + fmt(it.c.result) + '</b><span>' + esc(it.sheetName) + ' · ' + fmtDate(it.c.date) + '</span></div><button class="minibtn" data-line-del="' + it.c.id + '">Delete</button></div></div>'; }).join('') : '<div class="empty"><b>Koi hisab line nahi</b>Calculator me hisab kar ke barabar (=) dabao, line yahan aaye gi.</div>';
+  $('panel-lines').innerHTML = ll;
+  $('panel-lines').querySelectorAll('[data-line-del]').forEach(function (b) { b.addEventListener('click', function () { DB.sheets.forEach(function (s) { s.calcLines = s.calcLines.filter(function (c) { return c.id !== b.dataset.lineDel; }); }); saveDB(); renderHistory(); }); });
+  $('autoDelToggle').classList.toggle('on', DB.settings.autoDelete);
+}
+$('histChips').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; $('histChips').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['ledger', 'sheets', 'lines', 'setting'].forEach(function (p) { $('panel-' + p).classList.toggle('active', p === b.dataset.p); }); });
+$('autoDelToggle').addEventListener('click', function () { DB.settings.autoDelete = !DB.settings.autoDelete; saveDB(); renderHistory(); toast(DB.settings.autoDelete ? 'Auto-delete ON — 90 din purani history saaf hogi' : 'Auto-delete OFF — history hamesha rahe gi'); });
+$('btnCheckOld').addEventListener('click', function () { var old = countOld(); toast(old ? old + ' purani lines mili (90 din se zyada)' : 'Koi purani history nahi hai'); if (old) askAutoDelete(old); });
+
+/* ---------- Auto delete (3 mahine) ---------- */
+var NINETY = 90 * 24 * 60 * 60 * 1000;
+function countOld() { var n = 0, cut = Date.now() - NINETY; DB.sheets.forEach(function (s) { s.calcLines.forEach(function (c) { if (c.date < cut) n++; }); s.entries.forEach(function (e) { (e.lines || []).forEach(function (l) { if (l.date < cut) n++; }); }); }); return n; }
+function doAutoDelete() { var cut = Date.now() - NINETY; DB.sheets.forEach(function (s) { s.calcLines = s.calcLines.filter(function (c) { return c.date >= cut; }); s.entries.forEach(function (e) { e.lines = (e.lines || []).filter(function (l) { return l.date >= cut; }); }); }); saveDB(); renderAll(); }
+function askAutoDelete(n) {
+  showModal('Backup ki yaad-dihani', n + ' hisab lines 3 mahine (90 din) se purani hain. Auto-delete ON hai — delete karne se pehle backup le lo, taake hisab mehfooz rahe.', [
+    { label: 'Backup Lo', cls: 'gold', fn: function () { downloadBackup(); setTimeout(function () { askAutoDelete(countOld()); }, 400); } },
+    { label: 'Abhi Delete Karo', cls: 'danger', fn: function () { doAutoDelete(); toast('Purani history delete ho gayi'); } },
+    { label: 'Baad Me', cls: 'dark', fn: function () {} }
+  ]);
+}
+function checkAutoDeleteOnOpen() {
+  if (!DB.settings.autoDelete) return;
+  var n = countOld(); if (!n) return;
+  var key = new Date().toDateString();
+  if (DB.remindedFor === key) return;
+  DB.remindedFor = key; saveDB();
+  setTimeout(function () { askAutoDelete(n); }, 1200);
+}
+
+/* ---------- PDF (Roman Urdu) ---------- */
+function pdfDoc() { if (!window.jspdf) { toast('PDF library load nahi hui — internet check karo'); return null; } return new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' }); }
+function pdfHeader(doc, title, sub) {
+  doc.setFillColor(10, 22, 51); doc.rect(0, 0, 595, 86, 'F');
+  doc.setFillColor(232, 179, 60); doc.rect(0, 86, 595, 4, 'F');
+  doc.setTextColor(245, 205, 107); doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.text('Urdu Voice Calculator', 40, 36);
+  doc.setTextColor(255, 255, 255); doc.setFontSize(13); doc.text(title, 40, 58);
+  doc.setFontSize(9); doc.setTextColor(159, 176, 216); doc.text(sub + '  ·  Tareekh: ' + fmtDate(Date.now()), 40, 74);
+  doc.setTextColor(20, 20, 20);
+}
+function pdfTotalsBlock(doc, y, t) {
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5);
+  doc.text('Total Dena:   Rs ' + fmt(t.dena), 40, y); y += 18;
+  doc.text('Total Diya:   Rs ' + fmt(t.diya), 40, y); y += 18;
+  doc.text('Total Kata:   Rs ' + fmt(t.kata), 40, y); y += 20;
+  doc.setFillColor(10, 22, 51); doc.roundedRect(40, y - 14, 250, 26, 5, 5, 'F');
+  doc.setTextColor(245, 205, 107); doc.text('BAQAYA:  Rs ' + fmt(t.baqaya), 50, y + 3); doc.setTextColor(20, 20, 20);
+  return y + 34;
+}
+function pdfPersonSection(doc, y, p) {
+  if (y > 720) { doc.addPage(); y = 56; }
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5); doc.text(p.person, 40, y); y += 6;
+  doc.setDrawColor(232, 179, 60); doc.setLineWidth(1.4); doc.line(40, y, 130, y); y += 16;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
+  var lines = [];
+  (p.lines || []).forEach(function (l) { lines.push(l); });
+  if (!lines.length && (p.dena || p.diya || p.kata)) lines = [{ dena: p.dena, diya: p.diya, kata: p.kata, date: p.date || Date.now() }];
+  lines.forEach(function (l) {
+    if (l.dena) { doc.text(fmtDate(l.date) + '   —   Dena:  Rs ' + fmt(l.dena), 48, y); y += 15; }
+    if (l.diya) { doc.text(fmtDate(l.date) + '   —   Diya:  Rs ' + fmt(l.diya), 48, y); y += 15; }
+    if (l.kata) { doc.text(fmtDate(l.date) + '   —   Kata:  Rs ' + fmt(l.kata), 48, y); y += 15; }
+    if (y > 740) { doc.addPage(); y = 56; }
+  });
+  y = pdfTotalsBlock(doc, y + 2, { dena: p.dena, diya: p.diya, kata: p.kata, baqaya: p.baqaya !== undefined ? p.baqaya : p.dena - p.diya - p.kata });
+  return y + 10;
+}
+function safeName(s) { return String(s || 'hisab').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'hisab'; }
+function makePersonPDF(p) {
+  var doc = pdfDoc(); if (!doc) return;
+  pdfHeader(doc, p.person + ' ka Hisab', 'Urdu Voice Calculator — Lena Dena Sheet');
+  var y = pdfPersonSection(doc, 122, { person: p.person, dena: p.dena, diya: p.diya, kata: p.kata, baqaya: p.baqaya, date: Date.now(), lines: (p.lines || []).reduce(function (acc, x) { return acc.concat((x.e && x.e.lines) || x.lines || []); }, []) });
+  doc.save(safeName(p.person) + '-hisab.pdf'); toast(p.person + ' ki PDF download ho gayi');
+}
+function makeSheetPDF(sh) {
+  var doc = pdfDoc(); if (!doc) return;
+  if (!sh.entries.length) { toast('Sheet khaali hai — pehle entry add karo'); return; }
+  pdfHeader(doc, sh.name, 'Urdu Voice Calculator — Poori Sheet');
+  var y = 122;
+  sh.entries.forEach(function (e) { var t = personTotals(e); y = pdfPersonSection(doc, y, { person: e.person, dena: t.dena, diya: t.diya, kata: t.kata, baqaya: t.baqaya, date: e.date, lines: e.lines }); });
+  doc.save(safeName(sh.name) + '.pdf'); toast('Sheet ki PDF download ho gayi');
+}
+function makeFullPDF() {
+  var people = mergedPeople();
+  if (!people.length) { toast('Ledger khaali hai — pehle entry add karo'); return; }
+  var doc = pdfDoc(); if (!doc) return;
+  pdfHeader(doc, 'Sab Logon ka Hisab', 'Urdu Voice Calculator — Mukammal Ledger');
+  var y = 122;
+  people.forEach(function (p) { y = pdfPersonSection(doc, y, { person: p.person, dena: p.dena, diya: p.diya, kata: p.kata, baqaya: p.baqaya, date: Date.now(), lines: p.lines.reduce(function (acc, x) { return acc.concat(x.e.lines || []); }, []) }); });
+  doc.save('poora-hisab.pdf'); toast('Poori sheet ki PDF download ho gayi');
+}
+$('btnSheetPdf').addEventListener('click', function () { makeSheetPDF(sheet()); });
+$('btnFullPdf').addEventListener('click', makeFullPDF);
+
+/* ---------- Backup / Restore ---------- */
+function downloadBackup() {
+  var blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'urdu-voice-calculator-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  DB.lastBackupAt = Date.now(); saveDB(); renderBackupBits(); toast('Backup download ho gaya');
+}
+function renderBackupBits() { $('lastBackupLbl').textContent = DB.lastBackupAt ? fmtDate(DB.lastBackupAt) + ' ko backup liya gaya' : 'Abhi tak koi backup nahi liya'; }
+$('btnBackupDl').addEventListener('click', downloadBackup);
+$('restoreFile').addEventListener('change', function () {
+  var f = this.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    try {
+      var d = JSON.parse(rd.result);
+      if (!d || !d.sheets || !d.settings) throw new Error('bad');
+      showModal('Backup restore karo?', 'Maujooda saara data is backup se badal jaye ga. Ye amal wapas nahi ho ga.', [{ label: 'Restore Karo', cls: 'gold', fn: function () { DB = d; saveDB(); renderAll(); toast('Backup restore ho gaya'); } }]);
+    } catch (e) { toast('Ye file sahi backup nahi lagti'); }
+  };
+  rd.readAsText(f); this.value = '';
+});
+$('btnWipe').addEventListener('click', function () {
+  showModal('Saara data delete?', 'Saari sheets, ledger aur history is phone se khatam ho jayegi. Pehle backup lene ka mashwara hai.', [
+    { label: 'Backup Pehle Lo', cls: 'gold', fn: function () { downloadBackup(); } },
+    { label: 'Delete Karo', cls: 'danger', fn: function () { localStorage.removeItem(LS_KEY); DB = loadDB(); expr = ''; lastResult = null; renderAll(); renderCalc(); toast('Saara data delete ho gaya'); } }
+  ]);
+});
+
+/* ---------- Login / Profile / PIN ---------- */
+function renderProfile() {
+  var nm = DB.settings.profileName || '';
+  $('profNameLbl').textContent = nm || 'Mehmaan';
+  $('profAvatar').textContent = (nm || 'M').charAt(0).toUpperCase();
+  $('profState').textContent = DB.settings.loggedIn ? 'Login hai · PIN ' + (DB.settings.pin ? 'set hai' : 'set nahi') : 'Login nahi hai';
+  $('btnLoginOut').textContent = DB.settings.loggedIn ? 'Logout' : 'Login';
+  $('pinLockToggle').classList.toggle('on', DB.settings.pinLock);
+  if (nm && !$('inpName').value) $('inpName').value = nm;
+}
+$('btnSaveProfile').addEventListener('click', function () {
+  var nm = $('inpName').value.trim(); var pin = $('inpPin').value.trim();
+  if (nm) DB.settings.profileName = nm;
+  if (pin) { if (!/^\d{4}$/.test(pin)) { toast('PIN 4 rakam ka hona chahiye'); return; } DB.settings.pin = pin; $('inpPin').value = ''; }
+  DB.settings.loggedIn = true; saveDB(); renderProfile(); toast('Profile save ho gaya');
+});
+$('btnLoginOut').addEventListener('click', function () {
+  if (DB.settings.loggedIn) { DB.settings.loggedIn = false; saveDB(); renderProfile(); toast('Logout ho gaya'); }
+  else {
+    if (!DB.settings.pin) { toast('Pehle naam aur PIN set kar ke Profile Save karo'); return; }
+    openLock('login');
+  }
+});
+$('pinLockToggle').addEventListener('click', function () {
+  if (!DB.settings.pin) { toast('Pehle 4 rakam ka PIN set karo'); return; }
+  DB.settings.pinLock = !DB.settings.pinLock; saveDB(); renderProfile(); toast(DB.settings.pinLock ? 'PIN lock ON — app khulne par PIN manga jaye ga' : 'PIN lock OFF');
+});
+
+/* ---------- Lock screen ---------- */
+var pinBuf = '', lockMode = 'unlock';
+function openLock(mode) { lockMode = mode || 'unlock'; pinBuf = ''; drawPin(); $('lockMsg').textContent = lockMode === 'login' ? 'Login ke liye apna PIN daalo' : 'App lock hai — 4 rakam ka PIN daalo'; $('lockScreen').classList.add('show'); }
+function drawPin() { $('pinDots').querySelectorAll('i').forEach(function (d, i) { d.classList.toggle('fill', i < pinBuf.length); }); }
+$('pinPad').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-p]'); if (!b) return; var p = b.dataset.p;
+  if (p === 'clr') pinBuf = ''; else if (p === 'del') pinBuf = pinBuf.slice(0, -1); else if (pinBuf.length < 4) pinBuf += p;
+  drawPin();
+  if (pinBuf.length === 4) {
+    if (pinBuf === DB.settings.pin) { $('lockScreen').classList.remove('show'); DB.settings.loggedIn = true; saveDB(); renderProfile(); toast('Khush aamdeed, ' + (DB.settings.profileName || 'dost')); pinBuf = ''; }
+    else { $('lockMsg').textContent = 'Ghalat PIN — dobara koshish karo'; pinBuf = ''; setTimeout(drawPin, 250); }
+  }
+});
+
+/* ---------- Navigation ---------- */
+function switchView(v) {
+  ['calc', 'history', 'backup', 'login'].forEach(function (x) { $('view-' + x).classList.toggle('active', x === v); });
+  document.querySelectorAll('.tabbar [data-view]').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
+  if (v === 'history') renderHistory();
+}
+document.querySelectorAll('.tabbar [data-view]').forEach(function (b) { b.addEventListener('click', function () { switchView(b.dataset.view); }); });
+$('btnPrivacy').addEventListener('click', function () { $('privacyOverlay').classList.add('show'); });
+$('btnPrivacy2').addEventListener('click', function () { $('privacyOverlay').classList.add('show'); });
+
+/* ---------- PWA install ---------- */
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; $('btnInstall').style.display = 'grid'; });
+$('btnInstall').addEventListener('click', function () { if (deferredPrompt) { deferredPrompt['prompt'](); deferredPrompt.userChoice.then(function () { deferredPrompt = null; $('btnInstall').style.display = 'none'; }); } });
+if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {} }
+
+/* ---------- Init ---------- */
+function renderAll() { renderSheetBits(); renderSheetBody(); renderHistory(); renderProfile(); renderBackupBits(); renderSound(); renderCalc(); }
+renderAll();
+setTimeout(function () { $('splash').classList.add('hide'); setTimeout(function () { var sp = $('splash'); if (sp) sp.remove(); }, 600); }, 650);
+if (DB.settings.pinLock && DB.settings.pin) { DB.settings.loggedIn = false; openLock('unlock'); }
+checkAutoDeleteOnOpen();
+</script>
+</body>
+</html>
