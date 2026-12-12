@@ -44,9 +44,10 @@
 <meta name="twitter:description" content="I break down AI tools, income skills and digital growth — simply.">
 <!-- Fonts: Space Grotesk 700 (display) / Plus Jakarta Sans 400-500 (body) /
      JetBrains Mono 500 (eyebrow labels) / Noto Nastaliq Urdu. Google Fonts only. -->
+<link rel="preload" as="image" href="assets/hero-visual.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet">
 <!-- JSON-LD preserved VERBATIM from v3 / live baseline. -->
 <script type="application/ld+json">
 {
@@ -611,6 +612,18 @@ p{margin:0}
 }
 .sticky-wa:hover{background:#4BE07F;text-decoration:none}
 @media (max-width:560px){.sticky-wa span{display:none}.sticky-wa{padding:12px 16px;font-size:1.3rem}}
+
+/* Mobile + anchor fixes (2026-12-12) */
+section[id],[id]{scroll-margin-top:110px}
+@media (max-width:640px){
+  h1{font-size:2.55rem;line-height:1.12}
+  h2{font-size:2rem}
+  .hero{padding:40px 0 56px}
+  .hero .lead{font-size:1.08rem;margin:18px 0 10px}
+  .hero .urdu{margin-bottom:20px}
+  .hero-badge{margin-bottom:16px}
+  .sticky-wa{right:12px;bottom:12px;min-height:48px;padding:10px 14px;font-size:1.15rem}
+}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5150282983135360"
      crossorigin="anonymous"></script>
@@ -620,7 +633,7 @@ p{margin:0}
 <div class="nav-float">
   <div class="nav-pill">
     <a class="brand" href="/" aria-label="DURRANI — home">
-      <img class="brand-logo" src="/assets/durrani-logo.png" alt="DURRANI Official Logo" width="1091" height="350" fetchpriority="high">
+      <img class="brand-logo" src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" fetchpriority="high">
       <span class="brand-micro">Made by<br>Tehseen</span>
     </a>
     <nav aria-label="Main">
@@ -655,7 +668,7 @@ p{margin:0}
 <!-- ================= HERO — split layout, static radial lighting ================= -->
 <section class="hero" id="hero">
   <!-- AI image prompt: Abstract dark indigo background with a large soft violet and blue radial light in the center, subtle fine grain, faint dot grid fading at the edges, very clean and premium, no objects, 16:9 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-  <img class="hero-glow-img" src="assets/hero-glow.webp" alt="" aria-hidden="true" width="1200" height="675" fetchpriority="high">
+  <img class="hero-glow-img" src="assets/hero-glow.webp" alt="" aria-hidden="true" width="800" height="450" fetchpriority="high">
   <div class="dots" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
@@ -680,7 +693,7 @@ p{margin:0}
     <div class="hero-visual">
       <!-- AI image prompt: Premium 3D render of a floating laptop and smartphone showing a sleek dark AI dashboard and a YouTube channel page, surrounded by glass cards with icons (AI chip, gold coin, play button, chat bubble), layered composition with depth, soft violet radial glow behind, matte glass and gold materials, deep indigo background, cinematic studio lighting, ultra detailed, 4:3 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
       <div class="hero-frame">
-        <img src="assets/hero-visual.webp" alt="Floating laptop and phone showing an AI dashboard and a YouTube channel page, surrounded by glass cards with an AI chip, a gold coin, a play button and a chat bubble" width="1200" height="900" fetchpriority="high">
+        <img src="assets/hero-visual.webp" alt="Floating laptop and phone showing an AI dashboard and a YouTube channel page, surrounded by glass cards with an AI chip, a gold coin, a play button and a chat bubble" width="960" height="720" fetchpriority="high">
       </div>
       <span class="hero-chip tl"><span class="chip-ico" aria-hidden="true">▶</span> 219K+ views</span>
       <span class="hero-chip br"><span class="chip-ico" aria-hidden="true">✦</span> AI tools · <span class="gold">Free</span></span>
@@ -725,7 +738,7 @@ p{margin:0}
         <div>
           <span class="num">00 — Start here</span>
           <!-- AI image prompt: Premium 3D glass-and-gold icon of a rocket launching from a laptop, soft shadow, consistent lighting, 1:1 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-          <div class="learn-icon"><img src="assets/icon-learn-rocket.webp" alt="Rocket launching from a laptop — start from zero" width="512" height="512" loading="lazy"></div>
+          <div class="learn-icon"><img src="assets/icon-learn-rocket.webp" alt="Rocket launching from a laptop — start from zero" width="256" height="256" loading="lazy"></div>
           <h3>Start from zero</h3>
           <p>Zero se start? Perfect, yahin se shuru karo. One lesson at a time — AI basics, then tools, then income, then your brand.</p>
         </div>
@@ -734,28 +747,28 @@ p{margin:0}
       <article class="glass learn-tile">
         <span class="num violet">01</span>
         <!-- AI image prompt: Premium 3D glass-and-gold icon of a neural brain with circuits, soft shadow, consistent lighting, 1:1 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="learn-icon"><img src="assets/icon-learn-basics.webp" alt="Brain with circuit lines — AI basics" width="512" height="512" loading="lazy"></div>
+        <div class="learn-icon"><img src="assets/icon-learn-basics.webp" alt="Brain with circuit lines — AI basics" width="256" height="256" loading="lazy"></div>
         <h3>AI Basics</h3>
         <p>Start from zero — what AI is, how it works, and which tools matter first.</p>
       </article>
       <article class="glass learn-tile">
         <span class="num violet">02</span>
         <!-- AI image prompt: Premium 3D glass-and-gold icon of an AI tools toolbox, soft shadow, consistent lighting, 1:1 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="learn-icon"><img src="assets/icon-learn-tools.webp" alt="Toolbox — AI tools" width="512" height="512" loading="lazy"></div>
+        <div class="learn-icon"><img src="assets/icon-learn-tools.webp" alt="Toolbox — AI tools" width="256" height="256" loading="lazy"></div>
         <h3>AI Tools</h3>
         <p>I test AI tools and show what they can actually do — in simple words, without jargon.</p>
       </article>
       <article class="glass learn-tile">
         <span class="num violet">03</span>
         <!-- AI image prompt: Premium 3D glass-and-gold icon of a rupee and dollar coin stack with an up arrow, soft shadow, consistent lighting, 1:1 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="learn-icon"><img src="assets/icon-learn-income.webp" alt="Stack of coins with an up arrow — online income" width="512" height="512" loading="lazy"></div>
+        <div class="learn-icon"><img src="assets/icon-learn-income.webp" alt="Stack of coins with an up arrow — online income" width="256" height="256" loading="lazy"></div>
         <h3>Online Income</h3>
         <p>Practical ways to earn online: skills, content and digital products, from Pakistan, for anyone starting from zero.</p>
       </article>
       <article class="glass learn-tile">
         <span class="num violet">04</span>
         <!-- AI image prompt: Premium 3D glass-and-gold icon of a personal brand badge with a star, soft shadow, consistent lighting, 1:1 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="learn-icon"><img src="assets/icon-learn-brand.webp" alt="Badge with a star — personal branding" width="512" height="512" loading="lazy"></div>
+        <div class="learn-icon"><img src="assets/icon-learn-brand.webp" alt="Badge with a star — personal branding" width="256" height="256" loading="lazy"></div>
         <h3>Personal Branding</h3>
         <p>I document building a personal brand from scratch — and show others how to do the same.</p>
       </article>
@@ -774,7 +787,7 @@ p{margin:0}
       <article class="glass ch-feature">
         <!-- AI image prompt: Clean dark thumbnail-style background for a YouTube channel card, abstract violet and gold light streaks, subtle play button glass icon in the corner, premium, minimal, 16:9 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
         <div class="ch-thumb">
-          <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — Tehseen Durrani channel" width="1200" height="675" loading="lazy">
+          <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — Tehseen Durrani channel" width="800" height="450" loading="lazy">
           <span class="play" aria-hidden="true">▶</span>
         </div>
         <div class="ch-body">
@@ -789,7 +802,7 @@ p{margin:0}
       <div class="ch-grid2">
         <article class="glass ch-mini">
           <div class="ch-thumb">
-            <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — UOLOGY channel" width="1200" height="675" loading="lazy">
+            <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — UOLOGY channel" width="800" height="450" loading="lazy">
             <span class="initial" aria-hidden="true">U</span>
             <span class="play" aria-hidden="true">▶</span>
           </div>
@@ -804,7 +817,7 @@ p{margin:0}
         </article>
         <article class="glass ch-mini">
           <div class="ch-thumb">
-            <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — Tusa Explainer channel" width="1200" height="675" loading="lazy">
+            <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — Tusa Explainer channel" width="800" height="450" loading="lazy">
             <span class="initial" aria-hidden="true">T</span>
             <span class="play" aria-hidden="true">▶</span>
           </div>
@@ -819,7 +832,7 @@ p{margin:0}
         </article>
         <article class="glass ch-mini">
           <div class="ch-thumb">
-            <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — WraithNook channel" width="1200" height="675" loading="lazy">
+            <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — WraithNook channel" width="800" height="450" loading="lazy">
             <span class="initial" aria-hidden="true">W</span>
             <span class="play" aria-hidden="true">▶</span>
           </div>
@@ -833,7 +846,7 @@ p{margin:0}
         </article>
         <article class="glass ch-mini">
           <div class="ch-thumb">
-            <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — The Kindness Reel channel" width="1200" height="675" loading="lazy">
+            <img src="assets/channel-bg.webp" alt="Violet and gold light streaks — The Kindness Reel channel" width="800" height="450" loading="lazy">
             <span class="initial" aria-hidden="true">K</span>
             <span class="play" aria-hidden="true">▶</span>
           </div>
@@ -871,7 +884,7 @@ p{margin:0}
     <div class="tools-grid" id="toolsGrid">
       <article class="glass tool" data-cat="video">
         <!-- AI image prompt: Premium app-style icon of a video clip on a rounded glass tile, indigo tile with gold and white symbol, soft inner highlight — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="tic"><img src="assets/icon-tool-video.webp" alt="Video clip icon — Durrani Edit" width="512" height="512" loading="lazy"></div>
+        <div class="tic"><img src="assets/icon-tool-video.webp" alt="Video clip icon — Durrani Edit" width="256" height="256" loading="lazy"></div>
         <h3>Durrani Edit <span class="badge badge-free">Free</span></h3>
         <p class="what">Short video editor</p>
         <p>My own short video editor — trim, captions, 7,000 filters, AI Studio and more. Free, in your browser.</p>
@@ -879,7 +892,7 @@ p{margin:0}
       </article>
       <article class="glass tool" data-cat="ai pdf">
         <!-- AI image prompt: Premium app-style icon of a voice waveform on a rounded glass tile, indigo tile with gold and white symbol, soft inner highlight — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="tic"><img src="assets/icon-tool-voice.webp" alt="Voice waveform icon — Urdu Voice Calculator" width="512" height="512" loading="lazy"></div>
+        <div class="tic"><img src="assets/icon-tool-voice.webp" alt="Voice waveform icon — Urdu Voice Calculator" width="256" height="256" loading="lazy"></div>
         <h3>Urdu Voice Calculator <span class="badge badge-new">New</span> <span class="badge badge-free">Free</span></h3>
         <p class="what">Voice + keypad calculator</p>
         <p>Speak your hisab in Urdu or English — it types it into the calculator and builds a full lena-dena sheet, with Roman Urdu PDF export.</p>
@@ -887,7 +900,7 @@ p{margin:0}
       </article>
       <article class="glass tool" data-cat="ai">
         <!-- AI image prompt: Premium app-style icon of a robot head on a rounded glass tile, indigo tile with gold and white symbol, soft inner highlight — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="tic"><img src="assets/icon-tool-bot.webp" alt="Robot head icon — Instagram Auto DM Bot" width="512" height="512" loading="lazy"></div>
+        <div class="tic"><img src="assets/icon-tool-bot.webp" alt="Robot head icon — Instagram Auto DM Bot" width="256" height="256" loading="lazy"></div>
         <h3>Instagram Auto DM Bot <span class="badge badge-new">New</span> <span class="badge badge-free">Free</span></h3>
         <p class="what">Comment to DM automation</p>
         <p>Comment on any post, bot DMs you, follow karo to apne links pao — website, WhatsApp, Facebook aur YouTube. Apne links se apna bot banao, free.</p>
@@ -897,7 +910,7 @@ p{margin:0}
            no product link or payment gateway exists, so none is invented. -->
       <article class="glass tool" data-cat="ai">
         <!-- AI image prompt: Premium app-style icon of a chat bubble with a sparkle on a rounded glass tile, indigo tile with gold and white symbol, soft inner highlight — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="tic"><img src="assets/icon-tool-support.webp" alt="Chat bubble with a sparkle icon — SUPPORTLY AI" width="512" height="512" loading="lazy"></div>
+        <div class="tic"><img src="assets/icon-tool-support.webp" alt="Chat bubble with a sparkle icon — SUPPORTLY AI" width="256" height="256" loading="lazy"></div>
         <h3>SUPPORTLY AI <span class="badge badge-paid">Paid</span></h3>
         <p class="what">AI support assistant builder</p>
         <p class="price">PKR 399 <small>one-time</small></p>
@@ -906,7 +919,7 @@ p{margin:0}
       </article>
       <article class="glass tool" data-cat="image">
         <!-- AI image prompt: Premium app-style icon of an image magic wand on a rounded glass tile, indigo tile with gold and white symbol, soft inner highlight — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="tic"><img src="assets/icon-tool-dart.webp" alt="Image magic wand icon — Dart" width="512" height="512" loading="lazy"></div>
+        <div class="tic"><img src="assets/icon-tool-dart.webp" alt="Image magic wand icon — Dart" width="256" height="256" loading="lazy"></div>
         <h3>Dart</h3>
         <p class="what">Create images &amp; video</p>
         <p>Create images, edit photos and make motion videos — free, in your browser.</p>
@@ -914,7 +927,7 @@ p{margin:0}
       </article>
       <article class="glass tool" data-cat="">
         <!-- AI image prompt: Premium app-style icon of a calculator on a rounded glass tile, indigo tile with gold and white symbol, soft inner highlight — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="tic"><img src="assets/icon-tool-calc.webp" alt="Calculator icon — D Calculator" width="512" height="512" loading="lazy"></div>
+        <div class="tic"><img src="assets/icon-tool-calc.webp" alt="Calculator icon — D Calculator" width="256" height="256" loading="lazy"></div>
         <h3>D Calculator <span class="badge badge-free">Free</span></h3>
         <p class="what">Scientific calculator</p>
         <p>Full scientific calculator — sin, cos, log, roots and more. Free, offline, in your browser.</p>
@@ -975,7 +988,7 @@ p{margin:0}
     </div>
     <div class="glass giveaway-banner">
       <!-- AI image prompt: Luxurious 3D golden trophy and a gift box with a violet ribbon on a dark pedestal, soft golden rim light, deep indigo backdrop, elegant and premium, empty space on the right, 16:9 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-      <div class="prize"><img src="assets/giveaway-prize.webp" alt="Golden trophy and a gift box with a violet ribbon on a dark pedestal — giveaway prize" width="1200" height="675" loading="lazy"></div>
+      <div class="prize"><img src="assets/giveaway-prize.webp" alt="Golden trophy and a gift box with a violet ribbon on a dark pedestal — giveaway prize" width="800" height="450" loading="lazy"></div>
       <div>
         <h2>Enter the giveaway.</h2>
         <p class="lede">Enter below and you could win a free AI course — learn AI tools step by step, free.</p>
@@ -985,7 +998,7 @@ p{margin:0}
           <li><span class="step-num" aria-hidden="true">03</span><span><b>Follow on Instagram</b> — @tehseendurraniofficial for daily AI + money lessons.</span></li>
         </ol>
         <a class="btn" href="https://whatsapp.com/channel/0029VbEniug4SpkCXJriUZ0P" target="_blank" rel="noopener">Join Giveaway — It's Free</a>
-        <p class="giveaway-close">Entries close 12 December 2026. One winner, picked at random. The winner is announced on my YouTube channel and WhatsApp channel.</p>
+        <p class="giveaway-close">New giveaway jald aa raha hai — coming soon. One winner, picked at random. The winner is announced on my YouTube channel and WhatsApp channel.</p>
       </div>
     </div>
   </div>
@@ -1006,7 +1019,7 @@ p{margin:0}
     <div class="proof-grid">
       <div class="glass proof-preview">
         <!-- AI image prompt: Premium glass-style WhatsApp chat preview with green, violet and white bubbles, small avatar circles and emoji reactions, dark background, soft shadows, clean UI mockup, 16:9 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <img src="assets/community.webp" alt="Glass-style chat preview with green, violet and white bubbles — community chat" width="1200" height="675" loading="lazy">
+        <img src="assets/community.webp" alt="Glass-style chat preview with green, violet and white bubbles — community chat" width="800" height="450" loading="lazy">
         <span class="illus-tag">Illustrative preview</span>
       </div>
       <div class="proof-facts">
@@ -1104,7 +1117,7 @@ p{margin:0}
     <div class="video-layout">
       <div class="player-frame">
         <!-- AI image prompt: Sleek dark browser window frame with a thin gradient border of violet to gold, soft outer glow, empty screen area, premium UI mockup, top-down slightly angled, 16:9 — consistent style, deep indigo, violet and gold palette, soft studio lighting, high detail, no text -->
-        <div class="frame-bg" aria-hidden="true"><img src="assets/video-frame.webp" alt="" width="1200" height="675" loading="lazy"></div>
+        <div class="frame-bg" aria-hidden="true"><img src="assets/video-frame.webp" alt="" width="800" height="450" loading="lazy"></div>
         <div class="browser-bar">
           <span class="b-dot r" aria-hidden="true"></span><span class="b-dot y" aria-hidden="true"></span><span class="b-dot g" aria-hidden="true"></span>
           <span>youtube.com/watch?v=K-9Cm51AxRs</span>
@@ -1138,7 +1151,7 @@ p{margin:0}
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-col">
-          <img src="/assets/durrani-logo.png" alt="DURRANI Official Logo" width="1091" height="350" loading="lazy">
+          <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
           <p>Learn AI. Earn Online. Build Your Brand. — simple lessons on AI tools, income skills and digital growth, from Pakistan.</p>
         </div>
         <div class="footer-col">
