@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Link + QR Maker — Free Online Tool | FileFlip</title>
+<meta name="description" content="Create a free WhatsApp chat link and QR code with a ready message. Customers tap and chat instantly — no need to save your number.">
+<link rel="canonical" href="https://fileflip.lol/tools/whatsapp-link-generator/">
+<meta property="og:title" content="WhatsApp Link + QR Maker — Free Online Tool">
+<meta property="og:description" content="Create a free WhatsApp chat link and QR code with a ready message. Customers tap and chat instantly — no need to save your number.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css">
+</head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>WhatsApp Link + QR Maker</h1><p class="sub">Make a wa.me link and QR code so customers can message you in one tap, without saving your number.</p>
+<section class="card">
+<label for="phone">WhatsApp number (with country code)</label>
+<input id="phone" inputmode="tel" placeholder="923001234567 or 03001234567" autocomplete="tel">
+<label for="msg">Ready message (optional)</label>
+<textarea id="msg" placeholder="Assalamualaikum, I want to order..."></textarea>
+<button id="make">Create link + QR</button>
+<div id="err" class="err" role="alert"></div>
+<div id="result" hidden>
+<div class="out" id="linkOut"></div>
+<button id="copyBtn" class="secondary">Copy link</button>
+<a id="openBtn" class="btn secondary" target="_blank" rel="noopener">Open in WhatsApp</a>
+<canvas id="qr" class="qr" width="512" height="512" aria-label="WhatsApp QR code"></canvas>
+<button id="dlBtn">Download QR (PNG)</button>
+</div></section>
+<section class="card"><h2>How to use</h2><ol><li>Type your WhatsApp number with country code. Pakistani local numbers like 0300… are converted automatically.</li><li>Add a ready message if you want — it will be typed for the customer.</li><li>Tap <b>Create link + QR</b>, then copy the link for your bio, or download the QR for your shop, packaging or visiting card.</li></ol><p>Example: a Karachi clothing shop puts the QR on its counter; a customer scans it and WhatsApp opens with “Assalamualaikum, I want to order” already written.</p>
+<p class="muted">Privacy: this tool runs fully in your browser. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is this WhatsApp link free?</summary><p>Yes, completely free and unlimited. It uses WhatsApp’s official wa.me link format.</p></details><details><summary>Do customers need to save my number?</summary><p>No. Tapping the link or scanning the QR opens a chat directly.</p></details><details><summary>Is my number stored anywhere?</summary><p>No. The link and QR are created in your browser only.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/image-compressor/">Image Compressor + Resizer</a><a href="/tools/youtube-title-generator/">YouTube Title + Hashtag Maker</a><a href="/tools/pkr-freelancer-calculator/">PKR Freelancer Calculator</a><a href="/tools/roman-urdu-to-urdu/">Roman Urdu to Urdu Converter</a><a href="/tools/jpg-to-png-converter/">JPG to PNG Converter</a><a href="/tools/age-calculator/">Age Calculator</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/password-generator/">Password Generator</a><a href="/tools/word-counter/">Word Counter</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="/learn/">Learn guides</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact">Contact</a></footer>
+</main>
+<script src="/tools/assets/logic.js"></script>
+<script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/qrcode.js"></script><script src="/tools/assets/qrcode-utf8.js"></script>
+<script>
+var cur='';
+document.getElementById('make').onclick=function(){
+ var r=ffWhatsAppLink(document.getElementById('phone').value,document.getElementById('msg').value);
+ var err=document.getElementById('err');
+ if(r.error){err.textContent=r.error;document.getElementById('result').hidden=true;return;}
+ err.textContent='';cur=r.url;
+ document.getElementById('linkOut').textContent=r.url;
+ document.getElementById('openBtn').href=r.url;
+ ffRenderQR(document.getElementById('qr'),r.url,512);
+ document.getElementById('result').hidden=false;
+};
+document.getElementById('copyBtn').onclick=function(){ffCopy(cur,this);};
+document.getElementById('dlBtn').onclick=function(){document.getElementById('qr').toBlob(function(b){ffDownload(b,'whatsapp-qr.png');});};
+</script>
+</body></html>
