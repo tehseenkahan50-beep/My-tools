@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPG to PDF Converter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Combine JPG and PNG images into one PDF free in your browser. No upload, no watermark.">
+<link rel="canonical" href="https://fileflip.lol/tools/jpg-to-pdf/">
+<meta property="og:title" content="JPG to PDF Converter — Free Online Tool"><meta property="og:description" content="Combine JPG and PNG images into one PDF free in your browser. No upload, no watermark."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>JPG to PDF Converter</h1><p class="sub">Combine images into one clean PDF for forms and assignments.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button">Tap to choose images, or drag &amp; drop here<input type="file" id="file" accept="image/*" multiple hidden></div>
+<div id="list" class="muted"></div>
+<div class="row"><div><label for="size">Page size</label><select id="size"><option value="a4" selected>A4</option><option value="fit">Fit image</option></select></div></div>
+<button id="go" disabled>Create PDF</button><div id="err" class="err" role="alert"></div><div id="status" class="muted"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose one or more JPG/PNG images, in order.</li><li>Pick A4 or fit-to-image.</li><li>Tap Create PDF — it downloads instantly.</li></ol><p>Example: photos of CNIC front and back become one 2-page PDF for an online form.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is there a watermark?</summary><p>No watermark, no signup.</p></details><details><summary>Are images uploaded?</summary><p>No, the PDF is made in your browser.</p></details><details><summary>Image order?</summary><p>Pages follow the order you selected the images.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-to-jpg/">PDF to JPG Converter</a><a href="/tools/background-remover/">Background Remover</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/emi-calculator/">EMI / Loan Calculator</a><a href="/tools/unit-converter/">Unit Converter</a><a href="/tools/text-case-converter/">Text Case Converter</a><a href="/tools/hashtag-generator/">Hashtag Generator</a><a href="/tools/signature-maker/">Signature Maker</a><a href="/tools/invoice-generator/">Invoice Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic2.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script>
+var files=[],drop=document.getElementById('drop'),file=document.getElementById('file');
+drop.onclick=function(){file.click();};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over');};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files);};
+file.onchange=function(){add(file.files);};
+function add(fl){files=Array.prototype.slice.call(fl).filter(function(f){return /^image\//.test(f.type);});
+ document.getElementById('list').textContent=files.length?files.map(function(f){return f.name;}).join(', '):'';
+ document.getElementById('go').disabled=!files.length;}
+document.getElementById('go').onclick=async function(){
+ var err=document.getElementById('err'),st=document.getElementById('status');err.textContent='';st.textContent='Making PDF…';
+ try{
+  var doc=await PDFLib.PDFDocument.create();
+  for(var i=0;i<files.length;i++){
+    var bmp=await createImageBitmap(files[i]);
+    var cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;
+    var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(bmp,0,0);
+    var jpg=await new Promise(function(r){cv.toBlob(function(b){b.arrayBuffer().then(r);},'image/jpeg',0.92);});
+    var img=await doc.embedJpg(jpg);
+    if(document.getElementById('size').value==='fit'){var p=doc.addPage([img.width,img.height]);p.drawImage(img,{x:0,y:0,width:img.width,height:img.height});}
+    else{var p2=doc.addPage([595.28,841.89]);var s=Math.min(555.28/img.width,801.89/img.height);var w=img.width*s,h=img.height*s;
+      p2.drawImage(img,{x:(595.28-w)/2,y:(841.89-h)/2,width:w,height:h});}
+  }
+  var bytes=await doc.save();
+  ffDownload(new Blob([bytes],{type:'application/pdf'}),'fileflip-images.pdf');
+  st.innerHTML='<span class="ok">PDF created with '+files.length+' page(s).</span>';
+ }catch(e){err.textContent='Could not create PDF from these images.';st.textContent='';}
+};
+</script>
+</body></html>
