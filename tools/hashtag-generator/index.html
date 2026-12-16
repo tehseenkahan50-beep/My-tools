@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hashtag Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Generate hashtags for Instagram, TikTok and YouTube from your topic free.">
+<link rel="canonical" href="https://fileflip.lol/tools/hashtag-generator/">
+<meta property="og:title" content="Hashtag Generator — Free Online Tool"><meta property="og:description" content="Generate hashtags for Instagram, TikTok and YouTube from your topic free."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Hashtag Generator</h1><p class="sub">Ready hashtags for Instagram, TikTok and YouTube Shorts.</p>
+<section class="card">
+<label for="topic">Your topic</label><input id="topic" placeholder="e.g. chicken biryani recipe">
+<div class="row"><div><label for="cat">Category</label><select id="cat"><option value="general">General / Viral</option><option value="food">Food</option><option value="travel">Travel</option><option value="fitness">Fitness</option><option value="business">Business</option><option value="fashion">Fashion</option><option value="tech">Tech / AI</option><option value="pakistan">Pakistan</option><option value="islamic">Islamic</option></select></div>
+<div><label for="count">How many</label><select id="count"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></div></div>
+<button id="go">Generate hashtags</button><button id="copy" class="secondary" disabled>Copy all</button>
+<div class="out" id="out" hidden></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Write your topic in simple words.</li><li>Pick category and count.</li><li>Generate and copy into your caption.</li></ol><p>Tip: 10–15 relevant hashtags work better than 30 random ones. Hashtags help discovery; they do not guarantee views.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Will hashtags make me viral?</summary><p>No tool can guarantee that. Good content plus relevant hashtags gives the best chance.</p></details><details><summary>Urdu topics?</summary><p>Write the topic in English/Roman for best hashtags.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-to-jpg/">PDF to JPG Converter</a><a href="/tools/jpg-to-pdf/">JPG to PDF Converter</a><a href="/tools/background-remover/">Background Remover</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/emi-calculator/">EMI / Loan Calculator</a><a href="/tools/unit-converter/">Unit Converter</a><a href="/tools/text-case-converter/">Text Case Converter</a><a href="/tools/signature-maker/">Signature Maker</a><a href="/tools/invoice-generator/">Invoice Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic2.js"></script><script src="/tools/assets/tools.js"></script>
+<script>var last='';
+document.getElementById('go').onclick=function(){
+ var tags=ffHashtags(document.getElementById('topic').value,document.getElementById('cat').value,parseInt(document.getElementById('count').value,10));
+ last=tags.join(' ');var out=document.getElementById('out');out.textContent=last;out.hidden=false;
+ document.getElementById('copy').disabled=false;};
+document.getElementById('copy').onclick=function(){ffCopy(last,this);};</script>
+</body></html>
