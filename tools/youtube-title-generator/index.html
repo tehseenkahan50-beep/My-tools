@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Title + Hashtag Maker — Free Online Tool | FileFlip</title>
+<meta name="description" content="Generate catchy YouTube video titles and hashtags free. Enter your topic and get 8 title ideas plus ready-to-paste hashtags.">
+<link rel="canonical" href="https://fileflip.lol/tools/youtube-title-generator/">
+<meta property="og:title" content="YouTube Title + Hashtag Maker — Free Online Tool">
+<meta property="og:description" content="Generate catchy YouTube video titles and hashtags free. Enter your topic and get 8 title ideas plus ready-to-paste hashtags.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css">
+</head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>YouTube Title + Hashtag Maker</h1><p class="sub">Type your video topic and get 8 title ideas plus hashtags you can copy straight into YouTube.</p>
+<section class="card">
+<label for="topic">Video topic</label>
+<input id="topic" placeholder="learn English speaking at home">
+<label for="niche">Niche keywords (optional)</label>
+<input id="niche" placeholder="education pakistan students">
+<button id="go">Generate titles</button>
+<div id="err" class="err" role="alert"></div>
+<div id="result" hidden><h2>Title ideas</h2><div id="titles"></div>
+<h2>Hashtags</h2><div class="out" id="tags"></div>
+<button id="copyTags" class="secondary">Copy hashtags</button></div>
+</section>
+<section class="card"><h2>How to use</h2><ol><li>Write your topic in simple words, for example “make money with mobile”.</li><li>Add niche keywords like your country or audience.</li><li>Pick a title, tap copy, and paste it into YouTube. Put 3 hashtags in the title/description — more than 15 hashtags are ignored by YouTube.</li></ol><p>Honest titles work best long-term: promise only what the video actually shows.</p>
+<p class="muted">Privacy: this tool runs fully in your browser. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>How many hashtags should I use?</summary><p>YouTube recommends a few relevant hashtags. This tool gives up to 15; the first 3 matter most.</p></details><details><summary>Can I use these titles for Shorts?</summary><p>Yes. Short titles with a clear hook work well for Shorts.</p></details><details><summary>Is it free?</summary><p>Yes, free and unlimited, no sign-up.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/whatsapp-link-generator/">WhatsApp Link + QR Maker</a><a href="/tools/image-compressor/">Image Compressor + Resizer</a><a href="/tools/pkr-freelancer-calculator/">PKR Freelancer Calculator</a><a href="/tools/roman-urdu-to-urdu/">Roman Urdu to Urdu Converter</a><a href="/tools/jpg-to-png-converter/">JPG to PNG Converter</a><a href="/tools/age-calculator/">Age Calculator</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/password-generator/">Password Generator</a><a href="/tools/word-counter/">Word Counter</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="/learn/">Learn guides</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact">Contact</a></footer>
+</main>
+<script src="/tools/assets/logic.js"></script>
+<script src="/tools/assets/tools.js"></script>
+<script>
+var curTags='';
+document.getElementById('go').onclick=function(){
+ var r=ffYouTube(document.getElementById('topic').value,document.getElementById('niche').value);
+ var err=document.getElementById('err');
+ if(r.error){err.textContent=r.error;document.getElementById('result').hidden=true;return;}
+ err.textContent='';
+ document.getElementById('titles').innerHTML=r.titles.map(function(t){
+   return '<div class="out">'+ffEsc(t)+' <button class="secondary" data-t="'+ffEsc(t)+'">Copy</button></div>';}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('#titles button'),function(b){b.onclick=function(){ffCopy(b.getAttribute('data-t'),b);};});
+ curTags=r.hashtags.join(' ');
+ document.getElementById('tags').textContent=curTags;
+ document.getElementById('result').hidden=false;
+};
+document.getElementById('copyTags').onclick=function(){ffCopy(curTags,this);};
+</script>
+</body></html>
