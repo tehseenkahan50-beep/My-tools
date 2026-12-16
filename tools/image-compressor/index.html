@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Compressor + Resizer — Free Online Tool | FileFlip</title>
+<meta name="description" content="Compress and resize JPG, PNG and WebP images free in your browser. Reduce file size for websites, forms and WhatsApp without uploading.">
+<link rel="canonical" href="https://fileflip.lol/tools/image-compressor/">
+<meta property="og:title" content="Image Compressor + Resizer — Free Online Tool">
+<meta property="og:description" content="Compress and resize JPG, PNG and WebP images free in your browser. Reduce file size for websites, forms and WhatsApp without uploading.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css">
+</head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Image Compressor + Resizer</h1><p class="sub">Shrink photo file size and resize dimensions. Your image never leaves your phone or computer.</p>
+<section class="card">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an image or drag and drop it here">Click or tap to choose an image, or drag &amp; drop it here
+<input type="file" id="file" accept="image/*" hidden></div>
+<div id="orig" class="muted"></div>
+<img id="preview" class="preview" alt="Selected image preview" hidden>
+<div class="row">
+<div><label for="quality">Quality: <span id="qVal">80</span>%</label><input type="range" id="quality" min="10" max="100" value="80"></div>
+<div><label for="maxw">Max width (px, 0 = original)</label><input type="number" id="maxw" min="0" value="1600"></div>
+<div><label for="format">Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
+</div>
+<button id="go" disabled>Compress image</button>
+<div id="err" class="err" role="alert"></div>
+<div id="result" hidden><div class="out" id="stats"></div>
+<img id="outImg" class="preview" alt="Compressed image preview">
+<button id="dl">Download compressed image</button></div>
+</section>
+<section class="card"><h2>How to use</h2><ol><li>Choose a JPG, PNG or WebP image.</li><li>Pick quality (80% is a good balance) and max width — 1600px suits most websites and forms.</li><li>Tap <b>Compress image</b>, check the new size, and download.</li></ol><p>Tip: for CNIC/form uploads with a size limit, try quality 60–70% and width 1200px. PNG photos usually shrink far more as JPG.</p>
+<p class="muted">Privacy: this tool runs fully in your browser. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Are my images uploaded to a server?</summary><p>No. Compression happens on your device with the browser canvas. Nothing is uploaded.</p></details><details><summary>Which format is smallest?</summary><p>WebP is usually smallest, then JPG. PNG is best only for logos and screenshots with text.</p></details><details><summary>Will quality drop?</summary><p>At 80% most people cannot see a difference, while file size often drops 50–80%.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/whatsapp-link-generator/">WhatsApp Link + QR Maker</a><a href="/tools/youtube-title-generator/">YouTube Title + Hashtag Maker</a><a href="/tools/pkr-freelancer-calculator/">PKR Freelancer Calculator</a><a href="/tools/roman-urdu-to-urdu/">Roman Urdu to Urdu Converter</a><a href="/tools/jpg-to-png-converter/">JPG to PNG Converter</a><a href="/tools/age-calculator/">Age Calculator</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/password-generator/">Password Generator</a><a href="/tools/word-counter/">Word Counter</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="/learn/">Learn guides</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact">Contact</a></footer>
+</main>
+<script src="/tools/assets/logic.js"></script>
+<script src="/tools/assets/tools.js"></script>
+<script>
+var img=new Image(), fileName='image', origSize=0, outBlob=null, outName='';
+var drop=document.getElementById('drop'), file=document.getElementById('file');
+drop.onclick=function(){file.click();};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=function(){drop.classList.remove('over');};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0]);};
+file.onchange=function(){if(file.files[0])load(file.files[0]);};
+function load(f){
+ if(!/^image\//.test(f.type)){document.getElementById('err').textContent='Please choose an image file.';return;}
+ document.getElementById('err').textContent='';origSize=f.size;fileName=f.name.replace(/\.[^.]+$/,'');
+ var url=URL.createObjectURL(f);
+ img.onload=function(){document.getElementById('preview').src=url;document.getElementById('preview').hidden=false;
+  document.getElementById('orig').textContent='Original: '+f.name+' — '+img.naturalWidth+'×'+img.naturalHeight+' px, '+ffFmtBytes(f.size);
+  document.getElementById('go').disabled=false;};
+ img.onerror=function(){document.getElementById('err').textContent='This image could not be read. Try JPG or PNG.';};
+ img.src=url;
+}
+document.getElementById('quality').oninput=function(){document.getElementById('qVal').textContent=this.value;};
+document.getElementById('go').onclick=function(){
+ var maxw=parseInt(document.getElementById('maxw').value,10)||0;
+ var scale=(maxw>0&&img.naturalWidth>maxw)?maxw/img.naturalWidth:1;
+ var w=Math.round(img.naturalWidth*scale), h=Math.round(img.naturalHeight*scale);
+ var c=document.createElement('canvas');c.width=w;c.height=h;
+ var ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+ var fmt=document.getElementById('format').value, q=parseInt(document.getElementById('quality').value,10)/100;
+ c.toBlob(function(b){
+  if(!b){document.getElementById('err').textContent='Compression failed in this browser. Try JPG format.';return;}
+  outBlob=b;outName=fileName+'-compressed.'+(fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg');
+  var saved=origSize?Math.round((1-b.size/origSize)*100):0;
+  document.getElementById('stats').textContent='New size: '+ffFmtBytes(b.size)+' ('+w+'×'+h+' px) — '+(saved>0?saved+'% smaller than original':saved<0?Math.abs(saved)+'% larger — try lower quality or JPG':'same size');
+  document.getElementById('outImg').src=URL.createObjectURL(b);
+  document.getElementById('result').hidden=false;
+ },fmt,q);
+};
+document.getElementById('dl').onclick=function(){if(outBlob)ffDownload(outBlob,outName);};
+</script>
+</body></html>
