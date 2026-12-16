@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Urdu to Urdu Converter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Convert Roman Urdu to Urdu script free online. Type in Roman letters and get Urdu text to copy for WhatsApp, Facebook and documents.">
+<link rel="canonical" href="https://fileflip.lol/tools/roman-urdu-to-urdu/">
+<meta property="og:title" content="Roman Urdu to Urdu Converter — Free Online Tool">
+<meta property="og:description" content="Convert Roman Urdu to Urdu script free online. Type in Roman letters and get Urdu text to copy for WhatsApp, Facebook and documents.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css">
+</head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Roman Urdu to Urdu Converter</h1><p class="sub">Type Roman Urdu like “mein theek hoon” and get proper Urdu script to copy anywhere.</p>
+<section class="card">
+<label for="inp">Roman Urdu likhein</label>
+<textarea id="inp" placeholder="Assalamualaikum, aap kaise hain? Mein theek hoon, shukriya."></textarea>
+<button id="go">Convert to Urdu</button>
+<div id="err" class="err" role="alert"></div>
+<div id="result" hidden><label>Urdu script</label>
+<div class="out" id="out" dir="rtl" lang="ur" style="font-size:1.35rem;text-align:right"></div>
+<button id="copyBtn" class="secondary">Copy Urdu text</button></div>
+</section>
+<section class="card"><h2>How to use</h2><ol><li>Type or paste Roman Urdu.</li><li>Tap <b>Convert to Urdu</b>.</li><li>Copy the Urdu text and paste it into WhatsApp, Facebook or a document.</li></ol><p>Common words convert exactly. Rare words are converted by sound, so read once before sending important text.</p>
+<p class="muted">Privacy: this tool runs fully in your browser. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is the conversion 100% correct?</summary><p>Common everyday words are exact. Uncommon names and words convert by pronunciation and may need a small fix.</p></details><details><summary>Can I convert Urdu back to Roman?</summary><p>Not in this tool yet. This one is Roman to Urdu script only.</p></details><details><summary>Is my text saved?</summary><p>No. Conversion happens in your browser.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/whatsapp-link-generator/">WhatsApp Link + QR Maker</a><a href="/tools/image-compressor/">Image Compressor + Resizer</a><a href="/tools/youtube-title-generator/">YouTube Title + Hashtag Maker</a><a href="/tools/pkr-freelancer-calculator/">PKR Freelancer Calculator</a><a href="/tools/jpg-to-png-converter/">JPG to PNG Converter</a><a href="/tools/age-calculator/">Age Calculator</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/password-generator/">Password Generator</a><a href="/tools/word-counter/">Word Counter</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="/learn/">Learn guides</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact">Contact</a></footer>
+</main>
+<script src="/tools/assets/logic.js"></script>
+<script src="/tools/assets/tools.js"></script>
+<script>
+var cur='';
+document.getElementById('go').onclick=function(){
+ var r=ffRomanUrdu(document.getElementById('inp').value);
+ var err=document.getElementById('err');
+ if(r.error){err.textContent=r.error;document.getElementById('result').hidden=true;return;}
+ err.textContent='';cur=r.text;
+ document.getElementById('out').textContent=r.text;
+ document.getElementById('result').hidden=false;
+};
+document.getElementById('copyBtn').onclick=function(){ffCopy(cur,this);};
+</script>
+</body></html>
