@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Create a professional invoice in PKR or USD and download it as PDF free. No signup.">
+<link rel="canonical" href="https://fileflip.lol/tools/invoice-generator/">
+<meta property="og:title" content="Invoice Generator — Free Online Tool"><meta property="og:description" content="Create a professional invoice in PKR or USD and download it as PDF free. No signup."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Invoice Generator</h1><p class="sub">Professional invoice for freelancers and small shops — PDF download, no signup.</p>
+<section class="card">
+<div class="row"><div><label for="from">Your name / business</label><input id="from" placeholder="e.g. Tehseen Durrani"></div>
+<div><label for="to">Client name</label><input id="to" placeholder="Client name"></div></div>
+<div class="row"><div><label for="invno">Invoice no.</label><input id="invno" value="INV-001"></div>
+<div><label for="date">Date</label><input type="date" id="date"></div>
+<div><label for="cur">Currency</label><select id="cur"><option value="PKR">PKR (Rs)</option><option value="USD">USD ($)</option></select></div></div>
+<div id="items"></div>
+<button id="add" class="secondary">+ Add item</button>
+<div class="row"><div><label for="tax">Tax %</label><input type="number" id="tax" value="0" inputmode="decimal"></div>
+<div><label for="disc">Discount %</label><input type="number" id="disc" value="0" inputmode="decimal"></div></div>
+<button id="go">Preview invoice</button><button id="pdf" disabled>Download PDF</button>
+<div id="err" class="err" role="alert"></div>
+<div id="printarea"><div class="inv" id="preview" hidden></div></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Fill your name, client, items and prices.</li><li>Tap Preview invoice and check totals.</li><li>Download PDF and send it to your client.</li></ol><p>Example: AI chatbot setup × 1 at PKR 15,000, logo design × 2 at PKR 2,500 = subtotal PKR 20,000.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my invoice data stored?</summary><p>No. It is created in your browser only.</p></details><details><summary>Can I use USD?</summary><p>Yes, switch currency to USD for foreign clients.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-to-jpg/">PDF to JPG Converter</a><a href="/tools/jpg-to-pdf/">JPG to PDF Converter</a><a href="/tools/background-remover/">Background Remover</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/emi-calculator/">EMI / Loan Calculator</a><a href="/tools/unit-converter/">Unit Converter</a><a href="/tools/text-case-converter/">Text Case Converter</a><a href="/tools/hashtag-generator/">Hashtag Generator</a><a href="/tools/signature-maker/">Signature Maker</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic2.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script>
+var itemsBox=document.getElementById('items');
+function addItem(name,qty,price){
+ var row=document.createElement('div');row.className='row item';
+ row.innerHTML='<div style="flex:2 1 200px"><label>Item</label><input class="iname" placeholder="Service / product"></div>'+
+ '<div><label>Qty</label><input class="iqty" type="number" value="1" inputmode="decimal"></div>'+
+ '<div><label>Price</label><input class="iprice" type="number" inputmode="decimal" placeholder="0"></div>';
+ if(name)row.querySelector('.iname').value=name;
+ if(qty)row.querySelector('.iqty').value=qty;
+ if(price)row.querySelector('.iprice').value=price;
+ itemsBox.appendChild(row);}
+addItem('',1,'');
+document.getElementById('add').onclick=function(){addItem('',1,'');};
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+function collect(){return Array.prototype.map.call(itemsBox.querySelectorAll('.item'),function(r){
+ return{name:r.querySelector('.iname').value,qty:r.querySelector('.iqty').value,price:r.querySelector('.iprice').value};});}
+function money(n){var cur=document.getElementById('cur').value;return (cur==='PKR'?'Rs ':'$')+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+var lastInv=null;
+document.getElementById('go').onclick=function(){
+ var inv=ffInvoice(collect(),document.getElementById('tax').value,document.getElementById('disc').value);
+ var err=document.getElementById('err');
+ if(!inv.lines.length||inv.subtotal<=0){err.textContent='Add at least one item with a price.';return;}
+ err.textContent='';lastInv=inv;
+ var rows=inv.lines.map(function(l){return '<tr><td>'+ffEsc(l.name)+'</td><td>'+l.qty+'</td><td>'+money(l.price)+'</td><td>'+money(l.amount)+'</td></tr>';}).join('');
+ document.getElementById('preview').innerHTML='<h2 style="margin:0">INVOICE</h2><p>'+ffEsc(document.getElementById('invno').value)+' · '+ffEsc(document.getElementById('date').value)+'</p>'+
+ '<p><b>From:</b> '+ffEsc(document.getElementById('from').value||'-')+'<br><b>Bill to:</b> '+ffEsc(document.getElementById('to').value||'-')+'</p>'+
+ '<table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr>'+rows+'</table>'+
+ '<p style="text-align:right">Subtotal: '+money(inv.subtotal)+'<br>Discount: -'+money(inv.discount)+'<br>Tax: '+money(inv.tax)+'<br><b>Total: '+money(inv.total)+'</b></p>'+
+ '<p style="color:#666">Thank you for your business. · Made with FileFlip free tools</p>';
+ document.getElementById('preview').hidden=false;document.getElementById('pdf').disabled=false;};
+document.getElementById('pdf').onclick=async function(){
+ if(!lastInv)return;
+ var doc=await PDFLib.PDFDocument.create(),page=doc.addPage([595.28,841.89]);
+ var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+ var y=780;function line(t,x,size,f){page.drawText(String(t).replace(/[^\x20-\x7E]/g,''),{x:x||50,y:y,size:size||12,font:f||font});y-=(size||12)+8;}
+ line('INVOICE',50,26,bold);line(document.getElementById('invno').value+'  '+document.getElementById('date').value);
+ line('From: '+(document.getElementById('from').value||'-'));line('Bill to: '+(document.getElementById('to').value||'-'));y-=10;
+ lastInv.lines.forEach(function(l){line(l.name+'  x'+l.qty+'  @ '+money(l.price)+'  =  '+money(l.amount));});
+ y-=10;line('Subtotal: '+money(lastInv.subtotal));line('Discount: -'+money(lastInv.discount));line('Tax: '+money(lastInv.tax));
+ line('Total: '+money(lastInv.total),50,16,bold);y-=16;line('Thank you for your business.',50,11);
+ var bytes=await doc.save();ffDownload(new Blob([bytes],{type:'application/pdf'}),'invoice.pdf');};
+</script>
+</body></html>
