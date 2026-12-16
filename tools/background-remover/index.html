@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background Remover — Free Online Tool | FileFlip</title>
+<meta name="description" content="Remove a plain photo background free in your browser and download a transparent PNG. Best for solid backgrounds.">
+<link rel="canonical" href="https://fileflip.lol/tools/background-remover/">
+<meta property="og:title" content="Background Remover — Free Online Tool"><meta property="og:description" content="Remove a plain photo background free in your browser and download a transparent PNG. Best for solid backgrounds."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Background Remover</h1><p class="sub">Remove a plain background and download a transparent PNG. Honest note: best for solid, plain backgrounds — not AI magic for busy photos.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button">Tap to choose a photo, or drag &amp; drop here<input type="file" id="file" accept="image/*" hidden></div>
+<label for="tol">Strength: <span id="tolv">32</span></label><input type="range" id="tol" min="5" max="90" value="32">
+<button id="go" disabled>Remove background</button><button id="dl" class="secondary" disabled>Download transparent PNG</button>
+<div id="err" class="err" role="alert"></div><div id="status" class="muted"></div>
+<div class="checker"><img id="preview" class="preview" alt="Result preview" hidden></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose a photo with a plain background (white wall, solid colour).</li><li>Adjust strength: higher removes more.</li><li>Tap Remove background, then download PNG.</li></ol><p>Example: a product photo on a white sheet becomes a transparent PNG for your shop post.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is this AI?</summary><p>No — it removes the plain colour connected to the photo edges. Busy backgrounds will not remove cleanly; that honesty saves you time.</p></details><details><summary>Why is part of my subject removed?</summary><p>Its colour is close to the background. Lower the strength and try again.</p></details><details><summary>Is my photo uploaded?</summary><p>No, everything happens in your browser.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-to-jpg/">PDF to JPG Converter</a><a href="/tools/jpg-to-pdf/">JPG to PDF Converter</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/emi-calculator/">EMI / Loan Calculator</a><a href="/tools/unit-converter/">Unit Converter</a><a href="/tools/text-case-converter/">Text Case Converter</a><a href="/tools/hashtag-generator/">Hashtag Generator</a><a href="/tools/signature-maker/">Signature Maker</a><a href="/tools/invoice-generator/">Invoice Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic2.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+var bmp=null,outCanvas=null,drop=document.getElementById('drop'),file=document.getElementById('file');
+drop.onclick=function(){file.click();};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over');};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');load(e.dataTransfer.files[0]);};
+file.onchange=function(){load(file.files[0]);};
+document.getElementById('tol').oninput=function(){document.getElementById('tolv').textContent=this.value;};
+async function load(f){if(!f)return;try{bmp=await createImageBitmap(f);document.getElementById('go').disabled=false;
+ var p=document.getElementById('preview');p.src=URL.createObjectURL(f);p.hidden=false;
+ document.getElementById('status').textContent='Photo loaded: '+bmp.width+'×'+bmp.height;}catch(e){document.getElementById('err').textContent='Could not open this image.';}}
+document.getElementById('go').onclick=function(){
+ var max=1600,s=Math.min(1,max/Math.max(bmp.width,bmp.height));
+ var cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
+ var ctx=cv.getContext('2d');ctx.drawImage(bmp,0,0,cv.width,cv.height);
+ var id=ctx.getImageData(0,0,cv.width,cv.height);
+ var removed=ffRemoveBg(id.data,cv.width,cv.height,parseInt(document.getElementById('tol').value,10));
+ ctx.putImageData(id,0,0);outCanvas=cv;
+ document.getElementById('preview').src=cv.toDataURL('image/png');
+ document.getElementById('dl').disabled=false;
+ document.getElementById('status').innerHTML='<span class="ok">Background removed ('+Math.round(removed/(cv.width*cv.height)*100)+'% of photo). Check edges, adjust strength if needed.</span>';
+};
+document.getElementById('dl').onclick=function(){outCanvas.toBlob(function(b){ffDownload(b,'background-removed.png');},'image/png');};
+</script>
+</body></html>
