@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Calculator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Calculate your exact age in years, months and days free. Useful for CNIC, job forms, school admission and government applications in Pakistan.">
+<link rel="canonical" href="https://fileflip.lol/tools/age-calculator/">
+<meta property="og:title" content="Age Calculator — Free Online Tool">
+<meta property="og:description" content="Calculate your exact age in years, months and days free. Useful for CNIC, job forms, school admission and government applications in Pakistan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css">
+</head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Age Calculator</h1><p class="sub">Find your exact age in years, months and days — the way forms ask for it.</p>
+<section class="card">
+<div class="row">
+<div><label for="dob">Date of birth</label><input type="date" id="dob"></div>
+<div><label for="on">Age on date (default today)</label><input type="date" id="on"></div>
+</div>
+<button id="go">Calculate age</button>
+<div id="err" class="err" role="alert"></div>
+<div id="result" hidden><div class="out" id="out"></div></div>
+</section>
+<section class="card"><h2>How to use</h2><ol><li>Select your date of birth as written on your CNIC or B-Form.</li><li>Leave the second date empty for today, or set a closing date for a job/admission form.</li><li>Tap <b>Calculate age</b>.</li></ol><p>Example: born 15 January 2000, on 17 December 2026 your age is 26 years, 11 months, 2 days.</p>
+<p class="muted">Privacy: this tool runs fully in your browser. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>How is age calculated for government forms?</summary><p>Usually age on the closing date of the advertisement. Set that date in the second box.</p></details><details><summary>Is my date of birth stored?</summary><p>No. It is calculated in your browser and never sent anywhere.</p></details><details><summary>Does it handle leap years?</summary><p>Yes, including 29 February birthdays.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/whatsapp-link-generator/">WhatsApp Link + QR Maker</a><a href="/tools/image-compressor/">Image Compressor + Resizer</a><a href="/tools/youtube-title-generator/">YouTube Title + Hashtag Maker</a><a href="/tools/pkr-freelancer-calculator/">PKR Freelancer Calculator</a><a href="/tools/roman-urdu-to-urdu/">Roman Urdu to Urdu Converter</a><a href="/tools/jpg-to-png-converter/">JPG to PNG Converter</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/password-generator/">Password Generator</a><a href="/tools/word-counter/">Word Counter</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="/learn/">Learn guides</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact">Contact</a></footer>
+</main>
+<script src="/tools/assets/logic.js"></script>
+<script src="/tools/assets/tools.js"></script>
+<script>
+document.getElementById('go').onclick=function(){
+ var r=ffAge(document.getElementById('dob').value,document.getElementById('on').value||null);
+ var err=document.getElementById('err');
+ if(r.error){err.textContent=r.error;document.getElementById('result').hidden=true;return;}
+ err.textContent='';
+ document.getElementById('out').innerHTML='Your age: <span class="big">'+r.years+' years, '+r.months+' months, '+r.days+' days</span>\nTotal: '+r.totalMonths.toLocaleString()+' months · '+r.totalDays.toLocaleString()+' days\nNext birthday: '+r.nextBirthday+' (in '+r.daysToBirthday+' days)';
+ document.getElementById('result').hidden=false;
+};
+</script>
+</body></html>
