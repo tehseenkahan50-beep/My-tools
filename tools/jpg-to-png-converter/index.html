@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPG to PNG Converter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Convert JPG to PNG or PNG to JPG free online in your browser. No upload, no watermark, works on mobile.">
+<link rel="canonical" href="https://fileflip.lol/tools/jpg-to-png-converter/">
+<meta property="og:title" content="JPG to PNG Converter — Free Online Tool">
+<meta property="og:description" content="Convert JPG to PNG or PNG to JPG free online in your browser. No upload, no watermark, works on mobile.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css">
+</head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>JPG to PNG Converter</h1><p class="sub">Convert images between JPG, PNG and WebP. Files stay on your device.</p>
+<section class="card">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an image or drag and drop it here">Click or tap to choose an image, or drag &amp; drop it here
+<input type="file" id="file" accept="image/*" hidden></div>
+<div id="orig" class="muted"></div>
+<img id="preview" class="preview" alt="Selected image preview" hidden>
+<label for="format">Convert to</label>
+<select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+<button id="go" disabled>Convert image</button>
+<div id="err" class="err" role="alert"></div>
+<div id="result" hidden><div class="out" id="stats"></div>
+<img id="outImg" class="preview" alt="Converted image preview">
+<button id="dl">Download converted image</button></div>
+</section>
+<section class="card"><h2>How to use</h2><ol><li>Choose your JPG or PNG image.</li><li>Select the format you need.</li><li>Tap <b>Convert image</b> and download.</li></ol><p>PNG keeps sharp edges and transparency, good for logos. JPG is much smaller for photos. Transparent PNG converted to JPG gets a white background.</p>
+<p class="muted">Privacy: this tool runs fully in your browser. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Are images uploaded?</summary><p>No. Conversion is done by your browser on your device.</p></details><details><summary>Why is my PNG bigger than the JPG?</summary><p>PNG is lossless, so photos become larger. Use JPG or WebP for photos, PNG for logos and screenshots.</p></details><details><summary>Does it support WebP?</summary><p>Yes, you can convert to and from WebP in modern browsers.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/whatsapp-link-generator/">WhatsApp Link + QR Maker</a><a href="/tools/image-compressor/">Image Compressor + Resizer</a><a href="/tools/youtube-title-generator/">YouTube Title + Hashtag Maker</a><a href="/tools/pkr-freelancer-calculator/">PKR Freelancer Calculator</a><a href="/tools/roman-urdu-to-urdu/">Roman Urdu to Urdu Converter</a><a href="/tools/age-calculator/">Age Calculator</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/password-generator/">Password Generator</a><a href="/tools/word-counter/">Word Counter</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="/learn/">Learn guides</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact">Contact</a></footer>
+</main>
+<script src="/tools/assets/logic.js"></script>
+<script src="/tools/assets/tools.js"></script>
+<script>
+var img=new Image(), fileName='image', outBlob=null, outName='';
+var drop=document.getElementById('drop'), file=document.getElementById('file');
+drop.onclick=function(){file.click();};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=function(){drop.classList.remove('over');};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0]);};
+file.onchange=function(){if(file.files[0])load(file.files[0]);};
+function load(f){
+ if(!/^image\//.test(f.type)){document.getElementById('err').textContent='Please choose an image file.';return;}
+ document.getElementById('err').textContent='';fileName=f.name.replace(/\.[^.]+$/,'');
+ var url=URL.createObjectURL(f);
+ img.onload=function(){document.getElementById('preview').src=url;document.getElementById('preview').hidden=false;
+  document.getElementById('orig').textContent='Original: '+f.name+' — '+img.naturalWidth+'×'+img.naturalHeight+' px, '+ffFmtBytes(f.size);
+  document.getElementById('go').disabled=false;};
+ img.onerror=function(){document.getElementById('err').textContent='This image could not be read. Try JPG or PNG.';};
+ img.src=url;
+}
+document.getElementById('go').onclick=function(){
+ var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+ var ctx=c.getContext('2d');var fmt=document.getElementById('format').value;
+ if(fmt==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);}
+ ctx.drawImage(img,0,0);
+ c.toBlob(function(b){
+  if(!b){document.getElementById('err').textContent='Conversion failed in this browser. Try PNG.';return;}
+  outBlob=b;outName=fileName+'.'+(fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg');
+  document.getElementById('stats').textContent='Converted: '+outName+' — '+c.width+'×'+c.height+' px, '+ffFmtBytes(b.size);
+  document.getElementById('outImg').src=URL.createObjectURL(b);
+  document.getElementById('result').hidden=false;
+ },fmt,0.92);
+};
+document.getElementById('dl').onclick=function(){if(outBlob)ffDownload(outBlob,outName);};
+</script>
+</body></html>
