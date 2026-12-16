@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Case Converter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, Sentence case and more free.">
+<link rel="canonical" href="https://fileflip.lol/tools/text-case-converter/">
+<meta property="og:title" content="Text Case Converter — Free Online Tool"><meta property="og:description" content="Convert text to UPPERCASE, lowercase, Title Case, Sentence case and more free."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Text Case Converter</h1><p class="sub">Fix capital letters in one tap — titles, names, assignments.</p>
+<section class="card">
+<label for="inp">Your text</label><textarea id="inp" placeholder="Type or paste text here…"></textarea>
+<div id="btns"></div>
+<label for="out">Result</label><textarea id="out" readonly></textarea>
+<button id="copy">Copy result</button><div class="muted" id="count"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Paste your text.</li><li>Tap a case button.</li><li>Copy the result.</li></ol><p>Example: "my first video" → Title Case → "My First Video".</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>What is slug case?</summary><p>Lowercase words joined with hyphens, used in website URLs.</p></details><details><summary>Is text stored?</summary><p>No, conversion happens in your browser.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-to-jpg/">PDF to JPG Converter</a><a href="/tools/jpg-to-pdf/">JPG to PDF Converter</a><a href="/tools/background-remover/">Background Remover</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/emi-calculator/">EMI / Loan Calculator</a><a href="/tools/unit-converter/">Unit Converter</a><a href="/tools/hashtag-generator/">Hashtag Generator</a><a href="/tools/signature-maker/">Signature Maker</a><a href="/tools/invoice-generator/">Invoice Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic2.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+var MODES=[['upper','UPPERCASE'],['lower','lowercase'],['title','Title Case'],['sentence','Sentence case'],['capitalize','Capitalize Each Word'],['alternating','aLtErNaTiNg'],['inverse','iNVERSE'],['slug','url-slug']];
+var box=document.getElementById('btns');
+MODES.forEach(function(m){var b=document.createElement('button');b.className='secondary';b.textContent=m[1];
+ b.onclick=function(){document.getElementById('out').value=ffCase(document.getElementById('inp').value,m[0]);count();};box.appendChild(b);});
+function count(){var v=document.getElementById('out').value;document.getElementById('count').textContent=v?v.length+' characters':'';}
+document.getElementById('copy').onclick=function(){ffCopy(document.getElementById('out').value,this);};
+</script>
+</body></html>
