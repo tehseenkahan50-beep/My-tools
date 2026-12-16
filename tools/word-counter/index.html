@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs free online. Reading time and top keywords included. Works as you type.">
+<link rel="canonical" href="https://fileflip.lol/tools/word-counter/">
+<meta property="og:title" content="Word Counter — Free Online Tool">
+<meta property="og:description" content="Count words, characters, sentences and paragraphs free online. Reading time and top keywords included. Works as you type.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css">
+</head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Word Counter</h1><p class="sub">Paste your text and instantly see words, characters, sentences, reading time and top keywords.</p>
+<section class="card">
+<label for="inp">Your text</label>
+<textarea id="inp" style="min-height:180px" placeholder="Paste or type your text here..."></textarea>
+<div class="out" id="out">Words: 0</div>
+<div id="top"></div>
+<button id="clear" class="secondary">Clear text</button>
+</section>
+<section class="card"><h2>How to use</h2><ol><li>Paste or type your essay, article or caption.</li><li>Counts update as you type — no button needed.</li><li>Check reading time before publishing, and top keywords to see what your text is really about.</li></ol><p>Students: most assignments count words the same way this tool does — separated by spaces.</p>
+<p class="muted">Privacy: this tool runs fully in your browser. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my text uploaded?</summary><p>No. Counting happens in your browser as you type.</p></details><details><summary>How is reading time calculated?</summary><p>About 200 words per minute for reading, 130 for speaking aloud.</p></details><details><summary>Does it count Urdu text?</summary><p>Yes, words separated by spaces are counted in any language.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/whatsapp-link-generator/">WhatsApp Link + QR Maker</a><a href="/tools/image-compressor/">Image Compressor + Resizer</a><a href="/tools/youtube-title-generator/">YouTube Title + Hashtag Maker</a><a href="/tools/pkr-freelancer-calculator/">PKR Freelancer Calculator</a><a href="/tools/roman-urdu-to-urdu/">Roman Urdu to Urdu Converter</a><a href="/tools/jpg-to-png-converter/">JPG to PNG Converter</a><a href="/tools/age-calculator/">Age Calculator</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/password-generator/">Password Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="/learn/">Learn guides</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact">Contact</a></footer>
+</main>
+<script src="/tools/assets/logic.js"></script>
+<script src="/tools/assets/tools.js"></script>
+<script>
+var inp=document.getElementById('inp');
+function update(){
+ var r=ffWordCount(inp.value);
+ document.getElementById('out').innerHTML='<span class="big">'+r.words+'</span> words · '+r.chars+' characters ('+r.charsNoSpaces+' without spaces)\n'+r.sentences+' sentences · '+r.paragraphs+' paragraphs · Reading time: '+r.readingMin+' min · Speaking time: '+r.speakingMin+' min';
+ document.getElementById('top').innerHTML=r.top.length?'<p class="muted">Top keywords:</p>'+r.top.map(function(t){return '<span class="chip">'+ffEsc(t.word)+' × '+t.count+'</span>';}).join(''):'';
+}
+inp.oninput=update;update();
+document.getElementById('clear').onclick=function(){inp.value='';update();inp.focus();};
+</script>
+</body></html>
