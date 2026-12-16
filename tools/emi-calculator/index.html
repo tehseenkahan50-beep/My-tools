@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI / Loan Calculator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Calculate monthly loan installment (EMI), total interest and total payment free.">
+<link rel="canonical" href="https://fileflip.lol/tools/emi-calculator/">
+<meta property="og:title" content="EMI / Loan Calculator — Free Online Tool"><meta property="og:description" content="Calculate monthly loan installment (EMI), total interest and total payment free."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>EMI / Loan Calculator</h1><p class="sub">Know your monthly installment before you take any loan.</p>
+<section class="card">
+<div class="row"><div><label for="amt">Loan amount (PKR)</label><input type="number" id="amt" inputmode="decimal" placeholder="e.g. 500000"></div>
+<div><label for="rate">Yearly interest rate %</label><input type="number" id="rate" inputmode="decimal" placeholder="e.g. 18"></div>
+<div><label for="months">Months</label><input type="number" id="months" inputmode="numeric" placeholder="e.g. 24"></div></div>
+<button id="go">Calculate EMI</button><div id="err" class="err" role="alert"></div><div class="out" id="out" hidden></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Enter loan amount, yearly interest rate and months.</li><li>Tap Calculate EMI.</li></ol><p>Example: PKR 500,000 at 18% for 24 months ≈ PKR 24,962/month.</p><p class="muted">This is an estimate. Banks may add fees, insurance and taxes — always confirm the final schedule with the bank.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>What is EMI?</summary><p>Equated Monthly Installment — the fixed amount you pay every month.</p></details><details><summary>Does it include bank fees?</summary><p>No, only principal and interest.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-to-jpg/">PDF to JPG Converter</a><a href="/tools/jpg-to-pdf/">JPG to PDF Converter</a><a href="/tools/background-remover/">Background Remover</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/unit-converter/">Unit Converter</a><a href="/tools/text-case-converter/">Text Case Converter</a><a href="/tools/hashtag-generator/">Hashtag Generator</a><a href="/tools/signature-maker/">Signature Maker</a><a href="/tools/invoice-generator/">Invoice Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic2.js"></script><script src="/tools/assets/tools.js"></script>
+<script>function fmt(n){return 'PKR '+Math.round(n).toLocaleString('en-PK');}
+document.getElementById('go').onclick=function(){
+ var r=ffEMI(document.getElementById('amt').value,document.getElementById('rate').value,document.getElementById('months').value);
+ var err=document.getElementById('err'),out=document.getElementById('out');
+ if(r.error){err.textContent=r.error;out.hidden=true;return;}
+ err.textContent='';out.innerHTML='Monthly installment: <span class="big">'+fmt(r.emi)+'</span>\nTotal interest: '+fmt(r.interest)+'\nTotal payment: '+fmt(r.total)+' over '+r.months+' months';out.hidden=false;};</script>
+</body></html>
