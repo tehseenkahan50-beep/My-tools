@@ -21,16 +21,9 @@ footer{color:var(--muted);font-size:.92rem;margin-top:36px;border-top:1px solid 
 .drop{border:2px dashed var(--border);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
 .drop.over{border-color:var(--accent);color:var(--text)}
 .big{font-size:1.5rem;font-weight:800}
-/* Desktop / Windows PC */
-.drop{cursor:pointer}
-button:hover,.btn:hover{filter:brightness(1.07)}
-a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (min-width:1024px){
-  main{max-width:1100px;padding:44px 32px 72px}
-  h1{font-size:2.8rem}
-  .card{padding:28px}
-  textarea{min-height:150px}
-  .drop{padding:44px}
-  nav.tools a{margin-right:16px}
-}
+@media(min-width:1024px){main{max-width:1100px;padding:40px 32px 72px}.card{padding:28px}textarea{min-height:150px}.drop{padding:44px}}
+button:hover,.btn:hover{filter:brightness(1.07)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sigwrap{background:#fff;border-radius:12px;touch-action:none}.sigwrap canvas{width:100%;height:220px;display:block;cursor:crosshair}
+.checker{background:repeating-conic-gradient(#3a3566 0 25%,#241f4d 0 50%) 0 0/24px 24px;border-radius:12px}
+.inv{background:#fff;color:#111;border-radius:12px;padding:24px;margin-top:14px}.inv table td,.inv table th{border-color:#ddd}
+@media print{body{background:#fff}main>*{display:none}main>#printarea{display:block!important}.inv{margin:0}}
