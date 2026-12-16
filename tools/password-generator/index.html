@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Generate strong random passwords free in your browser using secure cryptography. Nothing is sent or stored.">
+<link rel="canonical" href="https://fileflip.lol/tools/password-generator/">
+<meta property="og:title" content="Password Generator — Free Online Tool">
+<meta property="og:description" content="Generate strong random passwords free in your browser using secure cryptography. Nothing is sent or stored.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css">
+</head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Password Generator</h1><p class="sub">Strong random passwords generated on your device with secure cryptography. We never see them.</p>
+<section class="card">
+<label for="len">Length: <span id="lenVal">16</span> characters</label>
+<input type="range" id="len" min="8" max="64" value="16">
+<div class="row">
+<label><input type="checkbox" id="lower" checked> Lowercase abc</label>
+<label><input type="checkbox" id="upper" checked> Uppercase ABC</label>
+<label><input type="checkbox" id="digits" checked> Numbers 123</label>
+<label><input type="checkbox" id="symbols" checked> Symbols !@#</label>
+</div>
+<button id="go">Generate password</button>
+<div id="err" class="err" role="alert"></div>
+<div id="result" hidden><div class="out" id="out" style="font-family:monospace;font-size:1.15rem"></div>
+<p id="strength" class="muted"></p>
+<button id="copyBtn" class="secondary">Copy password</button></div>
+</section>
+<section class="card"><h2>How to use</h2><ol><li>Choose length — 16 characters or more is recommended.</li><li>Keep all character types on unless a website rejects symbols.</li><li>Generate, copy, and save it in a password manager. Use a different password for every account.</li></ol><p>Similar-looking characters like 0/O and 1/l are removed so passwords are easier to type correctly.</p>
+<p class="muted">Privacy: this tool runs fully in your browser. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Are passwords sent to a server?</summary><p>No. They are generated with your browser’s secure random generator (crypto.getRandomValues) and never leave your device.</p></details><details><summary>How long should a password be?</summary><p>At least 12 characters; 16+ for email and banking. Turn on two-factor authentication too.</p></details><details><summary>Can I reuse one strong password everywhere?</summary><p>No. If one site leaks, all accounts fall. Unique password per site.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/whatsapp-link-generator/">WhatsApp Link + QR Maker</a><a href="/tools/image-compressor/">Image Compressor + Resizer</a><a href="/tools/youtube-title-generator/">YouTube Title + Hashtag Maker</a><a href="/tools/pkr-freelancer-calculator/">PKR Freelancer Calculator</a><a href="/tools/roman-urdu-to-urdu/">Roman Urdu to Urdu Converter</a><a href="/tools/jpg-to-png-converter/">JPG to PNG Converter</a><a href="/tools/age-calculator/">Age Calculator</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/word-counter/">Word Counter</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="/learn/">Learn guides</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact">Contact</a></footer>
+</main>
+<script src="/tools/assets/logic.js"></script>
+<script src="/tools/assets/tools.js"></script>
+<script>
+var cur='';
+document.getElementById('len').oninput=function(){document.getElementById('lenVal').textContent=this.value;};
+function gen(){
+ var r=ffPassword(document.getElementById('len').value,{
+  lower:document.getElementById('lower').checked,upper:document.getElementById('upper').checked,
+  digits:document.getElementById('digits').checked,symbols:document.getElementById('symbols').checked});
+ var err=document.getElementById('err');
+ if(r.error){err.textContent=r.error;document.getElementById('result').hidden=true;return;}
+ err.textContent='';cur=r.password;
+ document.getElementById('out').textContent=r.password;
+ document.getElementById('strength').textContent='Strength: '+r.strength+' ('+r.entropy+' bits of entropy)';
+ document.getElementById('result').hidden=false;
+}
+document.getElementById('go').onclick=gen;gen();
+document.getElementById('copyBtn').onclick=function(){ffCopy(cur,this);};
+</script>
+</body></html>
