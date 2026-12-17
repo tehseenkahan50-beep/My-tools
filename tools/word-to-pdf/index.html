@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word to PDF Converter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Convert a Word .docx document or text file to PDF free in your browser.">
+<link rel="canonical" href="https://fileflip.lol/tools/word-to-pdf/">
+<meta property="og:title" content="Word to PDF Converter — Free Online Tool"><meta property="og:description" content="Convert a Word .docx document or text file to PDF free in your browser."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Word to PDF Converter</h1><p class="sub">Turn a .docx or .txt file into a clean PDF. Formatting is kept simple and readable.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap or drop a .docx or .txt file"><p>Tap or drop a .docx or .txt file</p><input type="file" id="file" accept=".docx,.txt" hidden></div><div id="status" class="muted" role="status"></div><div id="err" class="err" role="alert"></div>
+<button id="go" disabled>Convert to PDF</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose a Word .docx (or plain .txt) file.</li><li>Tap Convert — the PDF downloads.</li></ol><p>Honest limits: text and paragraphs are kept; complex tables, images and exact Word layout are not. Old .doc files are not supported — save as .docx first.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Urdu text?</summary><p>Urdu/Arabic script may not render in the PDF font. English documents work best.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-compressor/">PDF Compressor</a><a href="/tools/pdf-merger/">PDF Merger</a><a href="/tools/pdf-splitter/">PDF Splitter</a><a href="/tools/image-resizer/">Image Resizer</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/image-to-text/">Image to Text (OCR)</a><a href="/tools/favicon-generator/">Favicon Generator</a><a href="/tools/bmi-calculator/">BMI Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script src="/tools/assets/mammoth.browser.min.js"></script><script>
+var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+fi.onchange=function(){if(fi.files.length)handle(fi.files);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var curFile=null;
+function handle(fl){curFile=fl[0];setErr('');setStatus(curFile.name+' · '+ffFmtBytes(curFile.size));document.getElementById('go').disabled=false;}
+document.getElementById('go').onclick=async function(){
+ var btn=this;btn.disabled=true;setErr('');
+ try{var text='';
+  if(/\.txt$/i.test(curFile.name)) text=await curFile.text();
+  else{var res=await mammoth.extractRawText({arrayBuffer:await curFile.arrayBuffer()});text=res.value;}
+  if(!text.trim()){setErr('No text found in this document.');btn.disabled=false;return;}
+  var doc=await PDFLib.PDFDocument.create();
+  var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  var lines=ffWrapText(text.replace(/[^\x00-\xFF]/g,''),92);
+  var page=null,y=0;
+  lines.forEach(function(line){
+   if(!page||y<56){page=doc.addPage([595,842]);y=786;}
+   if(line) page.drawText(line,{x:48,y:y,size:11,font:font});
+   y-=16;});
+  var bytes=await doc.save();
+  ffDownload(new Blob([bytes],{type:'application/pdf'}),curFile.name.replace(/\.(docx|txt)$/i,'')+'.pdf');
+  setStatus('Done: PDF created with '+doc.getPageCount()+' page(s).');
+ }catch(e){setErr('Could not convert. Make sure it is a real .docx or .txt file.');}
+ btn.disabled=false;};
+</script>
+</body></html>
