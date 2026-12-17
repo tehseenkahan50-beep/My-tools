@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Make a clean shop receipt free — items, tax, cash paid and change — print or download PDF.">
+<link rel="canonical" href="https://fileflip.lol/tools/receipt-generator/">
+<meta property="og:title" content="Receipt Generator — Free Online Tool"><meta property="og:description" content="Make a clean shop receipt free — items, tax, cash paid and change — print or download PDF."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Receipt Generator</h1><p class="sub">Dukaan ki raseed, saaf aur professional.</p>
+<section class="card"><div class="row">
+ <div><label for="shop">Shop name</label><input id="shop" placeholder="My Shop"></div>
+ <div><label for="cust">Customer (optional)</label><input id="cust"></div></div>
+ <div id="rows"></div><button id="add" class="secondary">+ Add item</button>
+ <div class="row"><div><label for="tax">Tax % (optional)</label><input type="number" id="tax" placeholder="0"></div>
+ <div><label for="paid">Cash paid (Rs, optional)</label><input type="number" id="paid" placeholder="e.g. 1000"></div></div>
+ <button id="go">Make receipt</button><button id="pdf" class="secondary" disabled>Download PDF</button>
+ <button id="print" class="secondary">Print</button>
+ <div id="err" class="err" role="alert"></div></section>
+ <div id="printarea"><div class="inv" id="preview" hidden></div></div>
+<section class="card"><h2>How to use</h2><ol><li>Write shop name and items.</li><li>Add tax and cash paid if needed.</li><li>Download PDF or print.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is this a tax invoice?</summary><p>It is a simple sales receipt. For FBR tax invoices use your registered system.</p></details><details><summary>Change calculation?</summary><p>Enter cash paid and the receipt shows change to return.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/date-calculator/">Date Calculator</a><a href="/tools/salary-calculator-pakistan/">Salary Calculator Pakistan</a><a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a><a href="/tools/slug-generator/">Slug Generator</a><a href="/tools/meta-tag-generator/">Meta Tag Generator</a><a href="/tools/thumbnail-text-maker/">Thumbnail Text Maker</a><a href="/tools/qr-menu-maker/">QR Menu Maker</a><a href="/tools/currency-converter/">Currency Converter</a><a href="/tools/cnic-age-checker/">CNIC Age Checker</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic4.js"></script><script src="/tools/assets/tools.js"></script><script src="/tools/assets/pdf-lib.min.js"></script>
+<script>function addRow(){var d=document.createElement('div');d.className='row';
+  d.innerHTML='<div><label>Item</label><input class="iname"></div><div><label>Qty</label><input class="iqty" type="number" value="1"></div><div><label>Price (Rs)</label><input class="iprice" type="number"></div>';
+  document.getElementById('rows').appendChild(d);}
+ addRow();document.getElementById('add').onclick=addRow;
+ var last=null;
+ function collect(){var items=[];document.querySelectorAll('#rows .row').forEach(function(r){
+  items.push({name:r.querySelector('.iname').value,qty:r.querySelector('.iqty').value,price:r.querySelector('.iprice').value});});
+  return ffReceipt(items,document.getElementById('paid').value,document.getElementById('tax').value);}
+ function fmt(n){return 'Rs '+n.toLocaleString('en-US',{maximumFractionDigits:2});}
+ document.getElementById('go').onclick=function(){var err=document.getElementById('err'),r=collect();
+  if(r.error){err.textContent=r.error;return;} err.textContent='';last=r;
+  var shop=document.getElementById('shop').value||'Receipt',cust=document.getElementById('cust').value;
+  var h='<h2 style="margin:0">'+ffEsc(shop)+'</h2><p>'+new Date().toLocaleDateString()+(cust?' · '+ffEsc(cust):'')+'</p><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr>';
+  r.rows.forEach(function(x){h+='<tr><td>'+ffEsc(x.name)+'</td><td>'+x.qty+'</td><td>'+fmt(x.price)+'</td><td>'+fmt(x.amount)+'</td></tr>';});
+  h+='</table><p>Subtotal: '+fmt(r.subtotal)+(r.tax?'\nTax: '+fmt(r.tax):'')+'\n<strong>Total: '+fmt(r.total)+'</strong>'+
+     (r.change!=null?'\nChange: '+fmt(r.change):'')+'</p><p>Thank you!</p>';
+  var p=document.getElementById('preview');p.innerHTML=h;p.hidden=false;
+  document.getElementById('pdf').disabled=false;};
+ document.getElementById('print').onclick=function(){window.print();};
+ document.getElementById('pdf').onclick=async function(){if(!last)return;
+  var doc=await PDFLib.PDFDocument.create(),page=doc.addPage([595,842]);
+  var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  function clean(s){return String(s).replace(/[^\x20-\x7E]/g,'');}
+  var y=790;function line(t,f,s){page.drawText(clean(t),{x:50,y:y,size:s||12,font:f||font});y-=22;}
+  line(document.getElementById('shop').value||'Receipt',bold,18);line(new Date().toLocaleDateString());
+  last.rows.forEach(function(x){line(x.name+'  x'+x.qty+'  '+fmt(x.price)+'  =  '+fmt(x.amount));});
+  line('Subtotal: '+fmt(last.subtotal));if(last.tax)line('Tax: '+fmt(last.tax));
+  line('Total: '+fmt(last.total),bold,14);
+  if(last.change!=null)line('Change: '+fmt(last.change));
+  line('Thank you!');
+  var bytes=await doc.save();ffDownload(new Blob([bytes],{type:'application/pdf'}),'receipt.pdf');};</script>
+</body></html>
