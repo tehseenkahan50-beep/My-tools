@@ -32,7 +32,7 @@ function setStatus(m){document.getElementById('status').textContent=m||'';}
 var img=null,curName='image';
 document.getElementById('q').oninput=function(){document.getElementById('qv').textContent=this.value;};
 function handle(fl){var f=fl[0];curName=f.name.replace(/\.[^.]+$/,'');setErr('');
- var url=URL.createObjectURL(f);img=new Image();
+ if(window._ffPrevUrl)URL.revokeObjectURL(window._ffPrevUrl);var url=URL.createObjectURL(f);window._ffPrevUrl=url;img=new Image();
  img.onload=function(){var p=document.getElementById('prev');p.src=url;p.hidden=false;
   setStatus(f.name+' · '+img.naturalWidth+'×'+img.naturalHeight+' · '+ffFmtBytes(f.size));
   document.getElementById('go').disabled=false;};
