@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Tag Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Make price tags with old price and discount percentage.">
+<link rel="canonical" href="https://fileflip.lol/tools/price-tag-generator/">
+<meta property="og:title" content="Price Tag Generator — Free Online Tool"><meta property="og:description" content="Make price tags with old price and discount percentage."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Price Tag Generator</h1><p class="sub">Clear price tags with discount percentage calculated for you.</p>
+<section class="card"><label for="product">Product name</label><input id="product" placeholder="Wireless Earbuds">
+<div class="row"><div><label for="price">Price</label><input id="price" type="number" min="0" placeholder="2499"></div>
+<div><label for="old">Old price (optional)</label><input id="old" type="number" min="0" placeholder="3999"></div>
+<div><label for="cur">Currency</label><select id="cur"><option>Rs</option><option>PKR</option><option>$</option><option>€</option><option>£</option></select></div></div>
+<button id="go">Make tag</button><button id="dl" class="secondary">Download PNG</button><div id="err" class="err" hidden></div>
+<canvas id="cv" width="900" height="560" style="width:100%;max-width:560px;height:auto;border-radius:12px;margin:14px auto;display:block"></canvas>
+<script>function showErr(m){var e=document.getElementById('err');e.hidden=!m;e.textContent=m||'';}
+function draw(){var r=ffPriceTag({product:document.getElementById('product').value,
+ price:document.getElementById('price').value,oldPrice:document.getElementById('old').value,
+ currency:document.getElementById('cur').value});
+ if(r.error){showErr(r.error);return false;} showErr('');
+ var c=document.getElementById('cv'),x=c.getContext('2d');
+ x.fillStyle='#ffffff';x.fillRect(0,0,900,560);
+ x.strokeStyle='#14102e';x.lineWidth=10;x.strokeRect(14,14,872,532);
+ x.textAlign='center';x.fillStyle='#14102e';
+ ffFitFont(x,r.product,800,64);x.fillText(r.product,450,120);
+ if(r.oldText){x.fillStyle='#888';x.font='600 52px system-ui, sans-serif';
+   var w=x.measureText(r.oldText).width;x.fillText(r.oldText,450,225);
+   x.strokeStyle='#d33';x.lineWidth=6;x.beginPath();x.moveTo(450-w/2-8,208);x.lineTo(450+w/2+8,208);x.stroke();}
+ x.fillStyle='#c00';ffFitFont(x,r.priceText,820,130);x.fillText(r.priceText,450,395);
+ if(r.discountPct>0){x.fillStyle='#0b7a3e';x.font='bold 58px system-ui, sans-serif';
+   x.fillText(r.discountPct+'% OFF',450,500);}
+ return true;}
+document.getElementById('go').onclick=draw;
+document.getElementById('dl').onclick=function(){if(!draw())return;
+ document.getElementById('cv').toBlob(function(b){ffDownload(b,'price-tag.png');},'image/png');};</script></section>
+<section class="card"><h2>How to use</h2><ol><li>Product name and price likho.</li><li>Old price do to discount % khud nikal ayega.</li><li>Download karke print ya share karo.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Discount kaise nikalta hai?</summary><p>(Old − New) ÷ Old × 100, rounded. Example Rs 3,999 to Rs 2,499 is about 38% OFF.</p></details><details><summary>Old price khali chhor sakte hain?</summary><p>Yes, then the tag shows only the price, no discount badge.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/url-encoder-decoder/">URL Encoder / Decoder</a><a href="/tools/markdown-to-html/">Markdown to HTML</a><a href="/tools/business-card-maker/">Business Card Maker</a><a href="/tools/flyer-maker/">Flyer Maker</a><a href="/tools/barcode-generator/">Barcode Generator</a><a href="/tools/wifi-qr-generator/">Wi-Fi QR Generator</a><a href="/tools/link-in-bio-maker/">Link in Bio Maker</a><a href="/tools/social-media-caption-generator/">Caption Generator</a><a href="/tools/ai-prompt-generator/">AI Prompt Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic8.js"></script><script src="/tools/assets/tools.js"></script>
+</body></html>
