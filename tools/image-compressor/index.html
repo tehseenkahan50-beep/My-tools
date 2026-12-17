@@ -46,7 +46,7 @@ file.onchange=function(){if(file.files[0])load(file.files[0]);};
 function load(f){
  if(!/^image\//.test(f.type)){document.getElementById('err').textContent='Please choose an image file.';return;}
  document.getElementById('err').textContent='';origSize=f.size;fileName=f.name.replace(/\.[^.]+$/,'');
- var url=URL.createObjectURL(f);
+ if(window._ffPrevUrl)URL.revokeObjectURL(window._ffPrevUrl);var url=URL.createObjectURL(f);window._ffPrevUrl=url;
  img.onload=function(){document.getElementById('preview').src=url;document.getElementById('preview').hidden=false;
   document.getElementById('orig').textContent='Original: '+f.name+' — '+img.naturalWidth+'×'+img.naturalHeight+' px, '+ffFmtBytes(f.size);
   document.getElementById('go').disabled=false;};
@@ -69,7 +69,7 @@ document.getElementById('go').onclick=function(){
   outBlob=b;outName=fileName+'-compressed.'+(fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg');
   var saved=origSize?Math.round((1-b.size/origSize)*100):0;
   document.getElementById('stats').textContent='New size: '+ffFmtBytes(b.size)+' ('+w+'×'+h+' px) — '+(saved>0?saved+'% smaller than original':saved<0?Math.abs(saved)+'% larger — try lower quality or JPG':'same size');
-  document.getElementById('outImg').src=URL.createObjectURL(b);
+  ffPreviewURL(document.getElementById('outImg'),b);
   document.getElementById('result').hidden=false;
  },fmt,q);
 };
