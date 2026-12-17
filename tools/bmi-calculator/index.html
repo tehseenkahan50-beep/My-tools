@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI Calculator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Calculate your Body Mass Index and healthy weight range free, metric or feet/inches.">
+<link rel="canonical" href="https://fileflip.lol/tools/bmi-calculator/">
+<meta property="og:title" content="BMI Calculator — Free Online Tool"><meta property="og:description" content="Calculate your Body Mass Index and healthy weight range free, metric or feet/inches."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>BMI Calculator</h1><p class="sub">A quick health indicator — not a medical diagnosis.</p>
+<section class="card">
+<div class="row"><div><label for="w">Weight (kg)</label><input type="number" id="w" inputmode="decimal" placeholder="e.g. 70"></div>
+<div><label for="h">Height (cm)</label><input type="number" id="h" inputmode="decimal" placeholder="e.g. 170"></div></div>
+<p class="muted">Feet/inches? 5 ft 7 in ≈ 170 cm. Pounds? 154 lb ≈ 70 kg.</p>
+<button id="go">Calculate BMI</button><div id="err" class="err" role="alert"></div><div class="out" id="out" hidden></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Enter weight in kg and height in cm.</li><li>Tap Calculate.</li></ol><p>Example: 70 kg at 170 cm = BMI 24.2, healthy weight.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is BMI exact?</summary><p>No. Muscle, age and body shape matter. Use it as a rough guide and talk to a doctor for real advice.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-compressor/">PDF Compressor</a><a href="/tools/pdf-merger/">PDF Merger</a><a href="/tools/pdf-splitter/">PDF Splitter</a><a href="/tools/word-to-pdf/">Word to PDF Converter</a><a href="/tools/image-resizer/">Image Resizer</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/image-to-text/">Image to Text (OCR)</a><a href="/tools/favicon-generator/">Favicon Generator</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
+<script>document.getElementById('go').onclick=function(){
+ var r=ffBMI(document.getElementById('w').value,document.getElementById('h').value);
+ var err=document.getElementById('err'),out=document.getElementById('out');
+ if(r.error){err.textContent=r.error;out.hidden=true;return;}
+ err.textContent='';out.innerHTML='<span class="big">BMI '+r.bmi+' — '+ffEsc(r.category)+'</span><br>Healthy weight for your height: '+ffEsc(r.healthyRange);
+ out.hidden=false;};</script>
+</body></html>
