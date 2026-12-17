@@ -27,7 +27,7 @@ drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');load(e.
 file.onchange=function(){load(file.files[0]);};
 document.getElementById('tol').oninput=function(){document.getElementById('tolv').textContent=this.value;};
 async function load(f){if(!f)return;try{bmp=await createImageBitmap(f);document.getElementById('go').disabled=false;
- var p=document.getElementById('preview');p.src=URL.createObjectURL(f);p.hidden=false;
+ var p=document.getElementById('preview');ffPreviewURL(p,f);p.hidden=false;
  document.getElementById('status').textContent='Photo loaded: '+bmp.width+'×'+bmp.height;}catch(e){document.getElementById('err').textContent='Could not open this image.';}}
 document.getElementById('go').onclick=function(){
  var max=1600,s=Math.min(1,max/Math.max(bmp.width,bmp.height));
