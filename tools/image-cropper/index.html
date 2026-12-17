@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Cropper — Free Online Tool | FileFlip</title>
+<meta name="description" content="Crop JPG, PNG or WebP images free in your browser. Drag to select or type exact pixels, no upload.">
+<link rel="canonical" href="https://fileflip.lol/tools/image-cropper/">
+<meta property="og:title" content="Image Cropper — Free Online Tool"><meta property="og:description" content="Crop JPG, PNG or WebP images free in your browser. Drag to select or type exact pixels, no upload."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Image Cropper</h1><p class="sub">Drag a box on your image, or type exact crop pixels.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button"><p>Tap or drop your image here (JPG, PNG or WebP)</p><input type="file" id="file" accept="image/*" hidden></div><div id="stage" hidden><img id="img" class="preview" alt="Image to crop" style="max-width:100%;touch-action:none;cursor:crosshair"></div>
+<div class="row">
+<div><label for="aspect">Aspect ratio</label><select id="aspect"><option value="0">Free</option><option value="1">1:1 Square</option><option value="1.3333">4:3</option><option value="1.7778">16:9</option><option value="0.5625">9:16 Story</option></select></div>
+<div><label for="fmt">Output format</label><select id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>
+</div><div class="row">
+<div><label for="cx">X (px)</label><input type="number" id="cx" value="0" min="0"></div>
+<div><label for="cy">Y (px)</label><input type="number" id="cy" value="0" min="0"></div>
+<div><label for="cw">Width (px)</label><input type="number" id="cw" min="1"></div>
+<div><label for="ch">Height (px)</label><input type="number" id="ch" min="1"></div>
+</div><div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><button id="go" disabled>Crop &amp; download</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose an image.</li><li>Drag on the image to select the crop area, or type X, Y, width and height.</li><li>Pick an aspect ratio if you need a square or story size.</li><li>Tap Crop &amp; download.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my image uploaded?</summary><p>No. Cropping happens on a canvas in your browser.</p></details><details><summary>Does quality drop?</summary><p>PNG keeps full quality. JPG is saved at high quality (92%).</p></details><details><summary>Exact passport size?</summary><p>Type the width and height your form asks for, then crop.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-page-number-adder/">PDF Page Number Adder</a><a href="/tools/pdf-watermark/">PDF Watermark</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/pdf-unlock/">PDF Unlock</a><a href="/tools/excel-to-pdf/">Excel to PDF Converter</a><a href="/tools/pdf-to-word/">PDF to Word Converter</a><a href="/tools/resume-builder/">Resume Builder</a><a href="/tools/cover-letter-generator/">Cover Letter Generator</a><a href="/tools/image-rotator/">Image Rotator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic5.js"></script><script src="/tools/assets/tools.js"></script>
+<script>var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])handle(e.dataTransfer.files[0]);});
+fi.onchange=function(){if(fi.files[0])handle(fi.files[0]);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var bmp=null,imgEl=document.getElementById('img'),drag=null;
+function setCrop(r){
+ document.getElementById('cx').value=r.x;document.getElementById('cy').value=r.y;
+ document.getElementById('cw').value=r.w;document.getElementById('ch').value=r.h;
+ setStatus('Image '+bmp.width+'×'+bmp.height+'. Crop '+r.w+'×'+r.h+' at ('+r.x+','+r.y+').');
+}
+function handle(f){
+ setErr('');
+ createImageBitmap(f).then(function(b){
+  bmp=b;
+  var url=URL.createObjectURL(f);
+  imgEl.onload=function(){URL.revokeObjectURL(url);};
+  imgEl.src=url;
+  document.getElementById('stage').hidden=false;
+  document.getElementById('go').disabled=false;
+  setCrop(ffCropAspect(b.width,b.height,parseFloat(document.getElementById('aspect').value)));
+ }).catch(function(){setErr('Could not open this image. Choose a JPG, PNG or WebP file.');});
+}
+document.getElementById('aspect').onchange=function(){
+ if(bmp) setCrop(ffCropAspect(bmp.width,bmp.height,parseFloat(this.value)));
+};
+function toImgCoords(e){
+ var r=imgEl.getBoundingClientRect();
+ return {x:Math.round((e.clientX-r.left)/r.width*bmp.width),
+         y:Math.round((e.clientY-r.top)/r.height*bmp.height)};
+}
+imgEl.addEventListener('pointerdown',function(e){if(!bmp)return;drag=toImgCoords(e);imgEl.setPointerCapture(e.pointerId);});
+imgEl.addEventListener('pointermove',function(e){
+ if(!drag||!bmp)return;
+ var p=toImgCoords(e);
+ var x=Math.min(drag.x,p.x),y=Math.min(drag.y,p.y);
+ var w=Math.abs(p.x-drag.x),h=Math.abs(p.y-drag.y);
+ var ratio=parseFloat(document.getElementById('aspect').value);
+ if(ratio>0) h=Math.round(w/ratio);
+ if(w>0&&h>0) setCrop(ffCropRect(bmp.width,bmp.height,x,y,w,h));
+});
+imgEl.addEventListener('pointerup',function(){drag=null;});
+document.getElementById('go').onclick=function(){
+ setErr('');
+ if(!bmp){setErr('Choose an image first.');return;}
+ var r=ffCropRect(bmp.width,bmp.height,
+   document.getElementById('cx').value,document.getElementById('cy').value,
+   document.getElementById('cw').value,document.getElementById('ch').value);
+ if(r.error){setErr(r.error);return;}
+ var c=document.createElement('canvas');c.width=r.w;c.height=r.h;
+ var x=c.getContext('2d');
+ var fmt=document.getElementById('fmt').value;
+ if(fmt==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,r.w,r.h);}
+ x.drawImage(bmp,r.x,r.y,r.w,r.h,0,0,r.w,r.h);
+ c.toBlob(function(b){
+   if(!b){setErr('Crop failed. Try a smaller area.');return;}
+   ffDownload(b,'cropped-'+r.w+'x'+r.h+(fmt==='image/jpeg'?'.jpg':'.png'));
+   setStatus('Done: cropped image '+r.w+'×'+r.h+' downloaded.');
+ },fmt,0.92);
+};
+</script>
+</body></html>
