@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Card Maker — Free Online Tool | FileFlip</title>
+<meta name="description" content="Design a printable business card and download it as a PNG.">
+<link rel="canonical" href="https://fileflip.lol/tools/business-card-maker/">
+<meta property="og:title" content="Business Card Maker — Free Online Tool"><meta property="og:description" content="Design a printable business card and download it as a PNG."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Business Card Maker</h1><p class="sub">Your name and contact details on a clean card, ready to print or share.</p>
+<section class="card"><div class="row"><div><label for="name">Your name</label><input id="name" placeholder="Tehseen Durrani"></div>
+<div><label for="role">Job / title</label><input id="role" placeholder="AI Tools Builder"></div></div>
+<div class="row"><div><label for="biz">Business name</label><input id="biz" placeholder="FileFlip"></div>
+<div><label for="phone">Phone / WhatsApp</label><input id="phone" placeholder="03xx-xxxxxxx"></div></div>
+<div class="row"><div><label for="email">Email</label><input id="email" placeholder="you@example.com"></div>
+<div><label for="web">Website</label><input id="web" placeholder="fileflip.lol"></div></div>
+<label for="theme">Colour</label><select id="theme"><option value="navy">Navy and gold</option><option value="dark">Black and white</option><option value="green">Green</option><option value="blue">Blue</option></select>
+<button id="go">Make card</button><button id="dl" class="secondary">Download PNG</button><div id="err" class="err" hidden></div>
+<canvas id="cv" width="1050" height="600" style="width:100%;height:auto;border-radius:12px;margin-top:14px"></canvas>
+<script>function showErr(m){var e=document.getElementById('err');e.hidden=!m;e.textContent=m||'';}
+var THEMES={navy:['#14102e','#ffc93c','#f4f2ff'],dark:['#111111','#ffffff','#ffffff'],green:['#0b3527','#3ddc84','#eafff5'],blue:['#0b2a52','#5db9ff','#eaf6ff']};
+function draw(){var name=document.getElementById('name').value.trim();
+ if(!name){showErr('Enter your name first.');return false;} showErr('');
+ var t=THEMES[document.getElementById('theme').value],c=document.getElementById('cv'),x=c.getContext('2d');
+ x.fillStyle=t[0];x.fillRect(0,0,1050,600);x.fillStyle=t[1];x.fillRect(0,0,26,600);
+ x.fillStyle=t[2];x.textAlign='left';
+ ffFitFont(x,name,900,84);x.fillText(name,80,170);
+ x.fillStyle=t[1];x.font='600 44px system-ui, sans-serif';
+ x.fillText(document.getElementById('role').value.trim(),80,245);
+ x.fillStyle=t[2];x.font='400 40px system-ui, sans-serif';var y=360;
+ ['biz','phone','email','web'].forEach(function(id){var v=document.getElementById(id).value.trim();
+   if(v){x.fillText(v,80,y);y+=64;}});
+ return true;}
+document.getElementById('go').onclick=draw;
+document.getElementById('dl').onclick=function(){if(!draw())return;
+ document.getElementById('cv').toBlob(function(b){ffDownload(b,'business-card.png');},'image/png');};
+document.addEventListener('DOMContentLoaded',draw0);function draw0(){document.getElementById('name').value='Your Name';draw();document.getElementById('name').value='';}</script></section>
+<section class="card"><h2>How to use</h2><ol><li>Fill your details and pick a colour.</li><li>Tap Make card to preview.</li><li>Download the PNG (1050×600, print size 3.5×2 inch).</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Can I print this?</summary><p>Yes. The PNG is 1050×600 pixels, which prints sharp at standard business-card size.</p></details><details><summary>Urdu name?</summary><p>Urdu text is drawn as typed. If it looks disconnected in your browser font, use your English name.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/url-encoder-decoder/">URL Encoder / Decoder</a><a href="/tools/markdown-to-html/">Markdown to HTML</a><a href="/tools/flyer-maker/">Flyer Maker</a><a href="/tools/price-tag-generator/">Price Tag Generator</a><a href="/tools/barcode-generator/">Barcode Generator</a><a href="/tools/wifi-qr-generator/">Wi-Fi QR Generator</a><a href="/tools/link-in-bio-maker/">Link in Bio Maker</a><a href="/tools/social-media-caption-generator/">Caption Generator</a><a href="/tools/ai-prompt-generator/">AI Prompt Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic8.js"></script><script src="/tools/assets/tools.js"></script>
+</body></html>
