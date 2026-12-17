@@ -48,7 +48,7 @@ var lastInv=null;
 document.getElementById('go').onclick=function(){
  var inv=ffInvoice(collect(),document.getElementById('tax').value,document.getElementById('disc').value);
  var err=document.getElementById('err');
- if(!inv.lines.length||inv.subtotal<=0){err.textContent='Add at least one item with a price.';return;}
+ if(inv.error){err.textContent=inv.error;document.getElementById('preview').hidden=true;document.getElementById('pdf').disabled=true;return;}
  err.textContent='';lastInv=inv;
  var rows=inv.lines.map(function(l){return '<tr><td>'+ffEsc(l.name)+'</td><td>'+l.qty+'</td><td>'+money(l.price)+'</td><td>'+money(l.amount)+'</td></tr>';}).join('');
  document.getElementById('preview').innerHTML='<h2 style="margin:0">INVOICE</h2><p>'+ffEsc(document.getElementById('invno').value)+' · '+ffEsc(document.getElementById('date').value)+'</p>'+
