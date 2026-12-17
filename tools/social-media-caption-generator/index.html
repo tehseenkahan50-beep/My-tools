@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caption Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Ready caption templates for Instagram, TikTok, Facebook and more.">
+<link rel="canonical" href="https://fileflip.lol/tools/social-media-caption-generator/">
+<meta property="og:title" content="Caption Generator — Free Online Tool"><meta property="og:description" content="Ready caption templates for Instagram, TikTok, Facebook and more."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Caption Generator</h1><p class="sub">Ready-made caption templates. Pick, edit one line, post.</p>
+<section class="card"><label for="topic">Post kis bare mein hai?</label><textarea id="topic" placeholder="New winter collection just arrived at our shop"></textarea>
+<div class="row"><div><label for="platform">Platform</label><select id="platform"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube Shorts</option><option>WhatsApp</option></select></div>
+<div><label for="tone">Tone</label><select id="tone"><option value="friendly">Friendly</option><option value="professional">Professional</option><option value="funny">Funny</option><option value="sales">Sales</option></select></div></div>
+<button id="go">Make captions</button><div id="err" class="err" hidden></div><div id="out"></div>
+<script>function showErr(m){var e=document.getElementById('err');e.hidden=!m;e.textContent=m||'';}
+document.getElementById('go').onclick=function(){var r=ffCaptions({topic:document.getElementById('topic').value,
+ platform:document.getElementById('platform').value,tone:document.getElementById('tone').value});
+ var box=document.getElementById('out');box.innerHTML='';
+ if(r.error){showErr(r.error);return;} showErr('');
+ r.captions.forEach(function(c,i){var d=document.createElement('div');d.className='out';d.textContent=c;
+   var b=document.createElement('button');b.className='secondary';b.textContent='Copy caption '+(i+1);
+   b.onclick=function(){ffCopy(c,this);};box.appendChild(d);box.appendChild(b);});};</script></section>
+<section class="card"><h2>How to use</h2><ol><li>Post ka topic ek line mein likho.</li><li>Platform aur tone chuno.</li><li>Jo caption pasand aye copy karke thora sa apne alfaaz mein badal lo.</li></ol><p class="muted">Honest note: these are ready templates, not AI. Editing one line makes them yours.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Hashtags kahan se aye?</summary><p>Tumhare topic ke alfaaz se bante hain, saath mein kuch aam Pakistan tags. Post se pehle check kar lo.</p></details><details><summary>Views ki guarantee?</summary><p>Nahi. Caption madad karta hai, lekin views content aur consistency se ate hain.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/url-encoder-decoder/">URL Encoder / Decoder</a><a href="/tools/markdown-to-html/">Markdown to HTML</a><a href="/tools/business-card-maker/">Business Card Maker</a><a href="/tools/flyer-maker/">Flyer Maker</a><a href="/tools/price-tag-generator/">Price Tag Generator</a><a href="/tools/barcode-generator/">Barcode Generator</a><a href="/tools/wifi-qr-generator/">Wi-Fi QR Generator</a><a href="/tools/link-in-bio-maker/">Link in Bio Maker</a><a href="/tools/ai-prompt-generator/">AI Prompt Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic8.js"></script><script src="/tools/assets/tools.js"></script>
+</body></html>
