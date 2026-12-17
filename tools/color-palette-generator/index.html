@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Palette Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Generate a 5-colour palette from one colour, copy hex codes and CSS variables.">
+<link rel="canonical" href="https://fileflip.lol/tools/color-palette-generator/">
+<meta property="og:title" content="Color Palette Generator — Free Online Tool"><meta property="og:description" content="Generate a 5-colour palette from one colour, copy hex codes and CSS variables."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Color Palette Generator</h1><p class="sub">Generate a 5-colour palette from one colour, copy hex codes and CSS variables.</p>
+<section class="card"><div class="row"><div><label for="base">Base colour</label><input type="color" id="base" value="#2563eb"></div>
+<div><label for="harmony">Harmony</label><select id="harmony"><option value="complementary">Complementary</option><option value="analogous">Analogous</option><option value="triadic">Triadic</option><option value="monochrome">Monochrome</option><option value="pastel">Pastel</option></select></div></div>
+<button id="go">Generate palette</button><button id="copy" class="secondary">Copy CSS</button><button id="dl" class="secondary">Download PNG</button>
+<div id="swatches" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"></div>
+<label for="css">CSS variables</label><textarea id="css" readonly></textarea>
+<canvas id="cv" width="1000" height="400" style="display:none"></canvas><div id="err" class="err" role="alert"></div><div id="out" class="out" role="status"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Pick a base colour.</li><li>Choose a harmony style.</li><li>Copy hex codes or CSS, or download the palette image.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>What is a complementary palette?</summary><p>Colours opposite on the colour wheel, high contrast and lively.</p></details><details><summary>Can I use it in my website?</summary><p>Yes, copy the CSS variables into your stylesheet.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/meme-generator/">Meme Generator</a><a href="/tools/gradient-generator/">Gradient Generator</a><a href="/tools/logo-text-maker/">Logo Text Maker</a><a href="/tools/youtube-banner-maker/">YouTube Banner Maker</a><a href="/tools/instagram-post-maker/">Instagram Post Maker</a><a href="/tools/zakat-calculator/">Zakat Calculator</a><a href="/tools/gpa-calculator/">GPA Calculator</a><a href="/tools/cgpa-calculator/">CGPA Calculator</a><a href="/tools/loan-comparison/">Loan Comparison Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic6.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+var last=null;
+function draw(){var r=ffPalette(document.getElementById('base').value,document.getElementById('harmony').value);
+ var err=document.getElementById('err');if(r.error){err.textContent=r.error;return;}err.textContent='';last=r;
+ document.getElementById('swatches').innerHTML=r.colors.map(function(c){
+  return '<div style="flex:1;min-width:90px;height:110px;border-radius:12px;background:'+c+';display:flex;align-items:flex-end;justify-content:center;padding:8px;color:#fff;text-shadow:0 1px 3px #000;font-weight:700">'+c+'</div>';}).join('');
+ document.getElementById('css').value=r.css;
+ document.getElementById('out').textContent=r.colors.join('  ');}
+document.getElementById('go').onclick=draw;
+['base','harmony'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
+document.getElementById('copy').onclick=function(e){ffCopy(document.getElementById('css').value,e.target);};
+document.getElementById('dl').onclick=function(){if(!last)draw();var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+ last.colors.forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(i*200,0,200,400);
+  ctx.fillStyle='#ffffff';ctx.font='700 28px system-ui,Arial';ctx.textAlign='center';ctx.fillText(c,i*200+100,360);});
+ cv.toBlob(function(b){ffDownload(b,'color-palette.png');},'image/png');};
+draw();</script>
+</body></html>
