@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Calculator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Add or subtract hours and minutes, or find the gap between two times — free.">
+<link rel="canonical" href="https://fileflip.lol/tools/time-calculator/">
+<meta property="og:title" content="Time Calculator — Free Online Tool"><meta property="og:description" content="Add or subtract hours and minutes, or find the gap between two times — free."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Time Calculator</h1><p class="sub">What time is 2 hours 45 minutes after 9:30? Or how long is 9 to 5:30?</p>
+<section class="card"><label for="mode">What do you want?</label><select id="mode">
+ <option value="add">Add / subtract duration</option><option value="diff">Gap between two times</option></select>
+ <div class="row"><div><label for="t1">Start time</label><input type="time" id="t1" value="09:30"></div>
+ <div id="t2wrap" hidden><label for="t2">End time</label><input type="time" id="t2" value="17:30"></div></div>
+ <div id="durwrap"><div class="row"><div><label for="hh">Hours</label><input type="number" id="hh" min="0" value="2"></div>
+ <div><label for="mm">Minutes</label><input type="number" id="mm" min="0" value="45"></div>
+ <div><label for="sign">Add or subtract?</label><select id="sign"><option value="1">Add</option><option value="-1">Subtract</option></select></div></div></div>
+ <button id="go">Calculate</button><div id="err" class="err" role="alert"></div><div class="out" id="out" hidden></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Pick the mode.</li><li>Enter the time(s) and duration.</li><li>Tap Calculate.</li></ol><p>Example: 9:30 AM plus 2 hours 45 minutes is 12:15 PM. The gap from 9:00 to 17:30 is 8 hours 30 minutes.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>What if the result crosses midnight?</summary><p>The tool tells you it falls on the next day (or previous day when subtracting).</p></details><details><summary>End time earlier than start?</summary><p>It is treated as next-day, like a night shift from 10 PM to 6 AM.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a><a href="/tools/fuel-cost-calculator/">Fuel Cost Calculator</a><a href="/tools/electricity-bill-calculator-pakistan/">Electricity Bill Calculator Pakistan</a><a href="/tools/paraphrasing-tool/">Paraphrasing Tool</a><a href="/tools/grammar-checker/">Grammar Checker</a><a href="/tools/character-counter/">Character Counter</a><a href="/tools/lorem-ipsum-generator/">Lorem Ipsum Generator</a><a href="/tools/json-formatter/">JSON Formatter</a><a href="/tools/base64-encoder-decoder/">Base64 Encoder / Decoder</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic7.js"></script><script src="/tools/assets/tools.js"></script>
+<script>function show(r,html){var e=document.getElementById('err'),o=document.getElementById('out');if(r.error){e.textContent=r.error;o.hidden=true;return false;}e.textContent='';o.innerHTML=html;o.hidden=false;return true;}function v(id){return document.getElementById(id).value;}var mode=document.getElementById('mode');
+ mode.onchange=function(){var d=mode.value==='diff';document.getElementById('t2wrap').hidden=!d;document.getElementById('durwrap').hidden=d;};
+ document.getElementById('go').onclick=function(){
+  if(mode.value==='diff'){var r=ffTimeDiff(v('t1'),v('t2'));
+   show(r,'<span class="big">'+ffEsc(r.text)+'</span><br>'+r.hours+' hours · '+r.minutes+' minutes'+(r.overnight?'<br>(end time is next day)':''));}
+  else{var r2=ffTimeAdd(v('t1'),v('hh'),v('mm'),0,+v('sign'));
+   show(r2,'<span class="big">'+ffEsc(r2.time12)+'</span> ('+ffEsc(r2.time24)+')'+(r2.dayOffset>0?'<br>Next day':r2.dayOffset<0?'<br>Previous day':'')+'<br>Duration: '+ffEsc(r2.durationText));}};</script>
+</body></html>
