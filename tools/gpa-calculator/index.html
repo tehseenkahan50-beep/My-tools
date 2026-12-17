@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA Calculator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Calculate semester GPA from grades and credit hours, free and instant.">
+<link rel="canonical" href="https://fileflip.lol/tools/gpa-calculator/">
+<meta property="og:title" content="GPA Calculator — Free Online Tool"><meta property="og:description" content="Calculate semester GPA from grades and credit hours, free and instant."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>GPA Calculator</h1><p class="sub">Calculate semester GPA from grades and credit hours, free and instant.</p>
+<section class="card"><label for="courses">Courses, one per line: grade and credit hours</label>
+<textarea id="courses" placeholder="A 3&#10;B+ 3&#10;A- 2&#10;C 3"></textarea>
+<button id="go">Calculate GPA</button>
+<p class="muted">Grade points: A=4.0, A-=3.7, B+=3.3, B=3.0, B-=2.7, C+=2.3, C=2.0, C-=1.7, D=1.0, F=0. You can also type points directly, e.g. "3.7 3". Universities vary, check your own scale.</p><div id="err" class="err" role="alert"></div><div id="out" class="out" role="status"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Write each course grade and credit hours on its own line.</li><li>Calculate. GPA is total grade points divided by total credit hours.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>What is a good GPA?</summary><p>Above 3.0 is generally good, 3.5+ is excellent at most universities.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/meme-generator/">Meme Generator</a><a href="/tools/color-palette-generator/">Color Palette Generator</a><a href="/tools/gradient-generator/">Gradient Generator</a><a href="/tools/logo-text-maker/">Logo Text Maker</a><a href="/tools/youtube-banner-maker/">YouTube Banner Maker</a><a href="/tools/instagram-post-maker/">Instagram Post Maker</a><a href="/tools/zakat-calculator/">Zakat Calculator</a><a href="/tools/cgpa-calculator/">CGPA Calculator</a><a href="/tools/loan-comparison/">Loan Comparison Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic6.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+document.getElementById('go').onclick=function(){
+ var r=ffGPA(document.getElementById('courses').value);
+ var err=document.getElementById('err'),out=document.getElementById('out');
+ if(r.error){err.textContent=r.error;out.textContent='';return;}err.textContent='';
+ out.innerHTML='Semester GPA: <b>'+r.gpa.toFixed(2)+'</b> / 4.00<br>Total credit hours: '+r.credits+'<br>Total grade points: '+r.points.toFixed(1);};</script>
+</body></html>
