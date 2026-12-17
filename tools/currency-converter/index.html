@@ -27,7 +27,7 @@
  from.value='USD';to.value='PKR';
  var ratesDiv=document.getElementById('rates');
  codes.forEach(function(c){if(c==='PKR')return;
-  ratesDiv.innerHTML+='<div><label>'+c+' rate</label><input type="number" step="any" id="rate-'+c+'" value="'+FF_RATES_EXAMPLE[c]+'"></div>';});
+  ratesDiv.innerHTML+='<div><label for="rate-'+c+'">'+c+' rate</label><input type="number" step="any" id="rate-'+c+'" value="'+FF_RATES_EXAMPLE[c]+'"></div>';});
  function calc(){var rates={PKR:1};codes.forEach(function(c){if(c!=='PKR')rates[c]=document.getElementById('rate-'+c).value;});
   var err=document.getElementById('err'),out=document.getElementById('out');
   if(!document.getElementById('amt').value){out.hidden=true;err.textContent='';return;}
