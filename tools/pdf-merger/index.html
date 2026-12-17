@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Merger — Free Online Tool | FileFlip</title>
+<meta name="description" content="Merge multiple PDF files into one free, right in your browser. No upload.">
+<link rel="canonical" href="https://fileflip.lol/tools/pdf-merger/">
+<meta property="og:title" content="PDF Merger — Free Online Tool"><meta property="og:description" content="Merge multiple PDF files into one free, right in your browser. No upload."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>PDF Merger</h1><p class="sub">Combine several PDFs into one file, in the order you pick them.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button"><p>Tap or drop PDF files here (2 or more)</p><input type="file" id="file" accept="application/pdf" multiple hidden></div><div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><div class="out" id="list" hidden></div><button id="go" disabled>Merge PDFs</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Add two or more PDFs.</li><li>They merge in the order listed.</li><li>Tap Merge and the combined PDF downloads.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Page limit?</summary><p>No fixed limit, but very large files can be slow on old phones.</p></details><details><summary>Password PDFs?</summary><p>Locked PDFs cannot be merged until the password is removed.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-compressor/">PDF Compressor</a><a href="/tools/pdf-splitter/">PDF Splitter</a><a href="/tools/word-to-pdf/">Word to PDF Converter</a><a href="/tools/image-resizer/">Image Resizer</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/image-to-text/">Image to Text (OCR)</a><a href="/tools/favicon-generator/">Favicon Generator</a><a href="/tools/bmi-calculator/">BMI Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script>
+var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+fi.onchange=function(){if(fi.files.length)handle(fi.files);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var files=[];
+function handle(fl){files=files.concat(Array.from(fl));setErr('');
+ var l=document.getElementById('list');l.hidden=false;
+ l.innerHTML=files.map(function(f,i){return (i+1)+'. '+ffEsc(f.name)+' ('+ffFmtBytes(f.size)+')';}).join('<br>');
+ document.getElementById('go').disabled=files.length<2;
+ setStatus(files.length+' file(s) ready.');}
+document.getElementById('go').onclick=async function(){
+ var btn=this;btn.disabled=true;setErr('');
+ try{var out=await PDFLib.PDFDocument.create();var pages=0;
+  for(var i=0;i<files.length;i++){setStatus('Adding '+(i+1)+' of '+files.length+'…');
+   var src=await PDFLib.PDFDocument.load(await files[i].arrayBuffer());
+   var copied=await out.copyPages(src,src.getPageIndices());
+   copied.forEach(function(p){out.addPage(p);pages++;});}
+  var bytes=await out.save();
+  ffDownload(new Blob([bytes],{type:'application/pdf'}),'merged.pdf');
+  setStatus('Done: '+files.length+' PDFs merged, '+pages+' pages, '+ffFmtBytes(bytes.length)+'.');
+ }catch(e){setErr('Could not merge. One file may be password-protected or damaged.');}
+ btn.disabled=false;};
+</script>
+</body></html>
