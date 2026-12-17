@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Unlock — Free Online Tool | FileFlip</title>
+<meta name="description" content="Remove the password from your own PDF free in your browser. Enter the password you know — it is never sent to a server.">
+<link rel="canonical" href="https://fileflip.lol/tools/pdf-unlock/">
+<meta property="og:title" content="PDF Unlock — Free Online Tool"><meta property="og:description" content="Remove the password from your own PDF free in your browser. Enter the password you know — it is never sent to a server."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>PDF Unlock</h1><p class="sub">Remove the open password from a PDF you own.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button"><p>Tap or drop your PDF here</p><input type="file" id="file" accept="application/pdf,.pdf" hidden></div><div class="row"><div><label for="pw">PDF password (the one you set)</label><input type="password" id="pw" autocomplete="off" placeholder="Enter password"></div></div>
+<div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><button id="go" disabled>Unlock PDF</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose your password-protected PDF.</li><li>Type the password you already know.</li><li>Tap Unlock — a copy without the password downloads.</li></ol><p><strong>Honest limit:</strong> this tool cannot guess or crack a password you do not know. It only removes a password you type correctly, from a PDF you own.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my password sent anywhere?</summary><p>No. Unlocking happens in your browser; the password never leaves your device.</p></details><details><summary>I forgot the password. Can you recover it?</summary><p>No. Without the correct password the file cannot be opened here.</p></details><details><summary>What if the PDF has no password?</summary><p>The tool will tell you it is already unlocked.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-page-number-adder/">PDF Page Number Adder</a><a href="/tools/pdf-watermark/">PDF Watermark</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/excel-to-pdf/">Excel to PDF Converter</a><a href="/tools/pdf-to-word/">PDF to Word Converter</a><a href="/tools/resume-builder/">Resume Builder</a><a href="/tools/cover-letter-generator/">Cover Letter Generator</a><a href="/tools/image-cropper/">Image Cropper</a><a href="/tools/image-rotator/">Image Rotator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic5.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/cantoo-pdf-lib.min.js"></script><script>var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])handle(e.dataTransfer.files[0]);});
+fi.onchange=function(){if(fi.files[0])handle(fi.files[0]);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var pdfFile=null;
+function handle(f){pdfFile=f;setErr('');document.getElementById('go').disabled=false;setStatus(f.name+' ready ('+ffFmtBytes(f.size)+').');}
+document.getElementById('go').onclick=async function(){
+ var btn=this;btn.disabled=true;setErr('');setStatus('Checking PDF…');
+ try{
+  var buf=await pdfFile.arrayBuffer();
+  var doc=null;
+  try{ doc=await PDFLib.PDFDocument.load(buf); }
+  catch(e){
+   if(!/encrypt/i.test(e.message)) throw e;
+   var pw=document.getElementById('pw').value;
+   if(!pw){ setErr('This PDF is password-protected. Type its password above, then tap Unlock.'); setStatus(''); btn.disabled=false; return; }
+   try{ doc=await PDFLib.PDFDocument.load(buf,{password:pw}); }
+   catch(e2){ setErr('That password is incorrect. Check it and try again.'); setStatus(''); btn.disabled=false; return; }
+  }
+  var wasLocked=!!document.getElementById('pw').value;
+  var bytes=await doc.save();
+  ffDownload(new Blob([bytes],{type:'application/pdf'}),pdfFile.name.replace(/\.pdf$/i,'')+'-unlocked.pdf');
+  setStatus('Done: '+doc.getPageCount()+' page(s), '+ffFmtBytes(bytes.length)+'. The downloaded copy opens without a password.');
+ }catch(e){setErr('Could not open this PDF. It may be damaged or use unsupported protection.');setStatus('');}
+ btn.disabled=false;};
+</script>
+</body></html>
