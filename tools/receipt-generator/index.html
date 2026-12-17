@@ -44,16 +44,13 @@
   document.getElementById('pdf').disabled=false;};
  document.getElementById('print').onclick=function(){window.print();};
  document.getElementById('pdf').onclick=async function(){if(!last)return;
-  var doc=await PDFLib.PDFDocument.create(),page=doc.addPage([595,842]);
-  var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
-  function clean(s){return String(s).replace(/[^\x20-\x7E]/g,'');}
-  var y=790;function line(t,f,s){page.drawText(clean(t),{x:50,y:y,size:s||12,font:f||font});y-=22;}
-  line(document.getElementById('shop').value||'Receipt',bold,18);line(new Date().toLocaleDateString());
-  last.rows.forEach(function(x){line(x.name+'  x'+x.qty+'  '+fmt(x.price)+'  =  '+fmt(x.amount));});
-  line('Subtotal: '+fmt(last.subtotal));if(last.tax)line('Tax: '+fmt(last.tax));
-  line('Total: '+fmt(last.total),bold,14);
-  if(last.change!=null)line('Change: '+fmt(last.change));
-  if(last.unpaid!=null)line('Unpaid balance: '+fmt(last.unpaid),bold,13);
-  line('Thank you!');
-  var bytes=await doc.save();ffDownload(new Blob([bytes],{type:'application/pdf'}),'receipt.pdf');};</script>
+  var L=[{text:document.getElementById('shop').value||'Receipt',size:18,bold:1},{text:new Date().toLocaleDateString()}];
+  last.rows.forEach(function(x){L.push({text:x.name+'  x'+x.qty+'  '+fmt(x.price)+'  =  '+fmt(x.amount)});});
+  L.push({text:'Subtotal: '+fmt(last.subtotal)});if(last.tax)L.push({text:'Tax: '+fmt(last.tax)});
+  L.push({text:'Total: '+fmt(last.total),size:14,bold:1});
+  if(last.change!=null)L.push({text:'Change: '+fmt(last.change)});
+  if(last.unpaid!=null)L.push({text:'Unpaid balance: '+fmt(last.unpaid),size:13,bold:1});
+  L.push({text:'Thank you!'});
+  await ffPdfFromLines(L,'receipt.pdf');};
+</script>
 </body></html>
