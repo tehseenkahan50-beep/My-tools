@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Make favicon.ico and PNG icons (16–512 px) from an image, free in your browser.">
+<link rel="canonical" href="https://fileflip.lol/tools/favicon-generator/">
+<meta property="og:title" content="Favicon Generator — Free Online Tool"><meta property="og:description" content="Make favicon.ico and PNG icons (16–512 px) from an image, free in your browser."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Favicon Generator</h1><p class="sub">One image in — favicon.ico plus PNG icons for websites and apps out.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap or drop a square logo/image"><p>Tap or drop a square logo/image</p><input type="file" id="file" accept="image/*" hidden></div><div id="status" class="muted" role="status"></div><div id="err" class="err" role="alert"></div>
+<img class="preview" id="prev" alt="Your icon preview" hidden>
+<button id="ico" disabled>Download favicon.ico</button>
+<div id="pngs"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose a square image (512×512 or bigger is ideal).</li><li>Download favicon.ico and any PNG sizes you need.</li><li>Put favicon.ico in your website root folder.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Which sizes?</summary><p>16/32/48 for browser tabs, 180 for iPhone, 192/512 for Android and app icons.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-compressor/">PDF Compressor</a><a href="/tools/pdf-merger/">PDF Merger</a><a href="/tools/pdf-splitter/">PDF Splitter</a><a href="/tools/word-to-pdf/">Word to PDF Converter</a><a href="/tools/image-resizer/">Image Resizer</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/image-to-text/">Image to Text (OCR)</a><a href="/tools/bmi-calculator/">BMI Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+fi.onchange=function(){if(fi.files.length)handle(fi.files);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var img=null;var SIZES=[16,32,48,180,192,512];
+function makePng(size){return new Promise(function(resolve){
+ var c=document.createElement('canvas');c.width=size;c.height=size;
+ c.getContext('2d').drawImage(img,0,0,size,size);
+ c.toBlob(async function(b){resolve(new Uint8Array(await b.arrayBuffer()));},'image/png');});}
+function handle(fl){var f=fl[0];setErr('');
+ var url=URL.createObjectURL(f);img=new Image();
+ img.onload=function(){var p=document.getElementById('prev');p.src=url;p.hidden=false;p.style.maxWidth='128px';
+  setStatus(f.name+' · '+img.naturalWidth+'×'+img.naturalHeight+(img.naturalWidth!==img.naturalHeight?' (not square — it will be stretched)':''));
+  document.getElementById('ico').disabled=false;
+  var box=document.getElementById('pngs');box.innerHTML='';
+  SIZES.forEach(function(s){var b=document.createElement('button');b.className='secondary';b.textContent='PNG '+s+'×'+s;
+   b.onclick=async function(){var png=await makePng(s);ffDownload(new Blob([png],{type:'image/png'}),'favicon-'+s+'x'+s+'.png');};
+   box.appendChild(b);});};
+ img.onerror=function(){setErr('Could not open this image.');};
+ img.src=url;}
+document.getElementById('ico').onclick=async function(){
+ if(!img)return;
+ var entries=[];
+ for(var i=0;i<3;i++){var s=[16,32,48][i];entries.push({size:s,png:await makePng(s)});}
+ var ico=ffBuildIco(entries);
+ ffDownload(new Blob([ico],{type:'image/x-icon'}),'favicon.ico');
+ setStatus('Done: favicon.ico downloaded (16, 32 and 48 px inside).');};
+</script>
+</body></html>
