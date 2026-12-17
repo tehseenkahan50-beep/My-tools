@@ -23,7 +23,7 @@
 <script>var last='';
 document.getElementById('go').onclick=function(){
  var tags=ffHashtags(document.getElementById('topic').value,document.getElementById('cat').value,parseInt(document.getElementById('count').value,10));
- last=tags.join(' ');var out=document.getElementById('out');out.textContent=last;out.hidden=false;
+ last=tags.join(' ');var out=document.getElementById('out');out.textContent=last;out.hidden=!last;var e=document.getElementById('err');if(e)e.textContent=last?'':'Enter a topic first.';
  document.getElementById('copy').disabled=false;};
 document.getElementById('copy').onclick=function(){ffCopy(last,this);};</script>
 </body></html>
