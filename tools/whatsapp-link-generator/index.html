@@ -43,7 +43,8 @@ document.getElementById('make').onclick=function(){
  err.textContent='';cur=r.url;
  document.getElementById('linkOut').textContent=r.url;
  document.getElementById('openBtn').href=r.url;
- ffRenderQR(document.getElementById('qr'),r.url,512);
+ try{ffRenderQR(document.getElementById('qr'),r.url,512);document.getElementById('dlBtn').disabled=false;}
+ catch(e){err.textContent='Message is too long for a QR code — the link above still works. Shorten the message for a QR.';document.getElementById('dlBtn').disabled=true;var c=document.getElementById('qr');c.getContext('2d').clearRect(0,0,c.width,c.height);}
  document.getElementById('result').hidden=false;
 };
 document.getElementById('copyBtn').onclick=function(){ffCopy(cur,this);};
