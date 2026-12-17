@@ -24,7 +24,7 @@
 <script>document.getElementById('go').onclick=function(){var err=document.getElementById('err');
   var r=ffMenuText(document.getElementById('shop').value,document.getElementById('items').value);
   if(r.error){err.textContent=r.error;return;}
-  try{ffRenderQR(document.getElementById('qr'),r.text,512);}catch(e){err.textContent=e.message+' Shorten the menu.';return;}
+  try{ffRenderQR(document.getElementById('qr'),r.text,512);}catch(e){err.textContent=e.message+' Shorten the menu.';document.getElementById('dl').disabled=true;document.getElementById('preview').hidden=true;var c=document.getElementById('qr');c.getContext('2d').clearRect(0,0,c.width,c.height);return;}
   err.textContent='';var p=document.getElementById('preview');p.textContent=r.text;p.hidden=false;
   document.getElementById('dl').disabled=false;};
  document.getElementById('dl').onclick=function(){document.getElementById('qr').toBlob(function(b){ffDownload(b,'qr-menu.png');},'image/png');};</script>
