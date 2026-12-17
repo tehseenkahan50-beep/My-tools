@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currency Converter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Convert USD, EUR, GBP, SAR, AED and more to PKR with editable rates — free and honest.">
+<link rel="canonical" href="https://fileflip.lol/tools/currency-converter/">
+<meta property="og:title" content="Currency Converter — Free Online Tool"><meta property="og:description" content="Convert USD, EUR, GBP, SAR, AED and more to PKR with editable rates — free and honest."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Currency Converter</h1><p class="sub">Dollar, riyal, dirham — PKR mein kitne?</p>
+<section class="card"><div class="row">
+ <div><label for="amt">Amount</label><input type="number" id="amt" inputmode="decimal" placeholder="e.g. 100"></div>
+ <div><label for="from">From</label><select id="from"></select></div>
+ <div><label for="to">To</label><select id="to"></select></div></div>
+ <button id="swap" class="secondary">⇄ Swap</button>
+ <div class="out" id="out" hidden></div><div id="err" class="err" role="alert"></div>
+ <h3>Rates (PKR per 1 unit) — edit to today’s rate</h3><div id="rates" class="row"></div>
+ <p class="muted">Honest note: rates here are editable examples, not live market rates. Check today’s rate from your bank or exchange company and type it in — conversion is instant.</p></section>
+<section class="card"><h2>How to use</h2><ol><li>Enter amount and currencies.</li><li>Check the rate box and edit it to today’s rate.</li><li>Result updates instantly.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Why are rates not live?</summary><p>Live rates need a paid data service. Editable rates keep this tool free and exact once you type today’s rate.</p></details><details><summary>Where do I get today’s rate?</summary><p>Your bank app, exchange company, or State Bank of Pakistan website.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/date-calculator/">Date Calculator</a><a href="/tools/salary-calculator-pakistan/">Salary Calculator Pakistan</a><a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a><a href="/tools/slug-generator/">Slug Generator</a><a href="/tools/meta-tag-generator/">Meta Tag Generator</a><a href="/tools/thumbnail-text-maker/">Thumbnail Text Maker</a><a href="/tools/qr-menu-maker/">QR Menu Maker</a><a href="/tools/receipt-generator/">Receipt Generator</a><a href="/tools/cnic-age-checker/">CNIC Age Checker</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic4.js"></script><script src="/tools/assets/tools.js"></script>
+<script>var codes=Object.keys(FF_RATES_EXAMPLE),from=document.getElementById('from'),to=document.getElementById('to');
+ codes.forEach(function(c){from.innerHTML+='<option>'+c+'</option>';to.innerHTML+='<option>'+c+'</option>';});
+ from.value='USD';to.value='PKR';
+ var ratesDiv=document.getElementById('rates');
+ codes.forEach(function(c){if(c==='PKR')return;
+  ratesDiv.innerHTML+='<div><label>'+c+' rate</label><input type="number" step="any" id="rate-'+c+'" value="'+FF_RATES_EXAMPLE[c]+'"></div>';});
+ function calc(){var rates={PKR:1};codes.forEach(function(c){if(c!=='PKR')rates[c]=document.getElementById('rate-'+c).value;});
+  var err=document.getElementById('err'),out=document.getElementById('out');
+  if(!document.getElementById('amt').value){out.hidden=true;err.textContent='';return;}
+  var r=ffCurrency(document.getElementById('amt').value,from.value,to.value,rates);
+  if(r.error){err.textContent=r.error;out.hidden=true;return;} err.textContent='';
+  out.innerHTML='<span class="big">'+ffEsc(r.text)+'</span>';out.hidden=false;}
+ document.getElementById('swap').onclick=function(){var t=from.value;from.value=to.value;to.value=t;calc();};
+ document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',calc);});</script>
+</body></html>
