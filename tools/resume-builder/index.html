@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Builder — Free Online Tool | FileFlip</title>
+<meta name="description" content="Build a clean one-page resume free and download it as PDF. No signup, your details stay in your browser.">
+<link rel="canonical" href="https://fileflip.lol/tools/resume-builder/">
+<meta property="og:title" content="Resume Builder — Free Online Tool"><meta property="og:description" content="Build a clean one-page resume free and download it as PDF. No signup, your details stay in your browser."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Resume Builder</h1><p class="sub">Fill the form, preview, download a clean PDF resume.</p>
+<section class="card">
+<div class="row"><div><label for="name">Full name *</label><input type="text" id="name" placeholder="e.g. Tehseen Ullah"></div>
+<div><label for="title">Job title</label><input type="text" id="title" placeholder="e.g. AI Tools Builder"></div></div>
+<div class="row"><div><label for="email">Email</label><input type="email" id="email" placeholder="you@example.com"></div>
+<div><label for="phone">Phone</label><input type="text" id="phone" placeholder="03xx xxxxxxx"></div>
+<div><label for="city">City</label><input type="text" id="city" placeholder="Karachi, Pakistan"></div></div>
+<label for="summary">Summary</label><textarea id="summary" rows="3" placeholder="Two or three lines about you and what you do best."></textarea>
+<label for="skills">Skills (comma separated)</label><textarea id="skills" rows="2" placeholder="Chatbot training, Web tools, Content creation"></textarea>
+<label for="experience">Experience (one job per line)</label><textarea id="experience" rows="4" placeholder="AI Tools Builder — FileFlip (2026–present): built 80 free online tools"></textarea>
+<label for="education">Education (one per line)</label><textarea id="education" rows="3" placeholder="BBA — Aawaz Institute, University of Karachi (2024–present)"></textarea>
+<label for="languages">Languages</label><input type="text" id="languages" placeholder="Urdu, English, Arabic">
+<div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><div class="out" id="preview" hidden></div>
+<div class="row"><div><button id="go">Preview resume</button></div>
+<div><button id="pdf" class="secondary" disabled>Download PDF</button></div></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Fill in your details. Only your name is required.</li><li>Tap Preview to check it.</li><li>Download the PDF and send it with job applications.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my data saved or uploaded?</summary><p>No. Everything stays in your browser and is gone when you close the page.</p></details><details><summary>One page or more?</summary><p>The PDF fits your content on A4 pages automatically. Short, focused resumes work best.</p></details><details><summary>Urdu name or text?</summary><p>Urdu text is preserved in the PDF as an image layer so characters stay correct.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-page-number-adder/">PDF Page Number Adder</a><a href="/tools/pdf-watermark/">PDF Watermark</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/pdf-unlock/">PDF Unlock</a><a href="/tools/excel-to-pdf/">Excel to PDF Converter</a><a href="/tools/pdf-to-word/">PDF to Word Converter</a><a href="/tools/cover-letter-generator/">Cover Letter Generator</a><a href="/tools/image-cropper/">Image Cropper</a><a href="/tools/image-rotator/">Image Rotator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic5.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script>
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+function fields(){var f={};['name','title','email','phone','city','summary','skills','experience','education','languages']
+ .forEach(function(id){f[id]=document.getElementById(id).value;});return f;}
+document.getElementById('go').onclick=function(){
+ setErr('');
+ var f=fields(),v=ffResumeValidate(f);
+ if(v.error){setErr(v.error);return;}
+ var lines=ffResumeLines(f);
+ var pv=document.getElementById('preview');
+ pv.textContent=lines.map(function(l){return l.text;}).join('\n');
+ pv.hidden=false;
+ document.getElementById('pdf').disabled=false;
+ setStatus('Preview ready. Download the PDF when it looks right.');
+};
+document.getElementById('pdf').onclick=async function(){
+ setErr('');
+ var f=fields(),v=ffResumeValidate(f);
+ if(v.error){setErr(v.error);return;}
+ try{
+  var ok=await ffPdfFromLines(ffResumeLines(f),
+    f.name.trim().replace(/\s+/g,'-')+'-Resume.pdf');
+  if(ok) setStatus('Resume PDF downloaded.');
+ }catch(e){setErr('Could not create the PDF. Try shorter text.');}
+};
+</script>
+</body></html>
