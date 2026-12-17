@@ -47,17 +47,18 @@ function ffCase(text,mode){
   switch(mode){
     case 'upper':return text.toUpperCase();
     case 'lower':return text.toLowerCase();
-    case 'title':return text.toLowerCase().replace(/(^|[\s\-(\["'])(\S)/g,function(m,p,ch){return p+ch.toUpperCase();});
+    case 'title':return text.toLowerCase().replace(/(^|[\s\-(\["])(\S)/g,function(m,p,ch){return p+ch.toUpperCase();});
     case 'sentence':return text.toLowerCase().replace(/(^\s*\S|[.!?]\s+\S)/g,function(m){return m.toUpperCase();});
     case 'capitalize':return text.toLowerCase().replace(/(^|\s)(\S)/g,function(m,p,ch){return p+ch.toUpperCase();});
     case 'alternating':var i=0;return text.split('').map(function(ch){if(/[a-z]/i.test(ch)){return (i++%2===0)?ch.toLowerCase():ch.toUpperCase();}return ch;}).join('');
     case 'inverse':return text.split('').map(function(ch){return ch===ch.toUpperCase()?ch.toLowerCase():ch.toUpperCase();}).join('');
-    case 'slug':return text.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    case 'slug':return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   }
   return text;
 }
 var FF_TAG_POOL={food:['foodie','foodlover','instafood','yummy','homemade','foodphotography','delicious','recipe'],travel:['travel','wanderlust','travelgram','explore','adventure','vacation','nature','travelphotography'],fitness:['fitness','gym','workout','healthylifestyle','fitfam','training','motivation','health'],business:['business','entrepreneur','marketing','smallbusiness','startup','success','branding','sales'],fashion:['fashion','style','ootd','fashionblogger','outfit','trendy','lookbook'],tech:['technology','tech','ai','innovation','gadgets','software','coding','digital'],pakistan:['pakistan','karachi','lahore','islamabad','pakistani','desi','urdupoetry'],islamic:['islam','quran','islamicquotes','muslim','deen','sunnah','alhamdulillah'],general:['viral','trending','explorepage','reels','fyp','instagood','love','photooftheday']};
 function ffHashtags(topic,category,count){
+  if(!String(topic||'').trim()) return [];
   var words=String(topic||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){return w.length>2;});
   var tags=[],seen={};
   function add(t){t=t.replace(/[^a-z0-9]/g,'');if(t&&!seen[t]){seen[t]=1;tags.push('#'+t);}}

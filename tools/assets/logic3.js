@@ -20,9 +20,9 @@ function ffBMI(weightKg,heightCm){
   if(!isFinite(w)||!isFinite(h)||!(w>0)||!(h>0)) return {error:'Enter weight and height.'};
   if(w<10||w>500||h<50||h>280) return {error:'Check the numbers — they look unrealistic.'};
   var m=h/100,bmi=w/(m*m);
-  var cat=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obese';
+  bmi=Math.round(bmi*10)/10; var cat=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obese';
   var lo=(18.5*m*m).toFixed(1),hi=(24.9*m*m).toFixed(1);
-  return {bmi:Math.round(bmi*10)/10,category:cat,healthyRange:lo+'–'+hi+' kg'};
+  return {bmi:bmi,category:cat,healthyRange:lo+'–'+hi+' kg'};
 }
 function ffDiscount(price,off,extra,tax){
   var p=parseFloat(price),o=(off===''||off==null)?0:parseFloat(off),e=(extra===''||extra==null)?0:parseFloat(extra),t=(tax===''||tax==null)?0:parseFloat(tax);
@@ -31,6 +31,7 @@ function ffDiscount(price,off,extra,tax){
   if(o<0||o>100||e<0||e>100||t<0||t>100) return {error:'Percentages must be between 0 and 100.'};
   var after=p*(1-o/100)*(1-e/100);
   var final=after*(1+t/100);
+  if(!isFinite(final)) return {error:'That price is too large to calculate.'};
   return {final:Math.round(final*100)/100,saved:Math.round((p-after)*100)/100,beforeTax:Math.round(after*100)/100};
 }
 function ffResizeDims(ow,oh,tw,th,lock){

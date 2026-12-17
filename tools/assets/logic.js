@@ -6,7 +6,7 @@ function ffWhatsAppLink(phone, message){
   var digits = String(phone||'').replace(/\D/g,'');
   if(digits.indexOf('00')===0) digits = digits.slice(2);
   if(/^03\d{9}$/.test(digits)) digits = '92'+digits.slice(1); /* Pakistan local mobile */
-  if(digits.length<7 || digits.length>15) return {error:'Enter a valid phone number with country code, for example 923001234567.'};
+  if(digits.charAt(0)==='0' || digits.length<10 || digits.length>15) return {error:'Enter a valid phone number with country code, for example 923001234567.'};
   var url = 'https://wa.me/'+digits;
   if(message && String(message).trim()) url += '?text='+encodeURIComponent(String(message).trim());
   return {url:url, digits:digits};
@@ -34,6 +34,7 @@ function ffYouTube(topic, niche){
   ['#viral','#trending','#learn','#tips','#howto'].forEach(function(t){ tags.push(t); });
   var seen={}, hashtags=[];
   tags.forEach(function(t){ if(t.length>1 && !seen[t]){ seen[t]=1; hashtags.push(t);} });
+  titles=titles.map(function(t){return t.length>100?t.slice(0,97).trim()+'...':t;});
   return {titles:titles, hashtags:hashtags.slice(0,15)};
 }
 
@@ -44,6 +45,7 @@ function ffFreelancer(amountUSD, rate, feePct){
   if(!isFinite(r)||!(r>0)) return {error:'Enter the USD to PKR rate, for example 280.'};
   if(isNaN(f)||f<0||f>100) return {error:'Fee must be between 0 and 100 percent.'};
   var gross=a*r, fee=gross*f/100, net=gross-fee;
+  if(!isFinite(net)) return {error:'That amount is too large to calculate.'};
   return {gross:gross, fee:fee, net:net, perDollar:net/a};
 }
 
@@ -81,7 +83,8 @@ function ffRomanUrdu(text){
   if(!String(text||'').trim()) return {error:'Type some Roman Urdu first, for example: mein theek hoon.'};
   var out=String(text).split(/(\s+)/).map(function(part){
     if(/^\s+$/.test(part)||!part) return part;
-    var m=part.match(/^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$/);
+    var m=part.match(/^([^A-Za-z]*)([A-Za-z]+(?:-[A-Za-z]+)*)([^A-Za-z]*)$/);
+    if(m&&m[2].indexOf('-')>-1) return m[1]+m[2].split('-').map(ffRomanWord).join(' ')+m[3];
     if(!m) return part;
     return m[1]+ffRomanWord(m[2])+m[3];
   }).join('');
@@ -106,13 +109,16 @@ function ffAge(dobStr, onStr){
   on=new Date(on.getFullYear(),on.getMonth(),on.getDate());
   if(dob>on) return {error:'Date of birth cannot be in the future.'};
   var years=on.getFullYear()-dob.getFullYear(), months=on.getMonth()-dob.getMonth(), days=on.getDate()-dob.getDate();
-  if(days<0){ months--; var prev=new Date(on.getFullYear(),on.getMonth(),0); days+=prev.getDate(); }
+  if(days<0){ months--; var anchor=new Date(dob.getFullYear(),dob.getMonth()+years*12+months,1);
+    var dim=new Date(anchor.getFullYear(),anchor.getMonth()+1,0).getDate();
+    anchor=new Date(anchor.getFullYear(),anchor.getMonth(),Math.min(dob.getDate(),dim));
+    days=Math.round((on-anchor)/86400000); }
   if(months<0){ years--; months+=12; }
-  var totalDays=Math.floor((on-dob)/86400000);
+  var totalDays=Math.round((on-dob)/86400000);
   var next=new Date(on.getFullYear(),dob.getMonth(),dob.getDate());
   if(next<=on) next=new Date(on.getFullYear()+1,dob.getMonth(),dob.getDate());
   var daysToBirthday=Math.round((next-on)/86400000);
-  return {years:years, months:months, days:days, totalDays:totalDays, totalMonths:years*12+months, daysToBirthday:daysToBirthday, nextBirthday:next.toISOString().slice(0,10)};
+  return {years:years, months:months, days:days, totalDays:totalDays, totalMonths:years*12+months, daysToBirthday:daysToBirthday, nextBirthday:next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0')+'-'+String(next.getDate()).padStart(2,'0')};
 }
 
 /* 9 Password generator (crypto) */
@@ -138,10 +144,10 @@ function ffPassword(len, opts, randInt){
 function ffWordCount(text){
   text=String(text||'');
   var words=text.trim()?text.trim().split(/\s+/).length:0;
-  var sentences=(text.match(/[.!?]+(?=\s|$)/g)||[]).length;
+  var sentences=(text.replace(/\b(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc)\./g,'$1').match(/[.!?]+(?=\s|$)/g)||[]).length;
   var paragraphs=text.trim()?text.trim().split(/\n\s*\n/).filter(function(p){return p.trim();}).length:0;
   var freq={};
-  (text.toLowerCase().match(/[a-z0-9']+/g)||[]).forEach(function(w){ if(w.length>2) freq[w]=(freq[w]||0)+1; });
+  (text.toLowerCase().match(/[\p{L}\p{N}']+/gu)||[]).forEach(function(w){ if(w.length>2) freq[w]=(freq[w]||0)+1; });
   var top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0,8).map(function(w){return {word:w,count:freq[w]};});
   return {words:words, chars:text.length, charsNoSpaces:text.replace(/\s/g,'').length, sentences:sentences, paragraphs:paragraphs,
     readingMin:words?Math.max(1,Math.round(words/200)):0, speakingMin:words?Math.max(1,Math.round(words/130)):0, top:top};
@@ -154,7 +160,7 @@ function ffQRText(type, f){
   if(type==='text'){ if(!String(f.text||'').trim()) return {error:'Enter some text.'}; return {text:String(f.text).trim()}; }
   if(type==='wifi'){ if(!String(f.ssid||'').trim()) return {error:'Enter the Wi-Fi name (SSID).'};
     var esc=function(s){return String(s).replace(/([\\;,":])/g,'\\$1');};
-    return {text:'WIFI:T:'+(f.security||'WPA')+';S:'+esc(f.ssid.trim())+';P:'+esc(f.password||'')+';;'}; }
+    var sec=f.security||'WPA';return {text:'WIFI:T:'+sec+';S:'+esc(f.ssid.trim())+';'+(sec==='nopass'?'':'P:'+esc(f.password||'')+';')+';'}; }
   if(type==='phone'){ var d=String(f.phone||'').replace(/[^\d+]/g,''); if(d.replace(/\D/g,'').length<7) return {error:'Enter a valid phone number.'}; return {text:'tel:'+d}; }
   if(type==='email'){ var e=String(f.email||'').trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return {error:'Enter a valid email address.'};
     return {text:'mailto:'+e+(f.subject?'?subject='+encodeURIComponent(f.subject):'')}; }

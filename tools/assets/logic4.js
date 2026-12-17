@@ -17,7 +17,10 @@ function ffAgeParts(dob,asOf){ var d=ffParseDate(dob),t=asOf?ffParseDate(asOf):n
   var today=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()));
   if(d>today) return {error:'Date of birth cannot be in the future.'};
   var y=today.getUTCFullYear()-d.getUTCFullYear(),m=today.getUTCMonth()-d.getUTCMonth(),day=today.getUTCDate()-d.getUTCDate();
-  if(day<0){ m--; var prev=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),0)); day+=prev.getUTCDate(); }
+  if(day<0){ m--; var anchor=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+y*12+m,1));
+    var dim=new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+1,0)).getUTCDate();
+    anchor=new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth(),Math.min(d.getUTCDate(),dim)));
+    day=Math.round((today-anchor)/86400000); }
   if(m<0){ y--; m+=12; }
   var totalDays=Math.round((today-d)/86400000);
   var eighteenth=new Date(Date.UTC(d.getUTCFullYear()+18,d.getUTCMonth(),d.getUTCDate()));
@@ -44,6 +47,7 @@ function ffSalaryPK(monthlyGross,otherDeductions){
   return {annual:annual,annualTax:t.tax,monthlyTax:monthlyTax,net:net,slab:t.slab,
     effectiveRate:annual?t.tax/annual*100:0}; }
 function ffDedupe(text,opts){ opts=opts||{};
+  if(!String(text||'')) return {text:'',kept:0,removed:0,total:0};
   var lines=String(text||'').split(/\r?\n/), seen={}, out=[], removed=0;
   lines.forEach(function(line){ var v=opts.trim?line.trim():line;
     if(opts.removeEmpty&&v.trim()===''){ removed++; return; }
@@ -58,7 +62,9 @@ function ffMetaTags(o){ o=o||{}; function esc(s){return String(s||'').replace(/&
   var title=(o.title||'').trim(), desc=(o.description||'').trim(), url=(o.url||'').trim(),
       img=(o.image||'').trim(), author=(o.author||'').trim(), kw=(o.keywords||'').trim();
   if(!title) return {error:'Enter a page title.'};
-  var lines=['<title>'+esc(title)+'</title>'];
+  if(url&&!/^https?:\/\//i.test(url)) return {error:'Canonical URL must start with http:// or https://'};
+  if(img&&!/^https?:\/\//i.test(img)) return {error:'Image URL must start with http:// or https://'};
+  var lines=['<meta charset="utf-8">','<title>'+esc(title)+'</title>'];
   if(desc) lines.push('<meta name="description" content="'+esc(desc)+'">');
   if(kw) lines.push('<meta name="keywords" content="'+esc(kw)+'">');
   if(author) lines.push('<meta name="author" content="'+esc(author)+'">');
@@ -113,6 +119,7 @@ function ffCurrency(amount,from,to,rates){ amount=parseFloat(amount); rates=rate
   var rf=parseFloat(rates[from]), rt=parseFloat(rates[to]);
   if(!isFinite(rf)||rf<=0||!isFinite(rt)||rt<=0) return {error:'Enter valid exchange rates above zero.'};
   var result=amount*rf/rt;
+  if(!isFinite(result)) return {error:'That amount is too large to calculate.'};
   return {result:result,rate:rf/rt,text:amount+' '+from+' = '+result.toLocaleString('en-US',{maximumFractionDigits:2})+' '+to}; }
 if(typeof module!=='undefined'&&module.exports){ module.exports={ffDateDiff:ffDateDiff,ffAddDays:ffAddDays,ffAgeParts:ffAgeParts,
  ffPkTaxAnnual:ffPkTaxAnnual,ffSalaryPK:ffSalaryPK,ffDedupe:ffDedupe,ffSlug:ffSlug,ffSlugs:ffSlugs,ffMetaTags:ffMetaTags,

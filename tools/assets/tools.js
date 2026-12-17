@@ -34,8 +34,9 @@ function ffPreviewURL(el, blob){
 function ffFmtBytes(n){ if(n<1024) return n+' B'; if(n<1048576) return (n/1024).toFixed(1)+' KB'; return (n/1048576).toFixed(2)+' MB'; }
 function ffAnnounce(msg){
   if(typeof document==='undefined') return;
-  var el=document.querySelector('[data-ff-status]')||document.querySelector('.out:not([hidden])')||document.querySelector('.err');
-  if(el){ el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); if(!el.textContent.trim()) el.textContent=msg; }
+  var el=document.querySelector('[data-ff-status]');
+  if(!el){ el=document.createElement('div'); el.setAttribute('data-ff-status',''); el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); el.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; document.body.appendChild(el); }
+  el.textContent=''; setTimeout(function(){el.textContent=msg;},30);
 }
 /* Validate a chosen file by size and (where known) magic bytes, not extension alone.
    Returns a Promise<string|null>: error message or null when acceptable. */
@@ -65,6 +66,27 @@ function ffRenderQR(canvas, text, size){
 }
 function ffEsc(s){ return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
 /* Phase 2 shared accessibility/UX enhancement for every tool page. */
+
+/* PDF from text lines; non-Latin (e.g. Urdu) rendered via canvas so characters are preserved. */
+async function ffPdfFromLines(lines,filename){
+  var doc=await PDFLib.PDFDocument.create(),page=doc.addPage([595.28,841.89]);
+  var nonLatin=lines.some(function(l){return /[^\x00-\x7F]/.test(l.text);});
+  if(nonLatin){
+    var c=document.createElement('canvas');c.width=1240;c.height=1754;var x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.fillStyle='#111';var y=110;
+    lines.forEach(function(l){var s=(l.size||12)*2.08;x.font=(l.bold?'bold ':'')+s+'px sans-serif';
+      var rtl=/[\u0600-\u06FF]/.test(l.text);x.direction=rtl?'rtl':'ltr';x.textAlign=rtl?'right':'left';
+      x.fillText(l.text,rtl?1140:100,y);y+=s+18;});
+    var png=await new Promise(function(r){c.toBlob(r,'image/png');});
+    var img=await doc.embedPng(await png.arrayBuffer());
+    page.drawImage(img,{x:0,y:0,width:595.28,height:841.89});
+  } else {
+    var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    var yy=780;lines.forEach(function(l){page.drawText(String(l.text).replace(/[^\x20-\x7E]/g,''),{x:50,y:yy,size:l.size||12,font:l.bold?bold:font});yy-=(l.size||12)+10;});
+  }
+  var bytes=await doc.save();return ffDownload(new Blob([bytes],{type:'application/pdf'}),filename);
+}
+
 function ffEnhance(){
   document.querySelectorAll('.out,.err,#status,textarea[readonly]').forEach(function(el){
     if(!el.hasAttribute('aria-live')) el.setAttribute('aria-live','polite');
