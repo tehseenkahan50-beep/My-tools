@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to Word Converter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Extract text from a PDF into an editable Word (.docx) or text file free in your browser. No upload.">
+<link rel="canonical" href="https://fileflip.lol/tools/pdf-to-word/">
+<meta property="og:title" content="PDF to Word Converter — Free Online Tool"><meta property="og:description" content="Extract text from a PDF into an editable Word (.docx) or text file free in your browser. No upload."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>PDF to Word Converter</h1><p class="sub">Pull the text out of a PDF into an editable Word file.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button"><p>Tap or drop your PDF here</p><input type="file" id="file" accept="application/pdf,.pdf" hidden></div><div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><div class="out" id="preview" hidden></div>
+<div class="row"><div><button id="docx" disabled>Download Word (.docx)</button></div>
+<div><button id="txt" class="secondary" disabled>Download text (.txt)</button></div></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose a PDF that contains real text.</li><li>Check the extracted preview.</li><li>Download as Word or plain text.</li></ol><p><strong>Honest limits:</strong> only text is extracted. Tables, columns, images and exact layout are not preserved, and scanned/image PDFs contain no text to extract — use our Image to Text (OCR) tool for those.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my PDF uploaded?</summary><p>No. Text is extracted in your browser with PDF.js.</p></details><details><summary>Why is the preview empty?</summary><p>The PDF is probably a scan or photo of pages. It has no embedded text.</p></details><details><summary>Password-protected PDFs?</summary><p>Unlock the PDF first with our PDF Unlock tool.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-page-number-adder/">PDF Page Number Adder</a><a href="/tools/pdf-watermark/">PDF Watermark</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/pdf-unlock/">PDF Unlock</a><a href="/tools/excel-to-pdf/">Excel to PDF Converter</a><a href="/tools/resume-builder/">Resume Builder</a><a href="/tools/cover-letter-generator/">Cover Letter Generator</a><a href="/tools/image-cropper/">Image Cropper</a><a href="/tools/image-rotator/">Image Rotator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic5.js"></script><script src="/tools/assets/tools.js"></script>
+<script type="module">
+import * as pdfjsLib from '/tools/assets/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc='/tools/assets/pdf.worker.min.mjs';
+var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])handle(e.dataTransfer.files[0]);});
+fi.onchange=function(){if(fi.files[0])handle(fi.files[0]);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var paragraphs=[];
+async function handle(f){
+ setErr('');setStatus('Reading PDF…');
+ document.getElementById('preview').hidden=true;
+ try{
+  var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+  paragraphs=[];
+  for(var n=1;n<=pdf.numPages;n++){
+   var pg=await pdf.getPage(n);
+   var tc=await pg.getTextContent();
+   var items=tc.items.map(function(it){return {str:it.str,x:it.transform[4],y:it.transform[5],h:it.height};});
+   var lines=ffGroupTextItems(items);
+   lines.forEach(function(l){paragraphs.push(l);});
+   if(n<pdf.numPages) paragraphs.push('');
+  }
+  var text=paragraphs.join('\n').trim();
+  if(!text){setErr('No text found in this PDF. It may be a scanned image — try the Image to Text (OCR) tool.');setStatus('');return;}
+  var pv=document.getElementById('preview');
+  pv.textContent=text.slice(0,3000)+(text.length>3000?'\n…':'');
+  pv.hidden=false;
+  document.getElementById('docx').disabled=false;
+  document.getElementById('txt').disabled=false;
+  setStatus('Done: text extracted from '+pdf.numPages+' page(s), '+text.length+' characters.');
+ }catch(e){setErr('Could not read this PDF. It may be password-protected or damaged.');setStatus('');}
+}
+document.getElementById('docx').onclick=function(){
+ var bytes=ffTextToDocx(paragraphs);
+ ffDownload(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),'converted.docx');
+};
+document.getElementById('txt').onclick=function(){
+ ffDownload(new Blob([paragraphs.join('\n')],{type:'text/plain;charset=utf-8'}),'converted.txt');
+};
+</script>
+</body></html>
