@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Comparison Calculator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Compare two loans side by side: monthly payment, total interest and which is cheaper.">
+<link rel="canonical" href="https://fileflip.lol/tools/loan-comparison/">
+<meta property="og:title" content="Loan Comparison Calculator — Free Online Tool"><meta property="og:description" content="Compare two loans side by side: monthly payment, total interest and which is cheaper."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Loan Comparison Calculator</h1><p class="sub">Compare two loans side by side: monthly payment, total interest and which is cheaper.</p>
+<section class="card"><h3>Loan A</h3><div class="row"><div><label for="pa">Amount (Rs)</label><input type="number" id="pa" value="500000"></div>
+<div><label for="ra">Rate % per year</label><input type="number" id="ra" value="18" step="0.1"></div>
+<div><label for="ya">Years</label><input type="number" id="ya" value="2" step="0.5"></div>
+<div><label for="fa">Fee (Rs)</label><input type="number" id="fa" value="0"></div></div>
+<h3>Loan B</h3><div class="row"><div><label for="pb">Amount (Rs)</label><input type="number" id="pb" value="500000"></div>
+<div><label for="rb">Rate % per year</label><input type="number" id="rb" value="15" step="0.1"></div>
+<div><label for="yb">Years</label><input type="number" id="yb" value="3" step="0.5"></div>
+<div><label for="fb">Fee (Rs)</label><input type="number" id="fb" value="5000"></div></div>
+<button id="go">Compare loans</button>
+<p class="muted">Estimate only. Banks add processing, insurance and other charges; confirm the full cost with the bank before signing.</p><div id="err" class="err" role="alert"></div><div id="out" class="out" role="status"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Enter both loan offers.</li><li>Compare monthly payment and total cost. A lower monthly payment over more years can cost more overall.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Lower EMI always better?</summary><p>No. Longer terms lower the monthly payment but usually raise total interest. Compare total paid.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/meme-generator/">Meme Generator</a><a href="/tools/color-palette-generator/">Color Palette Generator</a><a href="/tools/gradient-generator/">Gradient Generator</a><a href="/tools/logo-text-maker/">Logo Text Maker</a><a href="/tools/youtube-banner-maker/">YouTube Banner Maker</a><a href="/tools/instagram-post-maker/">Instagram Post Maker</a><a href="/tools/zakat-calculator/">Zakat Calculator</a><a href="/tools/gpa-calculator/">GPA Calculator</a><a href="/tools/cgpa-calculator/">CGPA Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic6.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK');}
+document.getElementById('go').onclick=function(){
+ var r=ffLoanCompare(
+  {principal:document.getElementById('pa').value,rate:document.getElementById('ra').value,years:document.getElementById('ya').value,fee:document.getElementById('fa').value},
+  {principal:document.getElementById('pb').value,rate:document.getElementById('rb').value,years:document.getElementById('yb').value,fee:document.getElementById('fb').value});
+ var err=document.getElementById('err'),out=document.getElementById('out');
+ if(r.error){err.textContent=r.error;out.textContent='';return;}err.textContent='';
+ out.innerHTML='Loan A: '+fmt(r.a.emi)+'/month × '+r.a.months+' · total '+fmt(r.a.totalPaid)+' · interest+fee '+fmt(r.a.totalInterest)+
+  '<br>Loan B: '+fmt(r.b.emi)+'/month × '+r.b.months+' · total '+fmt(r.b.totalPaid)+' · interest+fee '+fmt(r.b.totalInterest)+
+  '<br><b>'+(r.cheaper==='equal'?'Both cost the same in total.':'Loan '+r.cheaper+' is cheaper overall, saving '+fmt(r.saving)+'.')+'</b>';};</script>
+</body></html>
