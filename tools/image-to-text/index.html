@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to Text (OCR) — Free Online Tool | FileFlip</title>
+<meta name="description" content="Extract English text from an image free with in-browser OCR. Nothing is uploaded.">
+<link rel="canonical" href="https://fileflip.lol/tools/image-to-text/">
+<meta property="og:title" content="Image to Text (OCR) — Free Online Tool"><meta property="og:description" content="Extract English text from an image free with in-browser OCR. Nothing is uploaded."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Image to Text (OCR)</h1><p class="sub">Copy text out of a photo or screenshot. English text works best.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap or drop an image with text"><p>Tap or drop an image with text</p><input type="file" id="file" accept="image/*" hidden></div><div id="status" class="muted" role="status"></div><div id="err" class="err" role="alert"></div>
+<img class="preview" id="prev" alt="Your image preview" hidden>
+<button id="go" disabled>Extract text</button>
+<label for="out">Extracted text</label><textarea id="out" placeholder="Text will appear here…"></textarea>
+<button id="copy" class="secondary">Copy text</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose a clear image with English text.</li><li>Tap Extract text. First run loads the OCR engine (a few MB) and can take a little while.</li><li>Copy the text and proofread it.</li></ol><p>Honest limits: handwriting, Urdu script and blurry photos give poor results. Clear printed English works best.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is the image uploaded?</summary><p>No. OCR runs inside your browser; the image never leaves your device.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-compressor/">PDF Compressor</a><a href="/tools/pdf-merger/">PDF Merger</a><a href="/tools/pdf-splitter/">PDF Splitter</a><a href="/tools/word-to-pdf/">Word to PDF Converter</a><a href="/tools/image-resizer/">Image Resizer</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/favicon-generator/">Favicon Generator</a><a href="/tools/bmi-calculator/">BMI Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/tesseract.min.js"></script><script>
+var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+fi.onchange=function(){if(fi.files.length)handle(fi.files);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var curFile=null;
+function handle(fl){curFile=fl[0];setErr('');
+ var p=document.getElementById('prev');p.src=URL.createObjectURL(curFile);p.hidden=false;
+ setStatus(curFile.name+' · '+ffFmtBytes(curFile.size));
+ document.getElementById('go').disabled=false;}
+document.getElementById('copy').onclick=function(){ffCopy(document.getElementById('out').value,this);};
+document.getElementById('go').onclick=async function(){
+ if(!curFile)return;var btn=this;btn.disabled=true;setErr('');
+ setStatus('Reading text… first run loads the OCR engine, please wait.');
+ try{
+  var worker=await Tesseract.createWorker('eng',1,{
+   workerPath:'/tools/assets/tesseract-worker.min.js',
+   corePath:'/tools/assets/tesseract-core.wasm.js',
+   langPath:'/tools/assets',gzip:true,cacheMethod:'none',
+   logger:function(m){if(m.status==='recognizing text')setStatus('Reading text… '+Math.round(m.progress*100)+'%');}});
+  var res=await worker.recognize(curFile);
+  await worker.terminate();
+  document.getElementById('out').value=res.data.text.trim();
+  setStatus(res.data.text.trim()?'Done. Please proofread before using.':'No readable English text found. Try a clearer image.');
+ }catch(e){setErr('OCR failed on this image. Try a clearer, straighter photo.');}
+ btn.disabled=false;};
+</script>
+</body></html>
