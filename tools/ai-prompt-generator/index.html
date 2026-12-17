@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Prompt Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Ready prompt templates for images, writing, video and business.">
+<link rel="canonical" href="https://fileflip.lol/tools/ai-prompt-generator/">
+<meta property="og:title" content="AI Prompt Generator — Free Online Tool"><meta property="og:description" content="Ready prompt templates for images, writing, video and business."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>AI Prompt Generator</h1><p class="sub">Strong prompt templates for ChatGPT, Gemini, image and video AI tools.</p>
+<section class="card"><div class="row"><div><label for="type">Prompt for</label><select id="type"><option value="image">Image generation</option><option value="writing">Writing</option><option value="video">Video</option><option value="business">Business help</option></select></div>
+<div><label for="style">Style / tone (optional)</label><input id="style" placeholder="realistic, friendly, cinematic"></div></div>
+<label for="subject">Subject / topic</label><textarea id="subject" placeholder="A small tea stall in Karachi at sunset"></textarea>
+<label for="details">Extra details (optional)</label><input id="details" placeholder="warm light, people smiling, no text">
+<button id="go">Make prompts</button><div id="err" class="err" hidden></div><div id="out"></div>
+<script>function showErr(m){var e=document.getElementById('err');e.hidden=!m;e.textContent=m||'';}
+document.getElementById('go').onclick=function(){var r=ffAiPrompts({type:document.getElementById('type').value,
+ subject:document.getElementById('subject').value,style:document.getElementById('style').value,
+ details:document.getElementById('details').value});
+ var box=document.getElementById('out');box.innerHTML='';
+ if(r.error){showErr(r.error);return;} showErr('');
+ r.prompts.forEach(function(c,i){var d=document.createElement('div');d.className='out';d.textContent=c;
+   var b=document.createElement('button');b.className='secondary';b.textContent='Copy prompt '+(i+1);
+   b.onclick=function(){ffCopy(c,this);};box.appendChild(d);box.appendChild(b);});};</script></section>
+<section class="card"><h2>How to use</h2><ol><li>Prompt ki type chuno: image, writing, video ya business.</li><li>Subject saaf alfaaz mein likho, style aur details add karo.</li><li>Prompt copy karke apne AI tool mein paste karo.</li></ol><p class="muted">Honest note: these are proven templates filled with your words, not live AI generation.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Acha prompt kaisa hota hai?</summary><p>Saaf subject, style, roshni/mood aur kya nahi chahiye (no text, no watermark). Jitni detail, utna behtar result.</p></details><details><summary>Urdu mein prompt chalega?</summary><p>Zyada tar AI tools English mein behtar samajhte hain, is liye templates English mein hain. Subject Roman Urdu mein bhi likh sakte ho.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/url-encoder-decoder/">URL Encoder / Decoder</a><a href="/tools/markdown-to-html/">Markdown to HTML</a><a href="/tools/business-card-maker/">Business Card Maker</a><a href="/tools/flyer-maker/">Flyer Maker</a><a href="/tools/price-tag-generator/">Price Tag Generator</a><a href="/tools/barcode-generator/">Barcode Generator</a><a href="/tools/wifi-qr-generator/">Wi-Fi QR Generator</a><a href="/tools/link-in-bio-maker/">Link in Bio Maker</a><a href="/tools/social-media-caption-generator/">Caption Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic8.js"></script><script src="/tools/assets/tools.js"></script>
+</body></html>
