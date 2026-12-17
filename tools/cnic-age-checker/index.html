@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNIC Age Checker — Free Online Tool | FileFlip</title>
+<meta name="description" content="Check exact age for CNIC and job forms — are you 18 yet, and how many days left? No CNIC number asked.">
+<link rel="canonical" href="https://fileflip.lol/tools/cnic-age-checker/">
+<meta property="og:title" content="CNIC Age Checker — Free Online Tool"><meta property="og:description" content="Check exact age for CNIC and job forms — are you 18 yet, and how many days left? No CNIC number asked."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>CNIC Age Checker</h1><p class="sub">CNIC banega ya nahi? Umar exact check karo.</p>
+<section class="card"><div class="row">
+ <div><label for="dob">Date of birth</label><input type="date" id="dob"></div>
+ <div><label for="asof">Check age on (optional, default today)</label><input type="date" id="asof"></div></div>
+ <button id="go">Check age</button><div id="err" class="err" role="alert"></div><div class="out" id="out" hidden></div>
+ <p class="muted">We never ask for your CNIC number. Only your date of birth, and it stays in your browser.</p></section>
+<section class="card"><h2>How to use</h2><ol><li>Pick your date of birth.</li><li>Tap Check age.</li><li>See exact age and 18th birthday status.</li></ol><p>CNIC is issued at 18 years. Job forms often ask age on a closing date — use the second date for that.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>At what age is CNIC made?</summary><p>18 years. Below 18, NADRA issues a Juvenile Card / B-Form record instead.</p></details><details><summary>Age on closing date?</summary><p>Put the form closing date in the second box.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/date-calculator/">Date Calculator</a><a href="/tools/salary-calculator-pakistan/">Salary Calculator Pakistan</a><a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a><a href="/tools/slug-generator/">Slug Generator</a><a href="/tools/meta-tag-generator/">Meta Tag Generator</a><a href="/tools/thumbnail-text-maker/">Thumbnail Text Maker</a><a href="/tools/qr-menu-maker/">QR Menu Maker</a><a href="/tools/receipt-generator/">Receipt Generator</a><a href="/tools/currency-converter/">Currency Converter</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic4.js"></script><script src="/tools/assets/tools.js"></script>
+<script>document.getElementById('go').onclick=function(){var err=document.getElementById('err'),out=document.getElementById('out');
+  var r=ffAgeParts(document.getElementById('dob').value,document.getElementById('asof').value||null);
+  if(r.error){err.textContent=r.error;out.hidden=true;return;} err.textContent='';
+  var msg=r.is18?'✅ 18 or above — eligible for CNIC.':'⏳ Not 18 yet — '+r.daysTo18+' days left, 18th birthday on '+r.eighteenth+'.';
+  out.innerHTML='<span class="big">'+r.years+' years, '+r.months+' months, '+r.days+' days</span>\n'+msg+'\nTotal days lived: '+r.totalDays.toLocaleString('en-US');
+  out.hidden=false;};</script>
+</body></html>
