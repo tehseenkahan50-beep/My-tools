@@ -27,3 +27,15 @@ button:hover,.btn:hover{filter:brightness(1.07)}:focus-visible{outline:3px solid
 .checker{background:repeating-conic-gradient(#3a3566 0 25%,#241f4d 0 50%) 0 0/24px 24px;border-radius:12px}
 .inv{background:#fff;color:#111;border-radius:12px;padding:24px;margin-top:14px}.inv table td,.inv table th{border-color:#ddd}
 @media print{body{background:#fff}main>*{display:none}main>#printarea{display:block!important}.inv{margin:0}}
+/* Phase 2: touch targets, tablet, motion, contrast-safe states */
+button,.btn,input,select{min-height:48px}textarea{min-height:110px}
+input[type=checkbox],input[type=radio]{min-height:24px;width:24px;height:24px;vertical-align:middle}
+input[type=range]{min-height:48px}
+.err{color:#ff8a8a}.ok{color:#4be38a}
+.out:empty{display:none}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+img,canvas,video{max-width:100%}
+@media(max-width:480px){main{padding:20px 14px 44px}.card{padding:16px}button,.btn{width:auto;max-width:100%}.row>*{flex:1 1 140px}h1{font-size:1.65rem}}
+@media(min-width:768px) and (max-width:1023px){main{max-width:920px;padding:32px 24px 64px}.card{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+button[aria-busy="true"]{cursor:progress;opacity:.65}
