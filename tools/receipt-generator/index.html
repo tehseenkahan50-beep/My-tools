@@ -39,7 +39,7 @@
   var h='<h2 style="margin:0">'+ffEsc(shop)+'</h2><p>'+new Date().toLocaleDateString()+(cust?' · '+ffEsc(cust):'')+'</p><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr>';
   r.rows.forEach(function(x){h+='<tr><td>'+ffEsc(x.name)+'</td><td>'+x.qty+'</td><td>'+fmt(x.price)+'</td><td>'+fmt(x.amount)+'</td></tr>';});
   h+='</table><p>Subtotal: '+fmt(r.subtotal)+(r.tax?'\nTax: '+fmt(r.tax):'')+'\n<strong>Total: '+fmt(r.total)+'</strong>'+
-     (r.change!=null?'\nChange: '+fmt(r.change):'')+'</p><p>Thank you!</p>';
+     (r.change!=null?'\nChange: '+fmt(r.change):'')+(r.unpaid!=null?'\n<strong>Unpaid balance: '+fmt(r.unpaid)+'</strong>':'')+'</p><p>Thank you!</p>';
   var p=document.getElementById('preview');p.innerHTML=h;p.hidden=false;
   document.getElementById('pdf').disabled=false;};
  document.getElementById('print').onclick=function(){window.print();};
@@ -53,6 +53,7 @@
   line('Subtotal: '+fmt(last.subtotal));if(last.tax)line('Tax: '+fmt(last.tax));
   line('Total: '+fmt(last.total),bold,14);
   if(last.change!=null)line('Change: '+fmt(last.change));
+  if(last.unpaid!=null)line('Unpaid balance: '+fmt(last.unpaid),bold,13);
   line('Thank you!');
   var bytes=await doc.save();ffDownload(new Blob([bytes],{type:'application/pdf'}),'receipt.pdf');};</script>
 </body></html>
