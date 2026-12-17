@@ -59,14 +59,11 @@ document.getElementById('go').onclick=function(){
  document.getElementById('preview').hidden=false;document.getElementById('pdf').disabled=false;};
 document.getElementById('pdf').onclick=async function(){
  if(!lastInv)return;
- var doc=await PDFLib.PDFDocument.create(),page=doc.addPage([595.28,841.89]);
- var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
- var y=780;function line(t,x,size,f){page.drawText(String(t).replace(/[^\x20-\x7E]/g,''),{x:x||50,y:y,size:size||12,font:f||font});y-=(size||12)+8;}
- line('INVOICE',50,26,bold);line(document.getElementById('invno').value+'  '+document.getElementById('date').value);
- line('From: '+(document.getElementById('from').value||'-'));line('Bill to: '+(document.getElementById('to').value||'-'));y-=10;
- lastInv.lines.forEach(function(l){line(l.name+'  x'+l.qty+'  @ '+money(l.price)+'  =  '+money(l.amount));});
- y-=10;line('Subtotal: '+money(lastInv.subtotal));line('Discount: -'+money(lastInv.discount));line('Tax: '+money(lastInv.tax));
- line('Total: '+money(lastInv.total),50,16,bold);y-=16;line('Thank you for your business.',50,11);
- var bytes=await doc.save();ffDownload(new Blob([bytes],{type:'application/pdf'}),'invoice.pdf');};
+ var L=[{text:'INVOICE',size:26,bold:1},{text:document.getElementById('invno').value+'  '+document.getElementById('date').value},
+ {text:'From: '+(document.getElementById('from').value||'-')},{text:'Bill to: '+(document.getElementById('to').value||'-')}];
+ lastInv.lines.forEach(function(l){L.push({text:l.name+'  x'+l.qty+'  @ '+money(l.price)+'  =  '+money(l.amount)});});
+ L.push({text:'Subtotal: '+money(lastInv.subtotal)},{text:'Discount: -'+money(lastInv.discount)},{text:'Tax: '+money(lastInv.tax)},
+ {text:'Total: '+money(lastInv.total),size:16,bold:1},{text:'Thank you for your business.',size:11});
+ await ffPdfFromLines(L,'invoice.pdf');};
 </script>
 </body></html>
