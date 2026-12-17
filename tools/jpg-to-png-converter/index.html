@@ -43,7 +43,7 @@ file.onchange=function(){if(file.files[0])load(file.files[0]);};
 function load(f){
  if(!/^image\//.test(f.type)){document.getElementById('err').textContent='Please choose an image file.';return;}
  document.getElementById('err').textContent='';fileName=f.name.replace(/\.[^.]+$/,'');
- var url=URL.createObjectURL(f);
+ if(window._ffPrevUrl)URL.revokeObjectURL(window._ffPrevUrl);var url=URL.createObjectURL(f);window._ffPrevUrl=url;
  img.onload=function(){document.getElementById('preview').src=url;document.getElementById('preview').hidden=false;
   document.getElementById('orig').textContent='Original: '+f.name+' — '+img.naturalWidth+'×'+img.naturalHeight+' px, '+ffFmtBytes(f.size);
   document.getElementById('go').disabled=false;};
@@ -59,7 +59,7 @@ document.getElementById('go').onclick=function(){
   if(!b){document.getElementById('err').textContent='Conversion failed in this browser. Try PNG.';return;}
   outBlob=b;outName=fileName+'.'+(fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg');
   document.getElementById('stats').textContent='Converted: '+outName+' — '+c.width+'×'+c.height+' px, '+ffFmtBytes(b.size);
-  document.getElementById('outImg').src=URL.createObjectURL(b);
+  ffPreviewURL(document.getElementById('outImg'),b);
   document.getElementById('result').hidden=false;
  },fmt,0.92);
 };
