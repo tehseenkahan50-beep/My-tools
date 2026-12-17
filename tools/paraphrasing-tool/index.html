@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paraphrasing Tool — Free Online Tool | FileFlip</title>
+<meta name="description" content="Rewrite English sentences with simple synonym swaps — free, runs in your browser.">
+<link rel="canonical" href="https://fileflip.lol/tools/paraphrasing-tool/">
+<meta property="og:title" content="Paraphrasing Tool — Free Online Tool"><meta property="og:description" content="Rewrite English sentences with simple synonym swaps — free, runs in your browser."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Paraphrasing Tool</h1><p class="sub">Paste a sentence and get a reworded version with different words.</p>
+<section class="card"><label for="txt">Your English text</label><textarea id="txt" placeholder="e.g. This is a very important and good way to help people learn fast."></textarea>
+ <button id="go">Paraphrase</button><button id="copy" class="secondary" hidden>Copy result</button><div id="err" class="err" role="alert"></div><div class="out" id="out" hidden></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Paste English text.</li><li>Tap Paraphrase.</li><li>Read it, fix anything that sounds odd, then copy.</li></ol><p class="muted"><b>Honest note:</b> this is a simple rule-based word swapper, not AI. It replaces common words with synonyms, so always proofread — meaning can shift, and it will not rewrite sentence structure like a human or AI tool.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is this AI paraphrasing?</summary><p>No. It uses a built-in synonym list in your browser. Nothing is sent anywhere, and quality depends on the words you give it.</p></details><details><summary>Can I use it for assignments?</summary><p>Use it to learn different wording, then write in your own words. Submitting swapped text as your own work can still be flagged.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a><a href="/tools/time-calculator/">Time Calculator</a><a href="/tools/fuel-cost-calculator/">Fuel Cost Calculator</a><a href="/tools/electricity-bill-calculator-pakistan/">Electricity Bill Calculator Pakistan</a><a href="/tools/grammar-checker/">Grammar Checker</a><a href="/tools/character-counter/">Character Counter</a><a href="/tools/lorem-ipsum-generator/">Lorem Ipsum Generator</a><a href="/tools/json-formatter/">JSON Formatter</a><a href="/tools/base64-encoder-decoder/">Base64 Encoder / Decoder</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic7.js"></script><script src="/tools/assets/tools.js"></script>
+<script>function show(r,html){var e=document.getElementById('err'),o=document.getElementById('out');if(r.error){e.textContent=r.error;o.hidden=true;return false;}e.textContent='';o.innerHTML=html;o.hidden=false;return true;}function v(id){return document.getElementById(id).value;}var last='';
+ document.getElementById('go').onclick=function(){var r=ffParaphrase(v('txt'));
+  if(show(r,'<span class="big">'+ffEsc(r.text)+'</span><br><span class="muted">'+r.changed+' word(s) changed out of '+r.words+'. Proofread before use — rule-based, not AI.</span>')){last=r.text;document.getElementById('copy').hidden=false;}};
+ document.getElementById('copy').onclick=function(){ffCopy(last,this);};</script>
+</body></html>
