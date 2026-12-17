@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Splitter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Extract pages from a PDF free — pick pages like 1-3,5 and download a new PDF.">
+<link rel="canonical" href="https://fileflip.lol/tools/pdf-splitter/">
+<meta property="og:title" content="PDF Splitter — Free Online Tool"><meta property="og:description" content="Extract pages from a PDF free — pick pages like 1-3,5 and download a new PDF."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>PDF Splitter</h1><p class="sub">Pull out only the pages you need — for example pages 1-3 and 5.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap or drop a PDF here"><p>Tap or drop a PDF here</p><input type="file" id="file" accept="application/pdf" hidden></div><div id="status" class="muted" role="status"></div><div id="err" class="err" role="alert"></div>
+<label for="ranges">Pages to keep (e.g. 1-3,5)</label><input id="ranges" placeholder="1-3,5">
+<button id="go" disabled>Extract pages</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose your PDF — we show its page count.</li><li>Type pages like <b>1-3,5</b>.</li><li>Tap Extract; a new PDF downloads.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Can I reorder pages?</summary><p>Yes. Type 5,1-2 and pages come out in that order.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-compressor/">PDF Compressor</a><a href="/tools/pdf-merger/">PDF Merger</a><a href="/tools/word-to-pdf/">Word to PDF Converter</a><a href="/tools/image-resizer/">Image Resizer</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/image-to-text/">Image to Text (OCR)</a><a href="/tools/favicon-generator/">Favicon Generator</a><a href="/tools/bmi-calculator/">BMI Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script>
+var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+fi.onchange=function(){if(fi.files.length)handle(fi.files);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var curFile=null,total=0;
+async function handle(fl){curFile=fl[0];setErr('');
+ try{var doc=await PDFLib.PDFDocument.load(await curFile.arrayBuffer());total=doc.getPageCount();
+  setStatus(curFile.name+' · '+total+' page(s) · '+ffFmtBytes(curFile.size));
+  document.getElementById('go').disabled=false;
+ }catch(e){setErr('Could not open this PDF. It may be password-protected.');}}
+document.getElementById('go').onclick=async function(){
+ var r=ffParseRanges(document.getElementById('ranges').value,total);
+ if(r.error){setErr(r.error);return;}
+ var btn=this;btn.disabled=true;setErr('');
+ try{var src=await PDFLib.PDFDocument.load(await curFile.arrayBuffer());
+  var out=await PDFLib.PDFDocument.create();
+  var copied=await out.copyPages(src,r.pages.map(function(n){return n-1;}));
+  copied.forEach(function(p){out.addPage(p);});
+  var bytes=await out.save();
+  ffDownload(new Blob([bytes],{type:'application/pdf'}),'extracted-pages.pdf');
+  setStatus('Done: '+r.pages.length+' page(s) extracted.');
+ }catch(e){setErr('Could not extract pages from this PDF.');}
+ btn.disabled=false;};
+</script>
+</body></html>
