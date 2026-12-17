@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Create a CSS linear gradient, copy the code and download a PNG wallpaper.">
+<link rel="canonical" href="https://fileflip.lol/tools/gradient-generator/">
+<meta property="og:title" content="Gradient Generator — Free Online Tool"><meta property="og:description" content="Create a CSS linear gradient, copy the code and download a PNG wallpaper."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Gradient Generator</h1><p class="sub">Create a CSS linear gradient, copy the code and download a PNG wallpaper.</p>
+<section class="card"><div class="row"><div><label for="c1">Start colour</label><input type="color" id="c1" value="#2563eb"></div>
+<div><label for="c2">End colour</label><input type="color" id="c2" value="#9333ea"></div>
+<div><label for="angle">Angle (degrees)</label><input type="number" id="angle" value="135" min="0" max="360"></div></div>
+<button id="go">Make gradient</button><button id="copy" class="secondary">Copy CSS</button><button id="dl" class="secondary">Download PNG 1920×1080</button>
+<div id="preview" style="height:220px;border-radius:12px;margin-top:14px"></div>
+<label for="css">CSS code</label><textarea id="css" readonly></textarea>
+<canvas id="cv" width="1920" height="1080" style="display:none"></canvas><div id="err" class="err" role="alert"></div><div id="out" class="out" role="status"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Pick two colours and an angle.</li><li>Copy the CSS for your website, or download a PNG wallpaper.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>What does the angle do?</summary><p>It rotates the direction the colours blend, 0 is bottom to top, 90 is left to right.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/meme-generator/">Meme Generator</a><a href="/tools/color-palette-generator/">Color Palette Generator</a><a href="/tools/logo-text-maker/">Logo Text Maker</a><a href="/tools/youtube-banner-maker/">YouTube Banner Maker</a><a href="/tools/instagram-post-maker/">Instagram Post Maker</a><a href="/tools/zakat-calculator/">Zakat Calculator</a><a href="/tools/gpa-calculator/">GPA Calculator</a><a href="/tools/cgpa-calculator/">CGPA Calculator</a><a href="/tools/loan-comparison/">Loan Comparison Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic6.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+function draw(){var c1=document.getElementById('c1').value,c2=document.getElementById('c2').value;
+ var r=ffGradient(c1,c2,document.getElementById('angle').value),err=document.getElementById('err');
+ if(r.error){err.textContent=r.error;return;}err.textContent='';
+ document.getElementById('preview').style.background='linear-gradient('+r.angle+'deg,'+c1+','+c2+')';
+ document.getElementById('css').value=r.css;document.getElementById('out').textContent=r.css;}
+document.getElementById('go').onclick=draw;
+['c1','c2','angle'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
+document.getElementById('copy').onclick=function(e){ffCopy(document.getElementById('css').value,e.target);};
+document.getElementById('dl').onclick=function(){var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+ var a=(+document.getElementById('angle').value||0)*Math.PI/180;
+ var x=960+Math.cos(a)*960,y=540+Math.sin(a)*540;
+ var g=ctx.createLinearGradient(1920-x,1080-y,x,y);
+ g.addColorStop(0,document.getElementById('c1').value);g.addColorStop(1,document.getElementById('c2').value);
+ ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);
+ cv.toBlob(function(b){ffDownload(b,'gradient-1920x1080.png');},'image/png');};
+draw();</script>
+</body></html>
