@@ -52,7 +52,7 @@ document.getElementById('go').onclick=function(){
  ctx.drawImage(img,0,0,r.w,r.h);
  var fmt=document.getElementById('fmt').value;
  var ext=fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg';
- c.toBlob(function(b){ffDownload(b,'resized-'+r.w+'x'+r.h+'.'+ext);
+ c.toBlob(function(b){if(!b){setErr('Resize failed in this browser. Try a smaller size or JPG format.');return;}ffDownload(b,'resized-'+r.w+'x'+r.h+'.'+ext);
   setStatus('Done: '+r.w+'×'+r.h+' · '+ffFmtBytes(b.size)+'.');},fmt,0.92);};
 </script>
 </body></html>
