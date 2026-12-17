@@ -37,7 +37,7 @@ function calc(){var cat=document.getElementById('cat').value,from=document.getEl
  var out=document.getElementById('out'),err=document.getElementById('err');
  if(r.error){err.textContent=r.error;out.textContent='';return;}
  err.textContent='';var v=r.result;var txt=Math.abs(v)>=0.0001||v===0?parseFloat(v.toFixed(6)).toLocaleString('en-US'):v.toExponential(4);
- out.innerHTML='<span class="big">'+document.getElementById('val').value+' '+NAMES[cat][from]+' = '+txt+' '+NAMES[cat][to]+'</span>';}
+ out.innerHTML='<span class="big">'+ffEsc(document.getElementById('val').value)+' '+NAMES[cat][from]+' = '+txt+' '+NAMES[cat][to]+'</span>';}
 document.getElementById('cat').onchange=fill;
 ['val','from','to'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
 document.getElementById('swap').onclick=function(){var f=document.getElementById('from'),t=document.getElementById('to');var x=f.value;f.value=t.value;t.value=x;calc();};
