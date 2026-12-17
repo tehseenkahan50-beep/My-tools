@@ -10,7 +10,7 @@ function ffDateDiff(a,b){ var d1=ffParseDate(a),d2=ffParseDate(b);
   return {days:days,absDays:Math.abs(days),weeks:Math.floor(Math.abs(days)/7),remDays:Math.abs(days)%7,
     text:Math.abs(days)+' days ('+Math.floor(Math.abs(days)/7)+' weeks, '+(Math.abs(days)%7)+' days)'+(days<0?' — second date is earlier':'')}; }
 function ffAddDays(a,n){ var d=ffParseDate(a); n=parseInt(n,10);
-  if(!d) return {error:'Pick a date.'}; if(!isFinite(n)) return {error:'Enter number of days.'};
+  if(!d) return {error:'Pick a date.'}; if(!isFinite(n)||Math.abs(n)>365000) return {error:'Enter number of days (within 365000).'};
   var r=new Date(d.getTime()+n*86400000); return {date:ffFmtDate(r),text:ffFmtDate(r)}; }
 function ffAgeParts(dob,asOf){ var d=ffParseDate(dob),t=asOf?ffParseDate(asOf):new Date();
   if(!d) return {error:'Pick your date of birth.'}; if(!t||isNaN(t)) return {error:'Pick a valid date.'};
@@ -32,11 +32,15 @@ function ffPkTaxAnnual(annual){ annual=parseFloat(annual);
   for(var i=0;i<FF_PK_SLABS.length;i++){ var s=FF_PK_SLABS[i];
     if(annual<=s[0]) return {tax:s[1]+(annual-s[3])*s[2],slab:i+1}; }
   return {tax:0,slab:1}; }
-function ffSalaryPK(monthlyGross,otherDeductions){ monthlyGross=parseFloat(monthlyGross); otherDeductions=parseFloat(otherDeductions)||0;
-  if(!isFinite(monthlyGross)||monthlyGross<=0) return {error:'Enter your monthly gross salary.'};
-  if(otherDeductions<0) return {error:'Deductions cannot be negative.'};
+function ffSalaryPK(monthlyGross,otherDeductions){
+  if(monthlyGross===''||monthlyGross==null) return {error:'Enter your monthly gross salary.'};
+  monthlyGross=parseFloat(monthlyGross);
+  otherDeductions=(otherDeductions===''||otherDeductions==null)?0:parseFloat(otherDeductions);
+  if(!isFinite(monthlyGross)||monthlyGross<0) return {error:'Enter a gross salary of 0 or more.'};
+  if(!isFinite(otherDeductions)||otherDeductions<0) return {error:'Deductions cannot be negative.'};
   var annual=monthlyGross*12, t=ffPkTaxAnnual(annual);
   var monthlyTax=t.tax/12, net=monthlyGross-monthlyTax-otherDeductions;
+  if(net<0) return {error:'Total deductions (tax Rs '+Math.round(monthlyTax).toLocaleString('en-US')+' + other Rs '+Math.round(otherDeductions).toLocaleString('en-US')+') are more than your gross salary. Take-home cannot be negative — check the deduction amount.'};
   return {annual:annual,annualTax:t.tax,monthlyTax:monthlyTax,net:net,slab:t.slab,
     effectiveRate:annual?t.tax/annual*100:0}; }
 function ffDedupe(text,opts){ opts=opts||{};
@@ -81,13 +85,27 @@ function ffMenuText(shop,itemsText){ shop=String(shop||'').trim()||'Menu';
   if(!items.length) return {error:'Add at least one menu item, one per line.'};
   var text=shop+'\n'+items.map(function(i){return i.name+(i.price!=null?' — Rs '+i.price:'');}).join('\n');
   return {items:items,text:text,chars:text.length}; }
-function ffReceipt(items,paid,taxPct){ var subtotal=0,rows=[];
-  (items||[]).forEach(function(i){ var qty=parseFloat(i.qty)||0, price=parseFloat(i.price)||0;
-    if(i.name&&qty>0){ rows.push({name:i.name,qty:qty,price:price,amount:qty*price}); subtotal+=qty*price; } });
+function ffReceipt(items,paid,taxPct){ var subtotal=0,rows=[],err=null;
+  (items||[]).forEach(function(i){ if(err)return;
+    var name=String(i.name||'').trim();
+    var qtyRaw=String(i.qty==null?'':i.qty).trim(),priceRaw=String(i.price==null?'':i.price).trim();
+    if(!name&&!priceRaw)return;
+    if(!name){err='Give every receipt item a name.';return;}
+    var qty=parseFloat(qtyRaw), price=parseFloat(priceRaw);
+    if(!isFinite(qty)||qty<=0){err='Quantity for "'+name+'" must be above zero.';return;}
+    if(!isFinite(price)||price<0){err='Price for "'+name+'" cannot be negative.';return;}
+    rows.push({name:name,qty:qty,price:price,amount:qty*price}); subtotal+=qty*price; });
+  if(err) return {error:err};
   if(!rows.length) return {error:'Add at least one item with quantity and price.'};
-  taxPct=parseFloat(taxPct)||0; var tax=subtotal*taxPct/100, total=subtotal+tax;
-  paid=parseFloat(paid); var change=isFinite(paid)?paid-total:null;
-  return {rows:rows,subtotal:subtotal,tax:tax,total:total,change:change}; }
+  taxPct=(taxPct===''||taxPct==null)?0:parseFloat(taxPct);
+  if(!isFinite(taxPct)||taxPct<0||taxPct>100) return {error:'Tax must be between 0 and 100 percent.'};
+  var tax=subtotal*taxPct/100, total=subtotal+tax;
+  if(!isFinite(total)||total<0) return {error:'Receipt total cannot be negative.'};
+  var change=null,unpaid=null;
+  if(paid!==''&&paid!=null){ paid=parseFloat(paid);
+    if(!isFinite(paid)||paid<0) return {error:'Amount paid cannot be negative.'};
+    change=paid-total; if(change<0){unpaid=-change;change=null;} }
+  return {rows:rows,subtotal:subtotal,tax:tax,total:total,change:change,unpaid:unpaid}; }
 /* Currency: rates are PKR per 1 unit, editable examples — NOT live rates. */
 var FF_RATES_EXAMPLE={PKR:1,USD:280,EUR:300,GBP:355,SAR:74.5,AED:76,CNY:38.5,INR:3.3};
 function ffCurrency(amount,from,to,rates){ amount=parseFloat(amount); rates=rates||FF_RATES_EXAMPLE;

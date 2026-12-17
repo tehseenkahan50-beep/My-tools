@@ -17,7 +17,7 @@ function ffParseRanges(str,total){
 }
 function ffBMI(weightKg,heightCm){
   var w=parseFloat(weightKg),h=parseFloat(heightCm);
-  if(!(w>0)||!(h>0)) return {error:'Enter weight and height.'};
+  if(!isFinite(w)||!isFinite(h)||!(w>0)||!(h>0)) return {error:'Enter weight and height.'};
   if(w<10||w>500||h<50||h>280) return {error:'Check the numbers — they look unrealistic.'};
   var m=h/100,bmi=w/(m*m);
   var cat=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obese';
@@ -25,24 +25,33 @@ function ffBMI(weightKg,heightCm){
   return {bmi:Math.round(bmi*10)/10,category:cat,healthyRange:lo+'–'+hi+' kg'};
 }
 function ffDiscount(price,off,extra,tax){
-  var p=parseFloat(price),o=parseFloat(off)||0,e=parseFloat(extra)||0,t=parseFloat(tax)||0;
-  if(!(p>=0)) return {error:'Enter the original price.'};
+  var p=parseFloat(price),o=(off===''||off==null)?0:parseFloat(off),e=(extra===''||extra==null)?0:parseFloat(extra),t=(tax===''||tax==null)?0:parseFloat(tax);
+  if(!isFinite(p)||!(p>=0)) return {error:'Enter the original price.'};
+  if(!isFinite(o)||!isFinite(e)||!isFinite(t)) return {error:'Percentages must be between 0 and 100.'};
   if(o<0||o>100||e<0||e>100||t<0||t>100) return {error:'Percentages must be between 0 and 100.'};
   var after=p*(1-o/100)*(1-e/100);
   var final=after*(1+t/100);
   return {final:Math.round(final*100)/100,saved:Math.round((p-after)*100)/100,beforeTax:Math.round(after*100)/100};
 }
 function ffResizeDims(ow,oh,tw,th,lock){
-  ow=+ow;oh=+oh;tw=parseInt(tw,10);th=parseInt(th,10);
-  if(!(ow>0&&oh>0)) return {error:'No image loaded.'};
+  ow=+ow;oh=+oh;
+  if(!isFinite(ow)||!isFinite(oh)||!(ow>0&&oh>0)) return {error:'No image loaded.'};
+  function dim(v){ if(v===''||v==null) return null; var n=Number(v);
+    if(!isFinite(n)||n<=0) return -1; return Math.round(n); }
+  var w=dim(tw),h=dim(th),MAX=10000;
+  if(w===-1||h===-1) return {error:'Width and height must be positive numbers.'};
+  var out;
   if(lock){
-    if(tw>0) return {w:tw,h:Math.max(1,Math.round(oh*tw/ow))};
-    if(th>0) return {w:Math.max(1,Math.round(ow*th/oh)),h:th};
-    return {error:'Enter a width or height.'};
+    if(w!=null) out={w:w,h:Math.max(1,Math.round(oh*w/ow))};
+    else if(h!=null) out={w:Math.max(1,Math.round(ow*h/oh)),h:h};
+    else return {error:'Enter a width or height.'};
+  } else {
+    if(w==null||h==null) return {error:'Enter both width and height, or turn on lock aspect ratio.'};
+    out={w:w,h:h};
   }
-  if(!(tw>0&&th>0)) return {error:'Enter both width and height, or turn on lock aspect ratio.'};
-  if(tw>10000||th>10000) return {error:'Maximum size is 10000 px.'};
-  return {w:tw,h:th};
+  if(!isFinite(out.w)||!isFinite(out.h)||out.w<1||out.h<1) return {error:'Width and height must be positive numbers.'};
+  if(out.w>MAX||out.h>MAX) return {error:'Maximum size is 10000 px on each side. Your size would be '+out.w+'×'+out.h+'.'};
+  return out;
 }
 function ffWrapText(text,maxChars){
   var lines=[];
