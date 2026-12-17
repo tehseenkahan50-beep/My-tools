@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Page Number Adder — Free Online Tool | FileFlip</title>
+<meta name="description" content="Add page numbers to a PDF free in your browser. Choose position and format, no upload, no signup.">
+<link rel="canonical" href="https://fileflip.lol/tools/pdf-page-number-adder/">
+<meta property="og:title" content="PDF Page Number Adder — Free Online Tool"><meta property="og:description" content="Add page numbers to a PDF free in your browser. Choose position and format, no upload, no signup."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>PDF Page Number Adder</h1><p class="sub">Stamp page numbers on every page of your PDF.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button"><p>Tap or drop your PDF here</p><input type="file" id="file" accept="application/pdf,.pdf" hidden></div><div class="row">
+<div><label for="pos">Position</label><select id="pos"><option value="bottom-center">Bottom center</option><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-center">Top center</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select></div>
+<div><label for="fmt">Format</label><select id="fmt"><option value="plain">1, 2, 3</option><option value="slash">1 / 10</option><option value="page">Page 1</option><option value="pageof">Page 1 of 10</option></select></div>
+<div><label for="start">Start number</label><input type="number" id="start" value="1" min="0"></div>
+<div><label for="size">Font size</label><input type="number" id="size" value="11" min="6" max="48"></div>
+</div><label><input type="checkbox" id="skip"> Skip first page (cover page)</label>
+<div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><button id="go" disabled>Add page numbers</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose your PDF.</li><li>Pick position, format and start number.</li><li>Tap the button — the numbered PDF downloads.</li></ol><p>Example: a 20-page assignment gets “Page 1 of 20” at the bottom of every page.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my PDF uploaded?</summary><p>No. Numbers are added in your browser with the open-source pdf-lib library.</p></details><details><summary>Password-protected PDFs?</summary><p>Unlock the PDF first with our PDF Unlock tool, then add numbers.</p></details><details><summary>Can I start from a different number?</summary><p>Yes. Set the start number, for example 5 if earlier pages are in another file.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-watermark/">PDF Watermark</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/pdf-unlock/">PDF Unlock</a><a href="/tools/excel-to-pdf/">Excel to PDF Converter</a><a href="/tools/pdf-to-word/">PDF to Word Converter</a><a href="/tools/resume-builder/">Resume Builder</a><a href="/tools/cover-letter-generator/">Cover Letter Generator</a><a href="/tools/image-cropper/">Image Cropper</a><a href="/tools/image-rotator/">Image Rotator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic5.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script>var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])handle(e.dataTransfer.files[0]);});
+fi.onchange=function(){if(fi.files[0])handle(fi.files[0]);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var pdfFile=null;
+function handle(f){pdfFile=f;setErr('');document.getElementById('go').disabled=false;setStatus(f.name+' ready ('+ffFmtBytes(f.size)+').');}
+document.getElementById('go').onclick=async function(){
+ var btn=this;btn.disabled=true;setErr('');
+ try{
+  var size=parseFloat(document.getElementById('size').value);
+  if(!isFinite(size)||size<6||size>48) throw new Error('Font size must be between 6 and 48.');
+  var doc=await PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
+  var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  var pages=doc.getPages(), skip=document.getElementById('skip').checked;
+  var total=pages.length-(skip?1:0);
+  if(total<1) throw new Error('This PDF has only one page, so skipping the first page leaves nothing to number.');
+  for(var i=0;i<pages.length;i++){
+   if(skip&&i===0) continue;
+   var idx=skip?i-1:i;
+   var lab=ffPageNumberLabel(idx,total,document.getElementById('fmt').value,document.getElementById('start').value);
+   if(lab.error) throw new Error(lab.error);
+   var pg=pages[i],sz=pg.getSize(),tw=font.widthOfTextAtSize(lab.text,size);
+   var p=ffPageNumberPos(document.getElementById('pos').value,sz.width,sz.height,tw,size);
+   if(p.error) throw new Error(p.error);
+   pg.drawText(lab.text,{x:p.x,y:p.y,size:size,font:font,color:PDFLib.rgb(0.25,0.25,0.25)});
+  }
+  var bytes=await doc.save();
+  ffDownload(new Blob([bytes],{type:'application/pdf'}),pdfFile.name.replace(/\.pdf$/i,'')+'-numbered.pdf');
+  setStatus('Done: '+total+' page(s) numbered, '+ffFmtBytes(bytes.length)+'.');
+ }catch(e){setErr(e.message&&/between|format|position|one page/.test(e.message)?e.message:'Could not process this PDF. It may be password-protected or damaged.');}
+ btn.disabled=false;};
+</script>
+</body></html>
