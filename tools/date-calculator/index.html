@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date Calculator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Count days between two dates or add days to a date — free, for deadlines, forms and planning.">
+<link rel="canonical" href="https://fileflip.lol/tools/date-calculator/">
+<meta property="og:title" content="Date Calculator — Free Online Tool"><meta property="og:description" content="Count days between two dates or add days to a date — free, for deadlines, forms and planning."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Date Calculator</h1><p class="sub">How many days between two dates? What date is 90 days from now?</p>
+<section class="card"><label for="mode">What do you want?</label><select id="mode">
+ <option value="diff">Days between two dates</option><option value="add">Add / subtract days</option></select>
+ <div class="row"><div><label for="d1">First date</label><input type="date" id="d1"></div>
+ <div id="d2wrap"><label for="d2">Second date</label><input type="date" id="d2"></div>
+ <div id="nwrap" hidden><label for="n">Days to add (use minus to subtract)</label><input type="number" id="n" placeholder="e.g. 90"></div></div>
+ <button id="go">Calculate</button><div id="err" class="err" role="alert"></div><div class="out" id="out" hidden></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Pick the mode.</li><li>Choose the date(s).</li><li>Tap Calculate.</li></ol><p>Example: 1 Jan to 31 Jan is 30 days. Adding 90 days helps with visa, CNIC and course deadlines.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is the start day counted?</summary><p>No — it counts the gap between dates, like most deadline rules. Add 1 if your form counts both days.</p></details><details><summary>Can I subtract days?</summary><p>Yes, use a minus number, for example -30.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/salary-calculator-pakistan/">Salary Calculator Pakistan</a><a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a><a href="/tools/slug-generator/">Slug Generator</a><a href="/tools/meta-tag-generator/">Meta Tag Generator</a><a href="/tools/thumbnail-text-maker/">Thumbnail Text Maker</a><a href="/tools/qr-menu-maker/">QR Menu Maker</a><a href="/tools/receipt-generator/">Receipt Generator</a><a href="/tools/currency-converter/">Currency Converter</a><a href="/tools/cnic-age-checker/">CNIC Age Checker</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic4.js"></script><script src="/tools/assets/tools.js"></script>
+<script>var mode=document.getElementById('mode');
+ mode.onchange=function(){var add=mode.value==='add';document.getElementById('d2wrap').hidden=add;document.getElementById('nwrap').hidden=!add;};
+ document.getElementById('go').onclick=function(){var err=document.getElementById('err'),out=document.getElementById('out'),r;
+  r=mode.value==='add'?ffAddDays(document.getElementById('d1').value,document.getElementById('n').value)
+                     :ffDateDiff(document.getElementById('d1').value,document.getElementById('d2').value);
+  if(r.error){err.textContent=r.error;out.hidden=true;return;}
+  err.textContent='';out.innerHTML='<span class="big">'+ffEsc(r.text)+'</span>';out.hidden=false;};</script>
+</body></html>
