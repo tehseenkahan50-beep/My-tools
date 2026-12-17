@@ -32,7 +32,7 @@ function setStatus(m){document.getElementById('status').textContent=m||'';}
 
 var curFile=null;
 function handle(fl){curFile=fl[0];setErr('');
- var p=document.getElementById('prev');p.src=URL.createObjectURL(curFile);p.hidden=false;
+ var p=document.getElementById('prev');ffPreviewURL(p,curFile);p.hidden=false;
  setStatus(curFile.name+' · '+ffFmtBytes(curFile.size));
  document.getElementById('go').disabled=false;}
 document.getElementById('copy').onclick=function(){ffCopy(document.getElementById('out').value,this);};
