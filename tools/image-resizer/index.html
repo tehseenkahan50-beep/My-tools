@@ -34,7 +34,7 @@ function setStatus(m){document.getElementById('status').textContent=m||'';}
 
 var img=null;
 function handle(fl){var f=fl[0];setErr('');
- var url=URL.createObjectURL(f);img=new Image();
+ if(window._ffPrevUrl)URL.revokeObjectURL(window._ffPrevUrl);var url=URL.createObjectURL(f);window._ffPrevUrl=url;img=new Image();
  img.onload=function(){var p=document.getElementById('prev');p.src=url;p.hidden=false;
   document.getElementById('w').value=img.naturalWidth;document.getElementById('h').value=img.naturalHeight;
   setStatus(f.name+' · '+img.naturalWidth+'×'+img.naturalHeight+' · '+ffFmtBytes(f.size));
