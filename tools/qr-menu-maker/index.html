@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Menu Maker — Free Online Tool | FileFlip</title>
+<meta name="description" content="Make a QR code menu for your shop or restaurant free — customers scan and read the menu text.">
+<link rel="canonical" href="https://fileflip.lol/tools/qr-menu-maker/">
+<meta property="og:title" content="QR Menu Maker — Free Online Tool"><meta property="og:description" content="Make a QR code menu for your shop or restaurant free — customers scan and read the menu text."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>QR Menu Maker</h1><p class="sub">Menu likho, QR banao, table par lagao.</p>
+<section class="card"><label for="shop">Shop / restaurant name</label><input id="shop" placeholder="Durrani Tea Stall">
+ <label for="items">Menu items, one per line with price</label>
+ <textarea id="items" placeholder="Chai 100&#10;Paratha 80&#10;Biryani 300"></textarea>
+ <button id="go">Make QR menu</button><button id="dl" class="secondary" disabled>Download QR PNG</button>
+ <div id="err" class="err" role="alert"></div>
+ <canvas id="qr" class="qr" width="512" height="512"></canvas><div class="out" id="preview" hidden></div>
+ <p class="muted">Honest note: this QR contains your menu as plain text inside the code itself — there is no hosted web page, so it never expires and needs no internet to read. Very long menus make a dense QR that is harder to scan; keep it short.</p></section>
+<section class="card"><h2>How to use</h2><ol><li>Write shop name and items with prices.</li><li>Tap Make QR menu.</li><li>Download, print and paste on tables or counter.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Does the customer need internet?</summary><p>No. The menu text is inside the QR code itself.</p></details><details><summary>How many items fit?</summary><p>About 15–25 short items scan well. Longer menus still work but scan slower.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/date-calculator/">Date Calculator</a><a href="/tools/salary-calculator-pakistan/">Salary Calculator Pakistan</a><a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a><a href="/tools/slug-generator/">Slug Generator</a><a href="/tools/meta-tag-generator/">Meta Tag Generator</a><a href="/tools/thumbnail-text-maker/">Thumbnail Text Maker</a><a href="/tools/receipt-generator/">Receipt Generator</a><a href="/tools/currency-converter/">Currency Converter</a><a href="/tools/cnic-age-checker/">CNIC Age Checker</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic4.js"></script><script src="/tools/assets/tools.js"></script><script src="/tools/assets/qrcode.js"></script><script src="/tools/assets/qrcode-utf8.js"></script>
+<script>document.getElementById('go').onclick=function(){var err=document.getElementById('err');
+  var r=ffMenuText(document.getElementById('shop').value,document.getElementById('items').value);
+  if(r.error){err.textContent=r.error;return;}
+  try{ffRenderQR(document.getElementById('qr'),r.text,512);}catch(e){err.textContent=e.message+' Shorten the menu.';return;}
+  err.textContent='';var p=document.getElementById('preview');p.textContent=r.text;p.hidden=false;
+  document.getElementById('dl').disabled=false;};
+ document.getElementById('dl').onclick=function(){document.getElementById('qr').toBlob(function(b){ffDownload(b,'qr-menu.png');},'image/png');};</script>
+</body></html>
