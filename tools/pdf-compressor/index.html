@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Compressor — Free Online Tool | FileFlip</title>
+<meta name="description" content="Compress a PDF free in your browser. Best for scanned PDFs; pages are re-encoded as images.">
+<link rel="canonical" href="https://fileflip.lol/tools/pdf-compressor/">
+<meta property="og:title" content="PDF Compressor — Free Online Tool"><meta property="og:description" content="Compress a PDF free in your browser. Best for scanned PDFs; pages are re-encoded as images."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>PDF Compressor</h1><p class="sub">Make scanned PDFs smaller. Honest note: pages are re-encoded as images, so text will not stay selectable.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap or drop a PDF here"><p>Tap or drop a PDF here</p><input type="file" id="file" accept="application/pdf" hidden></div><div id="status" class="muted" role="status"></div><div id="err" class="err" role="alert"></div>
+<label for="preset">Compression</label><select id="preset"><option value="small">Smallest size</option><option value="balanced" selected>Balanced</option><option value="quality">Better quality</option></select>
+<button id="go" disabled>Compress PDF</button><div class="out" id="out" hidden></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose your PDF.</li><li>Pick a compression level.</li><li>Tap Compress and download.</li></ol><p>Best for scanned documents and photo PDFs. Text-based PDFs may not shrink much, and after compression the text becomes an image (not selectable/searchable). Password-protected PDFs cannot open.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Will quality drop?</summary><p>Yes, some. "Balanced" keeps pages readable for forms and assignments. Try "Better quality" if text looks soft.</p></details><details><summary>Is my PDF uploaded?</summary><p>No. Everything happens in your browser.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-merger/">PDF Merger</a><a href="/tools/pdf-splitter/">PDF Splitter</a><a href="/tools/word-to-pdf/">Word to PDF Converter</a><a href="/tools/image-resizer/">Image Resizer</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/image-to-text/">Image to Text (OCR)</a><a href="/tools/favicon-generator/">Favicon Generator</a><a href="/tools/bmi-calculator/">BMI Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script type="module">
+import * as pdfjsLib from '/tools/assets/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc='/tools/assets/pdf.worker.min.mjs';
+window.__pdfjs=pdfjsLib;window.dispatchEvent(new Event('pdfjs-ready'));
+</script><script>
+var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+fi.onchange=function(){if(fi.files.length)handle(fi.files);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var curFile=null;
+function handle(files){curFile=files[0];setErr('');setStatus(curFile.name+' · '+ffFmtBytes(curFile.size));document.getElementById('go').disabled=false;}
+document.getElementById('go').onclick=async function(){
+ if(!curFile)return;var btn=this;btn.disabled=true;setErr('');
+ try{
+  if(!window.__pdfjs) await new Promise(function(r){window.addEventListener('pdfjs-ready',r,{once:true});});
+  var preset=ffCompressPreset(document.getElementById('preset').value);
+  var data=await curFile.arrayBuffer();
+  var pdf=await window.__pdfjs.getDocument({data:data.slice(0)}).promise;
+  var out=await PDFLib.PDFDocument.create();
+  for(var i=1;i<=pdf.numPages;i++){setStatus('Compressing page '+i+' of '+pdf.numPages+'…');
+   var pg=await pdf.getPage(i);var vp=pg.getViewport({scale:preset.scale});
+   var c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+   await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+   var jpg=await new Promise(function(r){c.toBlob(r,'image/jpeg',preset.quality);});
+   var img=await out.embedJpg(await jpg.arrayBuffer());
+   var base=pg.getViewport({scale:1});
+   var page=out.addPage([base.width,base.height]);
+   page.drawImage(img,{x:0,y:0,width:base.width,height:base.height});
+  }
+  var bytes=await out.save();
+  var saved=Math.round((1-bytes.length/curFile.size)*100);
+  var o=document.getElementById('out');o.hidden=false;
+  o.innerHTML='<span class="big">'+ffFmtBytes(curFile.size)+' → '+ffFmtBytes(bytes.length)+'</span><br>'+(saved>0?('About '+saved+'% smaller.'):'This PDF did not get smaller — it was probably already compressed.')+'<br>';
+  var b=document.createElement('button');b.textContent='Download compressed PDF';
+  b.onclick=function(){ffDownload(new Blob([bytes],{type:'application/pdf'}),'compressed.pdf');};
+  o.appendChild(b);setStatus('Done: '+pdf.numPages+' page(s).');
+ }catch(e){setErr('Could not compress this PDF. It may be password-protected or damaged.');}
+ btn.disabled=false;
+};
+</script>
+</body></html>
