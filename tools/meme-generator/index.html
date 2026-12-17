@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme Generator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Make a meme with top and bottom text on your photo or a plain background, PNG download.">
+<link rel="canonical" href="https://fileflip.lol/tools/meme-generator/">
+<meta property="og:title" content="Meme Generator — Free Online Tool"><meta property="og:description" content="Make a meme with top and bottom text on your photo or a plain background, PNG download."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Meme Generator</h1><p class="sub">Make a meme with top and bottom text on your photo or a plain background, PNG download.</p>
+<section class="card"><label for="img">Your photo (optional)</label><input type="file" id="img" accept="image/*">
+<label for="top">Top text</label><input id="top" placeholder="WHEN THE CODE WORKS">
+<label for="bottom">Bottom text</label><input id="bottom" placeholder="FIRST TRY">
+<div class="row"><div><label for="bg">Background (no photo)</label><input type="color" id="bg" value="#2563eb"></div></div>
+<button id="go">Make meme</button><button id="dl" class="secondary" disabled>Download PNG</button>
+<canvas id="cv" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;margin-top:14px;background:#222"></canvas><div id="err" class="err" role="alert"></div><div id="out" class="out" role="status"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Upload a photo or pick a background colour.</li><li>Write short top and bottom text.</li><li>Download the 1080×1080 PNG.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my photo uploaded?</summary><p>No. It is processed only in your browser.</p></details><details><summary>What size is the meme?</summary><p>1080×1080 pixels, good for WhatsApp, Instagram and Facebook.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/color-palette-generator/">Color Palette Generator</a><a href="/tools/gradient-generator/">Gradient Generator</a><a href="/tools/logo-text-maker/">Logo Text Maker</a><a href="/tools/youtube-banner-maker/">YouTube Banner Maker</a><a href="/tools/instagram-post-maker/">Instagram Post Maker</a><a href="/tools/zakat-calculator/">Zakat Calculator</a><a href="/tools/gpa-calculator/">GPA Calculator</a><a href="/tools/cgpa-calculator/">CGPA Calculator</a><a href="/tools/loan-comparison/">Loan Comparison Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic6.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+function ffCanvasText(ctx,text,cx,y,maxW,size,color,weight){ctx.textAlign='center';ctx.textBaseline='middle';
+ var lines=String(text||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+ while(size>24){ctx.font=(weight||900)+' '+size+'px system-ui,Arial,sans-serif';
+  if(lines.every(function(l){return ctx.measureText(l).width<=maxW;}))break;size-=8;}
+ ctx.font=(weight||900)+' '+size+'px system-ui,Arial,sans-serif';ctx.fillStyle=color;
+ var lh=size*1.15,start=y-(lines.length-1)*lh/2;
+ lines.forEach(function(l,i){ctx.lineWidth=Math.max(4,size/16);ctx.strokeStyle='rgba(0,0,0,.75)';ctx.strokeText(l,cx,start+i*lh);ctx.fillText(l,cx,start+i*lh);});
+ return size;}
+function ffBg(ctx,w,h,c1,c2){var g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+
+var cv=document.getElementById('cv'),photo=null;
+document.getElementById('img').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
+ var url=URL.createObjectURL(f),im=new Image();im.onload=function(){photo=im;URL.revokeObjectURL(url);draw();};im.src=url;});
+function draw(){var ctx=cv.getContext('2d');
+ if(photo){var s=Math.max(1080/photo.width,1080/photo.height),w=photo.width*s,h=photo.height*s;
+  ctx.drawImage(photo,(1080-w)/2,(1080-h)/2,w,h);}
+ else ffBg(ctx,1080,1080,document.getElementById('bg').value,'#111827');
+ ffCanvasText(ctx,(document.getElementById('top').value||'TOP TEXT').toUpperCase(),540,110,1000,110,'#ffffff');
+ ffCanvasText(ctx,(document.getElementById('bottom').value||'BOTTOM TEXT').toUpperCase(),540,970,1000,110,'#ffffff');
+ document.getElementById('dl').disabled=false;}
+document.getElementById('go').onclick=draw;
+['top','bottom','bg'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
+document.getElementById('dl').onclick=function(){cv.toBlob(function(b){ffDownload(b,'meme-1080x1080.png');},'image/png');};
+draw();</script>
+</body></html>
