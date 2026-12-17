@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel to PDF Converter — Free Online Tool | FileFlip</title>
+<meta name="description" content="Convert Excel (.xlsx) or CSV to PDF free in your browser. Preview the table first, no upload, no signup.">
+<link rel="canonical" href="https://fileflip.lol/tools/excel-to-pdf/">
+<meta property="og:title" content="Excel to PDF Converter — Free Online Tool"><meta property="og:description" content="Convert Excel (.xlsx) or CSV to PDF free in your browser. Preview the table first, no upload, no signup."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Excel to PDF Converter</h1><p class="sub">Turn a spreadsheet sheet into a clean PDF table.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button"><p>Tap or drop your Excel (.xlsx) or CSV file here</p><input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></div>
+<div class="row"><div><label for="sheet">Sheet</label><select id="sheet" disabled></select></div></div>
+<div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><div class="out" id="preview" hidden></div><button id="go" disabled>Download PDF</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose an .xlsx or .csv file.</li><li>Pick the sheet and check the preview.</li><li>Tap Download PDF.</li></ol><p><strong>Honest limit:</strong> cell values are printed as a simple table. Colors, charts, formulas styling and merged-cell layout from Excel are not preserved.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my file uploaded?</summary><p>No. It is read in your browser with the open-source SheetJS library.</p></details><details><summary>Old .xls files?</summary><p>Most .xls files open too. If yours fails, save it as .xlsx in Excel and retry.</p></details><details><summary>Urdu text in cells?</summary><p>Urdu appears in the preview. In the PDF, non-Latin text is drawn as an image so characters are preserved.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-page-number-adder/">PDF Page Number Adder</a><a href="/tools/pdf-watermark/">PDF Watermark</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/pdf-unlock/">PDF Unlock</a><a href="/tools/pdf-to-word/">PDF to Word Converter</a><a href="/tools/resume-builder/">Resume Builder</a><a href="/tools/cover-letter-generator/">Cover Letter Generator</a><a href="/tools/image-cropper/">Image Cropper</a><a href="/tools/image-rotator/">Image Rotator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic5.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script src="/tools/assets/xlsx.full.min.js"></script><script>var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])handle(e.dataTransfer.files[0]);});
+fi.onchange=function(){if(fi.files[0])handle(fi.files[0]);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var wb=null,sheetRows=[];
+function handle(f){
+ setErr('');setStatus('Reading file…');
+ f.arrayBuffer().then(function(buf){
+  try{
+   wb=XLSX.read(new Uint8Array(buf),{type:'array'});
+   var sel=document.getElementById('sheet');sel.innerHTML='';
+   wb.SheetNames.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+   sel.disabled=wb.SheetNames.length<2;
+   showSheet();
+  }catch(e){setErr('Could not read this file. Choose a valid .xlsx or .csv file.');setStatus('');}
+ });
+}
+document.getElementById('sheet').onchange=showSheet;
+function showSheet(){
+ var name=document.getElementById('sheet').value||wb.SheetNames[0];
+ sheetRows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''});
+ sheetRows=sheetRows.filter(function(r){return r.some(function(v){return String(v).trim()!=='';});});
+ var pv=document.getElementById('preview');
+ if(!sheetRows.length){pv.hidden=true;document.getElementById('go').disabled=true;setErr('This sheet is empty.');return;}
+ setErr('');
+ var html='<table>'+sheetRows.slice(0,15).map(function(r,i){
+   return '<tr>'+r.map(function(v){return (i===0?'<th>':'<td>')+ffEsc(ffCellText(v,30))+(i===0?'</th>':'</td>');}).join('')+'</tr>';
+ }).join('')+'</table>';
+ pv.innerHTML=html;pv.hidden=false;
+ document.getElementById('go').disabled=false;
+ setStatus(sheetRows.length+' row(s) in sheet "'+name+'". Preview shows first 15.');
+}
+document.getElementById('go').onclick=async function(){
+ var btn=this;btn.disabled=true;setErr('');
+ try{
+  var nonLatin=sheetRows.some(function(r){return r.some(function(v){return /[^\x00-\x7F]/.test(String(v));});});
+  var probe=ffTableLayout(sheetRows,842,36);
+  if(probe.error) throw new Error(probe.error);
+  var landscape=probe.landscape;
+  var pageW=landscape?841.89:595.28,pageH=landscape?595.28:841.89;
+  var layout=ffTableLayout(sheetRows,pageW,36);
+  var doc=await PDFLib.PDFDocument.create();
+  if(nonLatin){
+   var lines=sheetRows.map(function(r){return {text:r.map(function(v){return ffCellText(v,24);}).join('  |  '),size:10,bold:false};});
+   var perPage=42;
+   for(var s=0;s<lines.length;s+=perPage){
+     var chunk=lines.slice(s,s+perPage);
+     var c=document.createElement('canvas');c.width=1240;c.height=1754;
+     var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.fillStyle='#111';
+     var y=90;chunk.forEach(function(l){x.font='21px sans-serif';x.fillText(l.text.slice(0,110),60,y);y+=38;});
+     var png=await new Promise(function(r){c.toBlob(r,'image/png');});
+     var img=await doc.embedPng(await png.arrayBuffer());
+     var pg=doc.addPage([595.28,841.89]);pg.drawImage(img,{x:0,y:0,width:595.28,height:841.89});
+   }
+  } else {
+   var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+   var bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+   var rowH=layout.fontSize+8, y=0, page=null;
+   function newPage(){page=doc.addPage([pageW,pageH]);y=pageH-46;}
+   newPage();
+   sheetRows.forEach(function(r,i){
+     if(y<46) newPage();
+     for(var col=0;col<layout.cols;col++){
+       var txt=ffCellText(r[col],Math.max(8,Math.floor(layout.colW/(layout.fontSize*0.55))));
+       page.drawText(txt.replace(/[^\x20-\x7E]/g,''),{x:36+col*layout.colW+3,y:y,size:layout.fontSize,font:i===0?bold:font});
+     }
+     page.drawLine({start:{x:36,y:y-4},end:{x:pageW-36,y:y-4},thickness:0.5,color:PDFLib.rgb(0.8,0.8,0.8)});
+     y-=rowH;
+   });
+  }
+  var bytes=await doc.save();
+  ffDownload(new Blob([bytes],{type:'application/pdf'}),'spreadsheet.pdf');
+  setStatus('Done: '+sheetRows.length+' row(s) in '+doc.getPageCount()+' PDF page(s), '+ffFmtBytes(bytes.length)+'.');
+ }catch(e){setErr(e.message&&/columns|No data/.test(e.message)?e.message:'Could not create the PDF. Try a smaller sheet.');}
+ btn.disabled=false;};
+</script>
+</body></html>
