@@ -40,8 +40,8 @@ function ffYouTube(topic, niche){
 /* 4 PKR freelancer calculator */
 function ffFreelancer(amountUSD, rate, feePct){
   var a=parseFloat(amountUSD), r=parseFloat(rate), f=parseFloat(feePct);
-  if(!(a>0)) return {error:'Enter an amount in USD greater than 0.'};
-  if(!(r>0)) return {error:'Enter the USD to PKR rate, for example 280.'};
+  if(!isFinite(a)||!(a>0)) return {error:'Enter an amount in USD greater than 0.'};
+  if(!isFinite(r)||!(r>0)) return {error:'Enter the USD to PKR rate, for example 280.'};
   if(isNaN(f)||f<0||f>100) return {error:'Fee must be between 0 and 100 percent.'};
   var gross=a*r, fee=gross*f/100, net=gross-fee;
   return {gross:gross, fee:fee, net:net, perDollar:net/a};
@@ -89,10 +89,21 @@ function ffRomanUrdu(text){
 }
 
 /* 7 Age calculator */
+function ffStrictDate(s){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));
+  if(!m) return null;
+  var y=+m[1],mo=+m[2],d=+m[3];
+  if(y<1||mo<1||mo>12||d<1||d>31) return null;
+  var dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d) return null; /* rejects 31 Feb, 29 Feb non-leap */
+  return dt;
+}
 function ffAge(dobStr, onStr){
-  var dob=new Date(dobStr+'T00:00:00'), on=onStr?new Date(onStr+'T00:00:00'):new Date();
+  var dob=ffStrictDate(dobStr);
+  if(!dob) return {error:'Enter a valid date of birth (impossible dates like 31 February are not accepted).'};
+  var on=onStr?ffStrictDate(onStr):new Date();
+  if(!on) return {error:'Enter a valid age-on date.'};
   on=new Date(on.getFullYear(),on.getMonth(),on.getDate());
-  if(isNaN(dob.getTime())) return {error:'Select your date of birth.'};
   if(dob>on) return {error:'Date of birth cannot be in the future.'};
   var years=on.getFullYear()-dob.getFullYear(), months=on.getMonth()-dob.getMonth(), days=on.getDate()-dob.getDate();
   if(days<0){ months--; var prev=new Date(on.getFullYear(),on.getMonth(),0); days+=prev.getDate(); }
@@ -151,5 +162,5 @@ function ffQRText(type, f){
 }
 
 if(typeof module!=='undefined' && module.exports){
-  module.exports={ffWhatsAppLink:ffWhatsAppLink,ffYouTube:ffYouTube,ffFreelancer:ffFreelancer,ffRomanUrdu:ffRomanUrdu,ffAge:ffAge,ffPassword:ffPassword,ffWordCount:ffWordCount,ffQRText:ffQRText};
+  module.exports={ffWhatsAppLink:ffWhatsAppLink,ffYouTube:ffYouTube,ffFreelancer:ffFreelancer,ffRomanUrdu:ffRomanUrdu,ffAge:ffAge,ffStrictDate:ffStrictDate,ffPassword:ffPassword,ffWordCount:ffWordCount,ffQRText:ffQRText};
 }

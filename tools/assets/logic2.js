@@ -15,7 +15,9 @@ function ffEMI(principal,annualRate,months){
   if(!isFinite(annualRate)||annualRate<0)return{error:'Enter an interest rate of 0 or more.'};
   if(!isFinite(months)||months<1||months>600)return{error:'Enter months between 1 and 600.'};
   var r=annualRate/1200,emi=r===0?principal/months:principal*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1);
-  var total=emi*months;return{emi:emi,total:total,interest:total-principal,months:months};
+  var total=emi*months;
+  if(!isFinite(emi)||!isFinite(total))return{error:'Those numbers are too large — check the rate and amount.'};
+  return{emi:emi,total:total,interest:total-principal,months:months};
 }
 var FF_UNITS={
  length:{m:1,km:1000,cm:0.01,mm:0.001,mi:1609.344,yd:0.9144,ft:0.3048,in:0.0254},
@@ -28,11 +30,17 @@ var FF_UNITS={
 function ffConvert(cat,from,to,val){
   val=parseFloat(val);if(!isFinite(val))return{error:'Enter a number.'};
   if(cat==='temperature'){
+    if(['c','f','k'].indexOf(from)<0||['c','f','k'].indexOf(to)<0)return{error:'Unknown unit.'};
     var c=from==='c'?val:from==='f'?(val-32)*5/9:val-273.15;
-    var out=to==='c'?c:to==='f'?c*9/5+32:c+273.15;return{result:out};
+    if(c<-273.15)return{error:'Temperature cannot be below absolute zero (-273.15 °C / 0 K).'};
+    var out=to==='c'?c:to==='f'?c*9/5+32:c+273.15;
+    if(!isFinite(out))return{error:'That value is too large to convert.'};
+    return{result:out};
   }
   var u=FF_UNITS[cat];if(!u||!(from in u)||!(to in u))return{error:'Unknown unit.'};
-  return{result:val*u[from]/u[to]};
+  var res=val*u[from]/u[to];
+  if(!isFinite(res))return{error:'That value is too large to convert.'};
+  return{result:res};
 }
 function ffCase(text,mode){
   text=String(text||'');
@@ -60,13 +68,29 @@ function ffHashtags(topic,category,count){
   return tags.slice(0,Math.max(1,Math.min(30,count||15)));
 }
 function ffInvoice(items,taxPct,discountPct){
-  var sub=0,lines=[];
+  var discPct=(discountPct===''||discountPct==null)?0:parseFloat(discountPct);
+  var taxP=(taxPct===''||taxPct==null)?0:parseFloat(taxPct);
+  if(!isFinite(discPct)||discPct<0||discPct>100)return{error:'Discount must be between 0 and 100 percent.'};
+  if(!isFinite(taxP)||taxP<0||taxP>100)return{error:'Tax must be between 0 and 100 percent.'};
+  var sub=0,lines=[],err=null;
   (items||[]).forEach(function(it){
-    var qty=parseFloat(it.qty)||0,price=parseFloat(it.price)||0,amt=qty*price;
-    if(it.name||amt){lines.push({name:String(it.name||'Item'),qty:qty,price:price,amount:amt});sub+=amt;}
+    if(err)return;
+    var name=String(it.name||'').trim();
+    var qtyRaw=String(it.qty==null?'':it.qty).trim(),priceRaw=String(it.price==null?'':it.price).trim();
+    if(!name&&!qtyRaw&&!priceRaw)return; /* blank row */
+    if(!name){err='Give every invoice item a name.';return;}
+    var qty=parseFloat(qtyRaw),price=parseFloat(priceRaw);
+    if(!isFinite(qty)||qty<=0){err='Quantity for "'+name+'" must be above zero.';return;}
+    if(!isFinite(price)||price<0){err='Price for "'+name+'" cannot be negative.';return;}
+    var amt=qty*price;
+    if(!isFinite(amt)){err='That amount is too large.';return;}
+    lines.push({name:name,qty:qty,price:price,amount:amt});sub+=amt;
   });
-  var disc=sub*(parseFloat(discountPct)||0)/100,tax=(sub-disc)*(parseFloat(taxPct)||0)/100;
-  return{lines:lines,subtotal:sub,discount:disc,tax:tax,total:sub-disc+tax};
+  if(err)return{error:err};
+  if(!lines.length)return{error:'Add at least one item with a name, quantity and price.'};
+  var disc=sub*discPct/100,tax=(sub-disc)*taxP/100,total=sub-disc+tax;
+  if(!isFinite(total)||total<0)return{error:'Invoice total cannot be negative — check discount and prices.'};
+  return{lines:lines,subtotal:sub,discount:disc,tax:tax,total:total};
 }
 /* Flood-fill background removal on RGBA array. Removes border-connected pixels
    similar to corner colour within tolerance. Returns count removed. */

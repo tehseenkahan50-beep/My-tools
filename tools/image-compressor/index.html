@@ -55,7 +55,10 @@ function load(f){
 }
 document.getElementById('quality').oninput=function(){document.getElementById('qVal').textContent=this.value;};
 document.getElementById('go').onclick=function(){
- var maxw=parseInt(document.getElementById('maxw').value,10)||0;
+ var maxwRaw=document.getElementById('maxw').value.trim();
+ var maxw=maxwRaw===''?0:parseInt(maxwRaw,10);
+ if(maxwRaw!==''&&(!isFinite(maxw)||maxw<0||maxw>10000)){document.getElementById('err').textContent='Max width must be between 0 and 10000 px (0 = original).';return;}
+ document.getElementById('err').textContent='';
  var scale=(maxw>0&&img.naturalWidth>maxw)?maxw/img.naturalWidth:1;
  var w=Math.round(img.naturalWidth*scale), h=Math.round(img.naturalHeight*scale);
  var c=document.createElement('canvas');c.width=w;c.height=h;
