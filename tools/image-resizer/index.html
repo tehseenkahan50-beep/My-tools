@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Resizer — Free Online Tool | FileFlip</title>
+<meta name="description" content="Resize an image to exact pixels free, with aspect-ratio lock. Mobile and PC.">
+<link rel="canonical" href="https://fileflip.lol/tools/image-resizer/">
+<meta property="og:title" content="Image Resizer — Free Online Tool"><meta property="og:description" content="Resize an image to exact pixels free, with aspect-ratio lock. Mobile and PC."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Image Resizer</h1><p class="sub">Exact width and height in pixels — for forms, thumbnails and profile pictures.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap or drop an image here"><p>Tap or drop an image here</p><input type="file" id="file" accept="image/*" hidden></div><div id="status" class="muted" role="status"></div><div id="err" class="err" role="alert"></div>
+<img class="preview" id="prev" alt="Your image preview" hidden>
+<div class="row"><div><label for="w">Width (px)</label><input type="number" id="w" inputmode="numeric"></div>
+<div><label for="h">Height (px)</label><input type="number" id="h" inputmode="numeric"></div></div>
+<label><input type="checkbox" id="lock" checked> Lock aspect ratio</label>
+<label for="fmt">Save as</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+<button id="go" disabled>Resize &amp; download</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose an image.</li><li>Type the new width (height follows if lock is on).</li><li>Tap Resize &amp; download.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Will enlarging blur?</summary><p>Making an image much bigger than the original will look soft. Shrinking stays sharp.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-compressor/">PDF Compressor</a><a href="/tools/pdf-merger/">PDF Merger</a><a href="/tools/pdf-splitter/">PDF Splitter</a><a href="/tools/word-to-pdf/">Word to PDF Converter</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/image-to-text/">Image to Text (OCR)</a><a href="/tools/favicon-generator/">Favicon Generator</a><a href="/tools/bmi-calculator/">BMI Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+fi.onchange=function(){if(fi.files.length)handle(fi.files);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var img=null;
+function handle(fl){var f=fl[0];setErr('');
+ var url=URL.createObjectURL(f);img=new Image();
+ img.onload=function(){var p=document.getElementById('prev');p.src=url;p.hidden=false;
+  document.getElementById('w').value=img.naturalWidth;document.getElementById('h').value=img.naturalHeight;
+  setStatus(f.name+' · '+img.naturalWidth+'×'+img.naturalHeight+' · '+ffFmtBytes(f.size));
+  document.getElementById('go').disabled=false;};
+ img.onerror=function(){setErr('Could not open this image.');};
+ img.src=url;}
+document.getElementById('go').onclick=function(){
+ if(!img)return;
+ var r=ffResizeDims(img.naturalWidth,img.naturalHeight,document.getElementById('w').value,document.getElementById('h').value,document.getElementById('lock').checked);
+ if(r.error){setErr(r.error);return;}
+ setErr('');
+ var c=document.createElement('canvas');c.width=r.w;c.height=r.h;
+ var ctx=c.getContext('2d');
+ if(document.getElementById('fmt').value==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,r.w,r.h);}
+ ctx.drawImage(img,0,0,r.w,r.h);
+ var fmt=document.getElementById('fmt').value;
+ var ext=fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg';
+ c.toBlob(function(b){ffDownload(b,'resized-'+r.w+'x'+r.h+'.'+ext);
+  setStatus('Done: '+r.w+'×'+r.h+' · '+ffFmtBytes(b.size)+'.');},fmt,0.92);};
+</script>
+</body></html>
