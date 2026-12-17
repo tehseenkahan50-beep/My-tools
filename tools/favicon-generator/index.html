@@ -35,7 +35,7 @@ function makePng(size){return new Promise(function(resolve){
  c.getContext('2d').drawImage(img,0,0,size,size);
  c.toBlob(async function(b){resolve(new Uint8Array(await b.arrayBuffer()));},'image/png');});}
 function handle(fl){var f=fl[0];setErr('');
- var url=URL.createObjectURL(f);img=new Image();
+ if(window._ffPrevUrl)URL.revokeObjectURL(window._ffPrevUrl);var url=URL.createObjectURL(f);window._ffPrevUrl=url;img=new Image();
  img.onload=function(){var p=document.getElementById('prev');p.src=url;p.hidden=false;p.style.maxWidth='128px';
   setStatus(f.name+' · '+img.naturalWidth+'×'+img.naturalHeight+(img.naturalWidth!==img.naturalHeight?' (not square — it will be stretched)':''));
   document.getElementById('ico').disabled=false;
