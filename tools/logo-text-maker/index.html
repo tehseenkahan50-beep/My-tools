@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Text Maker — Free Online Tool | FileFlip</title>
+<meta name="description" content="Make a simple text logo with your brand name and tagline, transparent or solid PNG.">
+<link rel="canonical" href="https://fileflip.lol/tools/logo-text-maker/">
+<meta property="og:title" content="Logo Text Maker — Free Online Tool"><meta property="og:description" content="Make a simple text logo with your brand name and tagline, transparent or solid PNG."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Logo Text Maker</h1><p class="sub">Make a simple text logo with your brand name and tagline, transparent or solid PNG.</p>
+<section class="card"><label for="brand">Brand name</label><input id="brand" placeholder="DURRANI" value="DURRANI">
+<label for="tag">Tagline (optional)</label><input id="tag" placeholder="Learn. Create. Grow.">
+<div class="row"><div><label for="fg">Text colour</label><input type="color" id="fg" value="#f5c542"></div>
+<div><label for="bg">Background</label><select id="bg"><option value="dark">Dark navy</option><option value="transparent">Transparent</option><option value="white">White</option><option value="black">Black</option></select></div></div>
+<button id="go">Make logo</button><button id="dl" class="secondary" disabled>Download PNG</button>
+<canvas id="cv" width="1024" height="1024" style="width:100%;max-width:480px;height:auto;border-radius:12px;margin-top:14px;background:#14102e"></canvas><div id="err" class="err" role="alert"></div><div id="out" class="out" role="status"></div></section>
+<section class="card"><h2>How to use</h2><ol><li>Write your brand name and tagline.</li><li>Pick colours, transparent works on any background.</li><li>Download the 1024×1024 PNG.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is this a full logo design?</summary><p>It is a clean text logo, good for profiles and watermarks. For a trademark, hire a designer.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/meme-generator/">Meme Generator</a><a href="/tools/color-palette-generator/">Color Palette Generator</a><a href="/tools/gradient-generator/">Gradient Generator</a><a href="/tools/youtube-banner-maker/">YouTube Banner Maker</a><a href="/tools/instagram-post-maker/">Instagram Post Maker</a><a href="/tools/zakat-calculator/">Zakat Calculator</a><a href="/tools/gpa-calculator/">GPA Calculator</a><a href="/tools/cgpa-calculator/">CGPA Calculator</a><a href="/tools/loan-comparison/">Loan Comparison Calculator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic6.js"></script><script src="/tools/assets/tools.js"></script>
+<script>
+function ffCanvasText(ctx,text,cx,y,maxW,size,color,weight){ctx.textAlign='center';ctx.textBaseline='middle';
+ var lines=String(text||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+ while(size>24){ctx.font=(weight||900)+' '+size+'px system-ui,Arial,sans-serif';
+  if(lines.every(function(l){return ctx.measureText(l).width<=maxW;}))break;size-=8;}
+ ctx.font=(weight||900)+' '+size+'px system-ui,Arial,sans-serif';ctx.fillStyle=color;
+ var lh=size*1.15,start=y-(lines.length-1)*lh/2;
+ lines.forEach(function(l,i){ctx.lineWidth=Math.max(4,size/16);ctx.strokeStyle='rgba(0,0,0,.75)';ctx.strokeText(l,cx,start+i*lh);ctx.fillText(l,cx,start+i*lh);});
+ return size;}
+function ffBg(ctx,w,h,c1,c2){var g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+
+var cv=document.getElementById('cv');
+function draw(){var ctx=cv.getContext('2d'),bg=document.getElementById('bg').value;
+ ctx.clearRect(0,0,1024,1024);
+ if(bg==='dark')ffBg(ctx,1024,1024,'#14102e','#2c2560');
+ else if(bg!=='transparent'){ctx.fillStyle=bg;ctx.fillRect(0,0,1024,1024);}
+ var brand=(document.getElementById('brand').value||'BRAND').toUpperCase();
+ var tag=document.getElementById('tag').value;
+ ctx.strokeStyle=document.getElementById('fg').value;ctx.lineWidth=10;
+ ctx.beginPath();ctx.arc(512,470,330,0,Math.PI*2);ctx.stroke();
+ ffCanvasText(ctx,brand,512,tag?440:480,560,150,document.getElementById('fg').value);
+ if(tag)ffCanvasText(ctx,tag,512,560,540,52,bg==='white'?'#333333':'#ffffff',600);
+ document.getElementById('dl').disabled=false;}
+document.getElementById('go').onclick=draw;
+['brand','tag','fg','bg'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
+document.getElementById('dl').onclick=function(){cv.toBlob(function(b){ffDownload(b,'logo-text-1024.png');},'image/png');};
+draw();</script>
+</body></html>
