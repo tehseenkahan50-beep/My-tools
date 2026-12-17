@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Rotator — Free Online Tool | FileFlip</title>
+<meta name="description" content="Rotate or flip JPG, PNG or WebP images free in your browser. 90-degree steps or any angle, no upload.">
+<link rel="canonical" href="https://fileflip.lol/tools/image-rotator/">
+<meta property="og:title" content="Image Rotator — Free Online Tool"><meta property="og:description" content="Rotate or flip JPG, PNG or WebP images free in your browser. 90-degree steps or any angle, no upload."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Image Rotator</h1><p class="sub">Rotate sideways photos and flip images in one tap.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button"><p>Tap or drop your image here (JPG, PNG or WebP)</p><input type="file" id="file" accept="image/*" hidden></div><div id="stage" hidden><canvas id="cv" class="preview" style="max-width:100%"></canvas></div>
+<div class="row">
+<div><button id="left" class="secondary" disabled>⟲ Rotate left</button></div>
+<div><button id="right" class="secondary" disabled>⟳ Rotate right</button></div>
+<div><button id="fliph" class="secondary" disabled>Flip horizontal</button></div>
+<div><button id="flipv" class="secondary" disabled>Flip vertical</button></div>
+</div><div class="row">
+<div><label for="angle">Fine angle <span id="av">0°</span></label><input type="range" id="angle" min="-45" max="45" value="0"></div>
+<div><label for="fmt">Output format</label><select id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>
+</div><div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><button id="go" disabled>Download rotated image</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose an image.</li><li>Rotate or flip it, and straighten with the fine angle slider.</li><li>Tap Download.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my image uploaded?</summary><p>No. Rotation happens on a canvas in your browser.</p></details><details><summary>Corners cut off at fine angles?</summary><p>No. The canvas grows to fit the whole rotated image; new corners are transparent in PNG and white in JPG.</p></details><details><summary>Fix a sideways phone photo?</summary><p>Tap Rotate right or left until it looks upright, then download.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-page-number-adder/">PDF Page Number Adder</a><a href="/tools/pdf-watermark/">PDF Watermark</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/pdf-unlock/">PDF Unlock</a><a href="/tools/excel-to-pdf/">Excel to PDF Converter</a><a href="/tools/pdf-to-word/">PDF to Word Converter</a><a href="/tools/resume-builder/">Resume Builder</a><a href="/tools/cover-letter-generator/">Cover Letter Generator</a><a href="/tools/image-cropper/">Image Cropper</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic5.js"></script><script src="/tools/assets/tools.js"></script>
+<script>var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])handle(e.dataTransfer.files[0]);});
+fi.onchange=function(){if(fi.files[0])handle(fi.files[0]);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var bmp=null,rot=0,flipH=1,flipV=1;
+function draw(){
+ if(!bmp)return;
+ var fine=parseFloat(document.getElementById('angle').value);
+ var total=rot+fine;
+ var d=ffRotateDims(bmp.width,bmp.height,total);
+ var c=document.getElementById('cv');c.width=d.w;c.height=d.h;
+ var x=c.getContext('2d');
+ x.translate(d.w/2,d.h/2);
+ x.rotate(total*Math.PI/180);
+ x.scale(flipH,flipV);
+ x.drawImage(bmp,-bmp.width/2,-bmp.height/2);
+ setStatus('Image '+bmp.width+'×'+bmp.height+' → output '+d.w+'×'+d.h+', angle '+total+'°.');
+}
+function handle(f){
+ setErr('');
+ createImageBitmap(f).then(function(b){
+  bmp=b;rot=0;flipH=1;flipV=1;
+  document.getElementById('angle').value=0;document.getElementById('av').textContent='0°';
+  document.getElementById('stage').hidden=false;
+  ['left','right','fliph','flipv','go'].forEach(function(id){document.getElementById(id).disabled=false;});
+  draw();
+ }).catch(function(){setErr('Could not open this image. Choose a JPG, PNG or WebP file.');});
+}
+document.getElementById('left').onclick=function(){rot=(rot-90+360)%360;draw();};
+document.getElementById('right').onclick=function(){rot=(rot+90)%360;draw();};
+document.getElementById('fliph').onclick=function(){flipH*=-1;draw();};
+document.getElementById('flipv').onclick=function(){flipV*=-1;draw();};
+document.getElementById('angle').oninput=function(){document.getElementById('av').textContent=this.value+'°';draw();};
+document.getElementById('go').onclick=function(){
+ setErr('');
+ if(!bmp){setErr('Choose an image first.');return;}
+ var src=document.getElementById('cv'),fmt=document.getElementById('fmt').value;
+ var out=src;
+ if(fmt==='image/jpeg'){
+  out=document.createElement('canvas');out.width=src.width;out.height=src.height;
+  var x=out.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);
+  x.drawImage(src,0,0);
+ }
+ out.toBlob(function(b){
+   if(!b){setErr('Download failed. Try PNG format.');return;}
+   ffDownload(b,'rotated-'+out.width+'x'+out.height+(fmt==='image/jpeg'?'.jpg':'.png'));
+   setStatus('Done: rotated image '+out.width+'×'+out.height+' downloaded.');
+ },fmt,0.92);
+};
+</script>
+</body></html>
