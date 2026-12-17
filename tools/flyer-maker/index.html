@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyer Maker — Free Online Tool | FileFlip</title>
+<meta name="description" content="Make a simple A4 flyer for your shop or event, download PNG.">
+<link rel="canonical" href="https://fileflip.lol/tools/flyer-maker/">
+<meta property="og:title" content="Flyer Maker — Free Online Tool"><meta property="og:description" content="Make a simple A4 flyer for your shop or event, download PNG."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Flyer Maker</h1><p class="sub">A bold A4 flyer for your shop, class or event in one minute.</p>
+<section class="card"><label for="head">Headline</label><input id="head" placeholder="GRAND OPENING">
+<label for="sub2">Sub-headline</label><input id="sub2" placeholder="Fresh stock, best prices in town">
+<label for="details">Details (one line each)</label><textarea id="details" placeholder="50% OFF on selected items&#10;Open daily 9am – 10pm&#10;Main Bazaar Road"></textarea>
+<div class="row"><div><label for="when">Date / time</label><input id="when" placeholder="Sunday 21 December"></div>
+<div><label for="contact">Contact</label><input id="contact" placeholder="03xx-xxxxxxx"></div></div>
+<label for="theme">Colour</label><select id="theme"><option value="navy">Navy and gold</option><option value="red">Red sale</option><option value="green">Green</option><option value="dark">Black and white</option></select>
+<button id="go">Make flyer</button><button id="dl" class="secondary">Download PNG</button><div id="err" class="err" hidden></div>
+<canvas id="cv" width="1240" height="1754" style="width:100%;max-width:520px;height:auto;border-radius:12px;margin:14px auto;display:block"></canvas>
+<script>function showErr(m){var e=document.getElementById('err');e.hidden=!m;e.textContent=m||'';}
+var THEMES={navy:['#14102e','#ffc93c','#f4f2ff'],red:['#7a0d0d','#ffd23c','#fff5f5'],green:['#0b3527','#3ddc84','#eafff5'],dark:['#111111','#ffffff','#ffffff']};
+function draw(){var head=document.getElementById('head').value.trim();
+ if(!head){showErr('Write a headline first.');return false;} showErr('');
+ var t=THEMES[document.getElementById('theme').value],c=document.getElementById('cv'),x=c.getContext('2d');
+ x.fillStyle=t[0];x.fillRect(0,0,1240,1754);x.fillStyle=t[1];x.fillRect(0,0,1240,36);x.fillRect(0,1718,1240,36);
+ x.textAlign='center';x.fillStyle=t[1];
+ var px=ffFitFont(x,head,1080,150);
+ var n=ffWrapText(x,head,620,330,1080,px*1.12,3,'center');
+ var y=330+n*px*1.12+70;
+ x.fillStyle=t[2];x.font='600 56px system-ui, sans-serif';
+ n=ffWrapText(x,document.getElementById('sub2').value.trim(),620,y,1020,72,3,'center');y+=n*72+90;
+ x.font='400 50px system-ui, sans-serif';
+ document.getElementById('details').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;
+   var m=ffWrapText(x,l,620,y,1020,66,2,'center');y+=m*66+26;});
+ y=Math.max(y+60,1420);x.fillStyle=t[1];x.font='bold 58px system-ui, sans-serif';
+ x.fillText(document.getElementById('when').value.trim(),620,y);
+ x.fillStyle=t[2];x.font='600 52px system-ui, sans-serif';
+ x.fillText(document.getElementById('contact').value.trim(),620,y+92);
+ return true;}
+document.getElementById('go').onclick=draw;
+document.getElementById('dl').onclick=function(){if(!draw())return;
+ document.getElementById('cv').toBlob(function(b){ffDownload(b,'flyer.png');},'image/png');};</script></section>
+<section class="card"><h2>How to use</h2><ol><li>Write headline, details and contact.</li><li>Pick a colour and tap Make flyer.</li><li>Download PNG and print on A4 or share on WhatsApp.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Print size?</summary><p>1240×1754 pixels, the A4 ratio. It prints cleanly on one A4 page.</p></details><details><summary>Photo on flyer?</summary><p>This simple maker is text-only, which keeps the file small and the message clear.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/url-encoder-decoder/">URL Encoder / Decoder</a><a href="/tools/markdown-to-html/">Markdown to HTML</a><a href="/tools/business-card-maker/">Business Card Maker</a><a href="/tools/price-tag-generator/">Price Tag Generator</a><a href="/tools/barcode-generator/">Barcode Generator</a><a href="/tools/wifi-qr-generator/">Wi-Fi QR Generator</a><a href="/tools/link-in-bio-maker/">Link in Bio Maker</a><a href="/tools/social-media-caption-generator/">Caption Generator</a><a href="/tools/ai-prompt-generator/">AI Prompt Generator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic8.js"></script><script src="/tools/assets/tools.js"></script>
+</body></html>
