@@ -55,7 +55,7 @@ document.getElementById('go').onclick=async function(){
   var bytes=await out.save();
   var saved=Math.round((1-bytes.length/curFile.size)*100);
   var o=document.getElementById('out');o.hidden=false;
-  o.innerHTML='<span class="big">'+ffFmtBytes(curFile.size)+' → '+ffFmtBytes(bytes.length)+'</span><br>'+(saved>0?('About '+saved+'% smaller.'):'This PDF did not get smaller — it was probably already compressed.')+'<br>';
+  o.innerHTML='<span class="big">'+ffFmtBytes(curFile.size)+' → '+ffFmtBytes(bytes.length)+'</span><br>'+(saved>0?('About '+saved+'% smaller.'):'This PDF did not get smaller. Pages are re-encoded as images, so text-heavy PDFs can grow — this tool works best on scanned/image PDFs. Keep your original.')+'<br>';
   var b=document.createElement('button');b.textContent='Download compressed PDF';
   b.onclick=function(){ffDownload(new Blob([bytes],{type:'application/pdf'}),'compressed.pdf');};
   o.appendChild(b);setStatus('Done: '+pdf.numPages+' page(s).');
