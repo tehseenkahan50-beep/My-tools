@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Watermark — Free Online Tool | FileFlip</title>
+<meta name="description" content="Add a text watermark like CONFIDENTIAL or DRAFT to every PDF page free in your browser. No upload.">
+<link rel="canonical" href="https://fileflip.lol/tools/pdf-watermark/">
+<meta property="og:title" content="PDF Watermark — Free Online Tool"><meta property="og:description" content="Add a text watermark like CONFIDENTIAL or DRAFT to every PDF page free in your browser. No upload."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>PDF Watermark</h1><p class="sub">Stamp a diagonal text watermark on every page.</p>
+<section class="card"><div class="drop" id="drop" tabindex="0" role="button"><p>Tap or drop your PDF here</p><input type="file" id="file" accept="application/pdf,.pdf" hidden></div><div class="row">
+<div><label for="txt">Watermark text</label><input type="text" id="txt" value="CONFIDENTIAL" maxlength="80"></div>
+<div><label for="color">Color</label><select id="color"><option value="gray">Gray</option><option value="red">Red</option><option value="blue">Blue</option><option value="black">Black</option></select></div>
+</div><div class="row">
+<div><label for="op">Opacity <span id="opv">25%</span></label><input type="range" id="op" min="5" max="100" value="25"></div>
+<div><label for="size">Font size</label><input type="number" id="size" value="60" min="10" max="200"></div>
+<div><label for="angle">Angle (degrees)</label><input type="number" id="angle" value="45" min="-90" max="90"></div>
+</div><label><input type="checkbox" id="tile"> Repeat watermark across the page</label>
+<div id="status" class="muted"></div><div id="err" class="err" role="alert"></div><button id="go" disabled>Add watermark</button></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose your PDF.</li><li>Type the watermark and adjust opacity, size and angle.</li><li>Tap the button — the watermarked PDF downloads.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Is my PDF uploaded?</summary><p>No. The watermark is drawn in your browser.</p></details><details><summary>Can the watermark be removed?</summary><p>A determined person with PDF software can remove any watermark. It is a clear notice, not a lock.</p></details><details><summary>Urdu watermark text?</summary><p>The built-in PDF font supports Latin letters. Urdu text may not appear correctly in the stamp.</p></details></section>
+<nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-page-number-adder/">PDF Page Number Adder</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/pdf-unlock/">PDF Unlock</a><a href="/tools/excel-to-pdf/">Excel to PDF Converter</a><a href="/tools/pdf-to-word/">PDF to Word Converter</a><a href="/tools/resume-builder/">Resume Builder</a><a href="/tools/cover-letter-generator/">Cover Letter Generator</a><a href="/tools/image-cropper/">Image Cropper</a><a href="/tools/image-rotator/">Image Rotator</a></nav>
+<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/tools/assets/logic5.js"></script><script src="/tools/assets/tools.js"></script>
+<script src="/tools/assets/pdf-lib.min.js"></script><script>var drop=document.getElementById('drop'),fi=document.getElementById('file');
+drop.onclick=function(){fi.click();};
+drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])handle(e.dataTransfer.files[0]);});
+fi.onchange=function(){if(fi.files[0])handle(fi.files[0]);};
+function setErr(m){document.getElementById('err').textContent=m||'';}
+function setStatus(m){document.getElementById('status').textContent=m||'';}
+
+var pdfFile=null;
+document.getElementById('op').oninput=function(){document.getElementById('opv').textContent=this.value+'%';};
+function handle(f){pdfFile=f;setErr('');document.getElementById('go').disabled=false;setStatus(f.name+' ready ('+ffFmtBytes(f.size)+').');}
+document.getElementById('go').onclick=async function(){
+ var btn=this;btn.disabled=true;setErr('');
+ try{
+  var v=ffWatermarkValidate(document.getElementById('txt').value,
+    document.getElementById('op').value/100,document.getElementById('size').value,document.getElementById('angle').value);
+  if(v.error) throw new Error(v.error);
+  var colors={gray:[0.5,0.5,0.5],red:[0.85,0.15,0.15],blue:[0.1,0.3,0.85],black:[0,0,0]};
+  var c=colors[document.getElementById('color').value];
+  var doc=await PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
+  var font=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  var tile=document.getElementById('tile').checked;
+  doc.getPages().forEach(function(pg){
+   var sz=pg.getSize(),tw=font.widthOfTextAtSize(v.text,v.size);
+   var spots=tile?[[0.25,0.75],[0.75,0.75],[0.5,0.5],[0.25,0.25],[0.75,0.25]]:[[0.5,0.5]];
+   spots.forEach(function(s){
+    pg.drawText(v.text,{x:sz.width*s[0]-tw/2,y:sz.height*s[1]-v.size/2,size:v.size,font:font,
+      color:PDFLib.rgb(c[0],c[1],c[2]),opacity:v.opacity,rotate:PDFLib.degrees(v.angle)});
+   });
+  });
+  var bytes=await doc.save();
+  ffDownload(new Blob([bytes],{type:'application/pdf'}),pdfFile.name.replace(/\.pdf$/i,'')+'-watermarked.pdf');
+  setStatus('Done: watermark added to '+doc.getPageCount()+' page(s), '+ffFmtBytes(bytes.length)+'.');
+ }catch(e){setErr(e.message&&/Watermark|Opacity|Font|Angle/.test(e.message)?e.message:'Could not process this PDF. It may be password-protected or damaged.');}
+ btn.disabled=false;};
+</script>
+</body></html>
