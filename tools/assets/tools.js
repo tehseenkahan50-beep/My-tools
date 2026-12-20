@@ -140,3 +140,4 @@ if(typeof document!=='undefined'){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ffEnhance); else ffEnhance();
 }
 if(typeof module!=='undefined' && module.exports){ module.exports={ffFmtBytes:ffFmtBytes,ffEsc:ffEsc,ffSafeFilename:ffSafeFilename,ffValidateFile:ffValidateFile,FF_MAGIC:FF_MAGIC}; }
+/* One-time cleanup: unregister any old service worker. Remove after a few weeks. */if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}

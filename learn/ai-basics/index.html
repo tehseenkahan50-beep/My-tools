@@ -621,13 +621,9 @@ section[id],[id]{scroll-margin-top:110px}
       <span class="brand-micro">Made by<br>Tehseen</span>
     </a>
     <nav aria-label="Main">
-      <a href="/#learn">Learn</a>
+      <a href="/learn/">Learn</a>
       <a href="/tools/">Tools</a>
-      
-      <a href="/#tools">Tools</a>
-      <a href="/#apk">APK Downloads</a>
-      <a href="/#giveaway">Giveaway</a>
-      <a href="/#contact">Contact</a>
+      <a href="/contact">Contact</a>
     </nav>
     <div class="header-actions">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
@@ -637,13 +633,9 @@ section[id],[id]{scroll-margin-top:110px}
   </div>
   <!-- Mobile menu: simple show/hide panel, no motion. -->
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
-    <a href="/#learn">Learn</a>
+    <a href="/learn/">Learn</a>
     <a href="/tools/">Tools</a>
-    
-    <a href="/#tools">Tools</a>
-    <a href="/#apk">APK Downloads</a>
-    <a href="/#giveaway">Giveaway</a>
-    <a href="/#contact">Contact</a>
+    <a href="/contact">Contact</a>
     
   </div>
 </div>
@@ -651,7 +643,7 @@ section[id],[id]{scroll-margin-top:110px}
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
-    <p class="crumb"><a href="/#learn">Learn</a> / AI Basics</p>
+    <p class="crumb"><a href="/learn/">Learn</a> / AI Basics</p>
     <span class="eyebrow">01 / Learn — AI Basics</span>
     <h1>AI Basics: What Is AI, in Simple Words</h1>
     <p class="lede">AI is everywhere right now — in your phone, your YouTube feed, your classroom. But most explanations are too technical or full of hype. This one is simple: what AI is, how it learns, and how to start. Zero se start? Perfect, yahin se shuru karo.</p>
@@ -706,7 +698,7 @@ section[id],[id]{scroll-margin-top:110px}
         <li><a href="/learn/ai-tools/">5 Free AI Tools to Start With</a></li>
         <li><a href="/learn/online-income/">How to Earn Online with AI</a></li>
         <li><a href="/learn/personal-branding/">Personal Branding Basics</a></li>
-        <li><a href="/#tools">Free Tools on this site</a></li>
+        <li><a href="/tools/">Free Tools on this site</a></li>
       </ul>
     </div>
 
@@ -727,18 +719,15 @@ section[id],[id]{scroll-margin-top:110px}
         <div class="footer-col">
           <h4>Quick links</h4>
           <ul>
-            <li><a href="/#learn">Learn</a></li>
+            <li><a href="/learn/">Learn</a></li>
             <li><a href="/tools/">Tools</a></li>
-            <li></li>
-            <li><a href="/#contact">Contact</a></li>
+                        <li><a href="/contact">Contact</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Resources</h4>
           <ul>
-            <li><a href="/#tools">Free Tools</a></li>
-            <li><a href="/#apk">APK Downloads</a></li>
-            <li><a href="/#giveaway">Giveaway</a></li>
+            <li><a href="/tools/">Free Tools</a></li>
             <li><a href="/about">About</a></li>
             <li><a href="/privacy-policy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Use</a></li>
@@ -747,11 +736,7 @@ section[id],[id]{scroll-margin-top:110px}
         <div class="footer-col">
           <h4>Follow</h4>
           <ul>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-          </ul>
+                                                          </ul>
         </div>
       </div>
     </div>
@@ -798,5 +783,5 @@ menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", func
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
 })();
 </script>
-</body>
+<script>/* One-time cleanup: unregister any old service worker. Remove after a few weeks. */if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}</script></body>
 </html>

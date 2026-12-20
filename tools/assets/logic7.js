@@ -69,22 +69,21 @@ function ffFuelCost(distanceKm,avgKmPerLitre,pricePerLitre,people){
     perPerson:ffRound2(cost/people),
     roundTripCost:ffRound2(cost*2),roundTripLitres:ffRound2(litres*2)}; }
 
-/* 4 Electricity bill Pakistan — ESTIMATE slabs, verify with your DISCO bill. */
+/* 4 Electricity bill Pakistan — non-protected residential A-1 estimate, S.R.O. 279(I)/2026 (Feb 2026): every unit is charged at the landing-slab rate. Verify with your DISCO bill. */
 var FF_ELEC_SLABS=[ /* [upperUnits, approxRsPerUnit] non-protected residential estimate */
   [100,22.44],[200,28.91],[300,33.10],[400,36.46],
-  [500,38.95],[600,40.22],[700,41.85],[Infinity,47.69]];
+  [500,38.95],[600,40.22],[700,41.85],[Infinity,47.20]];
 function ffElectricityBillPK(units,opts){ opts=opts||{}; units=ffNum(units);
   if(units===null||units<0) return {error:'Enter units used (kWh) from your meter or bill.'};
   var fixed=ffNum(opts.fixedCharges); if(fixed===null||fixed<0)fixed=0;
   var taxPct=ffNum(opts.taxPct); if(taxPct===null||taxPct<0)taxPct=0;
   if(taxPct>100) return {error:'Tax percentage looks too high — check it.'};
-  var remaining=units,prev=0,energy=0,breakdown=[];
-  for(var i=0;i<FF_ELEC_SLABS.length&&remaining>0;i++){
+  var prev=0,energy=0,breakdown=[];
+  for(var i=0;i<FF_ELEC_SLABS.length;i++){
     var cap=FF_ELEC_SLABS[i][0],rate=FF_ELEC_SLABS[i][1];
-    var inSlab=Math.min(remaining,cap-prev);
-    if(inSlab>0){ breakdown.push({from:prev+1,to:cap===Infinity?'+':cap,
-      units:ffRound2(inSlab),rate:rate,amount:ffRound2(inSlab*rate)});
-      energy+=inSlab*rate; remaining-=inSlab; }
+    if(units<=cap){ if(units>0){ breakdown.push({from:prev+1,to:cap===Infinity?'+':cap,
+      units:ffRound2(units),rate:rate,amount:ffRound2(units*rate)});
+      energy=units*rate; } break; }
     prev=cap; }
   var tax=(energy+fixed)*taxPct/100,total=energy+fixed+tax;
   return {units:units,energyCharges:ffRound2(energy),fixedCharges:ffRound2(fixed),

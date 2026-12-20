@@ -26,10 +26,11 @@ function ffAgeParts(dob,asOf){ var d=ffParseDate(dob),t=asOf?ffParseDate(asOf):n
   var eighteenth=new Date(Date.UTC(d.getUTCFullYear()+18,d.getUTCMonth(),d.getUTCDate()));
   var daysTo18=Math.round((eighteenth-today)/86400000);
   return {years:y,months:m,days:day,totalDays:totalDays,is18:y>=18,daysTo18:daysTo18,eighteenth:ffFmtDate(eighteenth)}; }
-/* Pakistan salaried income tax slabs (annual). Estimate only — verify current FBR slabs. */
+/* Pakistan salaried income tax slabs (annual), FY2026-27 / Tax Year 2027, Finance Act 2026 effective 1 July 2026. Estimate only — verify current FBR slabs. */
 var FF_PK_SLABS=[ /* [upperLimit, fixedTax, rateOverLower, lowerLimit] */
  [600000,0,0,0],[1200000,0,0.01,600000],[2200000,6000,0.11,1200000],
- [3200000,116000,0.23,2200000],[4100000,346000,0.30,3200000],[Infinity,616000,0.35,4100000]];
+ [3200000,116000,0.20,2200000],[4100000,316000,0.25,3200000],[5600000,541000,0.29,4100000],
+ [7000000,976000,0.32,5600000],[Infinity,1424000,0.35,7000000]];
 function ffPkTaxAnnual(annual){ annual=parseFloat(annual);
   if(!isFinite(annual)||annual<0) return {error:'Enter a salary of 0 or more.'};
   for(var i=0;i<FF_PK_SLABS.length;i++){ var s=FF_PK_SLABS[i];
