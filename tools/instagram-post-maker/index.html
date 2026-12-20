@@ -5,7 +5,32 @@
 <link rel="canonical" href="https://fileflip.lol/tools/instagram-post-maker/">
 <meta property="og:title" content="Instagram Post Maker — Free Online Tool"><meta property="og:description" content="Make a square 1080x1080 Instagram post image with bold text, PNG download."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
-<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css"></head><body>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <img class="brand-logo" src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128">
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main>
 <p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
 <h1>Instagram Post Maker</h1><p class="sub">Make a square 1080x1080 Instagram post image with bold text, PNG download.</p>
 <section class="card"><label for="txt">Post text (one line per row)</label><textarea id="txt" placeholder="80 FREE tools&#10;Link in bio"></textarea>
@@ -18,7 +43,7 @@
 <section class="card"><h2>What makes a post stop the scroll</h2><p>Keep each line short, ideally three to five words, so the text stays big and readable on a phone screen. One clear idea per post works better than a full paragraph: a price, an offer, a quote or one useful tip. Pick gradient colours with strong contrast against your text colour, and check the preview before downloading. The finished image is a square 1080×1080 PNG, which also fits Facebook posts and WhatsApp status. For a matching caption and hashtags, pair it with the caption and hashtag tools on this site.</p></section>
 <section class="card"><h2>Frequently asked questions</h2><details><summary>What size is an Instagram square post?</summary><p>1080×1080 pixels, exactly what this tool makes.</p></details></section>
 <nav class="tools"><h2>More free tools</h2><a href="/tools/link-in-bio-maker/">Link in Bio Maker</a><a href="/tools/meme-generator/">Meme Generator</a><a href="/tools/qr-code-generator/">QR Code Maker</a><a href="/tools/qr-menu-maker/">QR Menu Maker</a><a href="/tools/social-media-caption-generator/">Caption Generator</a><a href="/tools/thumbnail-text-maker/">Thumbnail Text Maker</a><a href="/tools/whatsapp-link-generator/">WhatsApp Link + QR Maker</a><a href="/tools/wifi-qr-generator/">Wi-Fi QR Generator</a><a href="/tools/youtube-banner-maker/">YouTube Banner Maker</a></nav>
-<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+
 </main>
 <script src="/tools/assets/logic6.js"></script><script src="/tools/assets/tools.js"></script>
 <script>
@@ -41,4 +66,33 @@ document.getElementById('go').onclick=draw;
 ['txt','c1','c2','fg'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
 document.getElementById('dl').onclick=function(){cv.toBlob(function(b){ffDownload(b,'instagram-post-1080x1080.png');},'image/png');};
 draw();</script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>80 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
 </body></html>

@@ -5,7 +5,32 @@
 <link rel="canonical" href="https://fileflip.lol/tools/grammar-checker/">
 <meta property="og:title" content="Grammar Checker — Free Online Tool"><meta property="og:description" content="Check basic English grammar mistakes like double spaces, a/an and capital letters — free."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
-<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css"></head><body>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <img class="brand-logo" src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128">
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main>
 <p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
 <h1>Grammar Checker</h1><p class="sub">Catch common English mistakes before you send that message or assignment.</p>
 <section class="card"><label for="txt">Your English text</label><textarea id="txt" placeholder="e.g. i dont know. he don't like a apple."></textarea>
@@ -13,7 +38,7 @@
 <section class="card"><h2>How to use</h2><ol><li>Paste English text.</li><li>Tap Check grammar.</li><li>Review each issue and the corrected version.</li></ol><p class="muted"><b>Honest note:</b> this checks basic rules only — capitals, a/an, repeated words, double spaces, don't/doesn't and punctuation spacing. It is not a full AI grammar checker and will miss tense and word-choice errors.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
 <section class="card"><h2>Frequently asked questions</h2><details><summary>What does it check?</summary><p>Capital I, sentence capitals, a vs an, he/she/it doesn't, repeated words, double spaces, space before punctuation and ending punctuation.</p></details><details><summary>Does my text leave the browser?</summary><p>No, checking happens fully on your device.</p></details></section>
 <nav class="tools"><h2>More free tools</h2><a href="/tools/json-formatter/">JSON Formatter</a><a href="/tools/lorem-ipsum-generator/">Lorem Ipsum Generator</a><a href="/tools/markdown-to-html/">Markdown to HTML</a><a href="/tools/meta-tag-generator/">Meta Tag Generator</a><a href="/tools/paraphrasing-tool/">Paraphrasing Tool</a><a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a><a href="/tools/roman-urdu-to-urdu/">Roman Urdu to Urdu Converter</a><a href="/tools/slug-generator/">Slug Generator</a><a href="/tools/text-case-converter/">Text Case Converter</a></nav>
-<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+
 </main>
 <script src="/tools/assets/logic7.js"></script><script src="/tools/assets/tools.js"></script>
 <script>function show(r,html){var e=document.getElementById('err'),o=document.getElementById('out');if(r.error){e.textContent=r.error;o.hidden=true;return false;}e.textContent='';o.innerHTML=html;o.hidden=false;return true;}function v(id){return document.getElementById(id).value;}var last='';
@@ -22,4 +47,33 @@
   var list=r.count?r.issues.map(function(i){return '• '+ffEsc(i.issue)+' — found: “'+ffEsc(i.found)+'”';}).join('<br>'):'No basic issues found. Still proofread for meaning.';
   if(show(r,'<span class="big">'+r.count+' issue(s) found</span><br>'+list+'<br><br><b>Corrected:</b><br>'+ffEsc(r.fixed))){last=r.fixed;document.getElementById('copy').hidden=false;}};
  document.getElementById('copy').onclick=function(){ffCopy(last,this);};</script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>80 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
 </body></html>

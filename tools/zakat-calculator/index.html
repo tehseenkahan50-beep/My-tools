@@ -5,7 +5,32 @@
 <link rel="canonical" href="https://fileflip.lol/tools/zakat-calculator/">
 <meta property="og:title" content="Zakat Calculator — Free Online Tool"><meta property="og:description" content="Calculate Zakat at 2.5% on cash, gold, silver and trade goods above nisab."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
-<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css"></head><body>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <img class="brand-logo" src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128">
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main>
 <p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
 <h1>Zakat Calculator</h1><p class="sub">Calculate Zakat at 2.5% on cash, gold, silver and trade goods above nisab.</p>
 <section class="card"><div class="row"><div><label for="cash">Cash and bank (Rs)</label><input type="number" id="cash" min="0" placeholder="500000"></div>
@@ -19,7 +44,7 @@
 <section class="card"><h2>How to use</h2><ol><li>Add cash, gold/silver value, trade goods and money owed to you.</li><li>Subtract debts you must pay.</li><li>Enter today’s nisab value and calculate.</li></ol><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
 <section class="card"><h2>Frequently asked questions</h2><details><summary>What is nisab?</summary><p>The minimum wealth for Zakat: value of 87.48 grams of gold or 612.36 grams of silver. Prices change, so enter today’s value.</p></details><details><summary>Is jewellery included?</summary><p>Scholars differ on personal jewellery. Ask a trusted scholar for your case.</p></details></section>
 <nav class="tools"><h2>More free tools</h2><a href="/tools/invoice-generator/">Invoice Generator</a><a href="/tools/receipt-generator/">Receipt Generator</a><a href="/tools/price-tag-generator/">Price Tag Generator</a><a href="/tools/currency-converter/">Currency Converter</a><a href="/tools/discount-calculator/">Discount Calculator</a><a href="/tools/electricity-bill-calculator-pakistan/">Electricity Bill Calculator Pakistan</a><a href="/tools/emi-calculator/">EMI / Loan Calculator</a><a href="/tools/fuel-cost-calculator/">Fuel Cost Calculator</a><a href="/tools/loan-comparison/">Loan Comparison Calculator</a></nav>
-<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+
 </main>
 <script src="/tools/assets/logic6.js"></script><script src="/tools/assets/tools.js"></script>
 <script>
@@ -32,4 +57,33 @@ document.getElementById('go').onclick=function(){
  if(r.error){err.textContent=r.error;out.textContent='';return;}err.textContent='';
  out.innerHTML='Total assets: <b>'+fmt(r.assets)+'</b><br>Zakatable wealth after debts: <b>'+fmt(r.zakatable)+'</b><br>'+
   (r.aboveNisab?'Above nisab. Zakat due (2.5%): <b>'+fmt(r.zakat)+'</b>':'Below nisab ('+fmt(r.nisab)+'), so no Zakat due on these figures.');};</script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>80 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
 </body></html>

@@ -5,7 +5,32 @@
 <link rel="canonical" href="https://fileflip.lol/tools/background-remover/">
 <meta property="og:title" content="Background Remover — Free Online Tool"><meta property="og:description" content="Remove a plain photo background free in your browser and download a transparent PNG. Best for solid backgrounds."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
-<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css"></head><body>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <img class="brand-logo" src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128">
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main>
 <p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
 <h1>Background Remover</h1><p class="sub">Remove a plain background and download a transparent PNG. Honest note: best for solid, plain backgrounds — not AI magic for busy photos.</p>
 <section class="card"><div class="drop" id="drop" tabindex="0" role="button">Tap to choose a photo, or drag &amp; drop here<input type="file" id="file" accept="image/*" hidden></div>
@@ -16,7 +41,7 @@
 <section class="card"><h2>How to use</h2><ol><li>Choose a photo with a plain background (white wall, solid colour).</li><li>Adjust strength: higher removes more.</li><li>Tap Remove background, then download PNG.</li></ol><p>Example: a product photo on a white sheet becomes a transparent PNG for your shop post.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
 <section class="card"><h2>Frequently asked questions</h2><details><summary>Is this AI?</summary><p>No — it removes the plain colour connected to the photo edges. Busy backgrounds will not remove cleanly; that honesty saves you time.</p></details><details><summary>Why is part of my subject removed?</summary><p>Its colour is close to the background. Lower the strength and try again.</p></details><details><summary>Is my photo uploaded?</summary><p>No, everything happens in your browser.</p></details></section>
 <nav class="tools"><h2>More free tools</h2><a href="/tools/favicon-generator/">Favicon Generator</a><a href="/tools/image-compressor/">Image Compressor + Resizer</a><a href="/tools/image-cropper/">Image Cropper</a><a href="/tools/image-resizer/">Image Resizer</a><a href="/tools/image-rotator/">Image Rotator</a><a href="/tools/image-to-text/">Image to Text (OCR)</a><a href="/tools/jpg-to-png-converter/">JPG to PNG Converter</a><a href="/tools/png-to-jpg/">PNG to JPG Converter</a><a href="/tools/color-palette-generator/">Color Palette Generator</a></nav>
-<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+
 </main>
 <script src="/tools/assets/logic2.js"></script><script src="/tools/assets/tools.js"></script>
 <script>
@@ -42,4 +67,33 @@ document.getElementById('go').onclick=function(){
 };
 document.getElementById('dl').onclick=function(){outCanvas.toBlob(function(b){ffDownload(b,'background-removed.png');},'image/png');};
 </script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>80 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
 </body></html>

@@ -5,7 +5,32 @@
 <link rel="canonical" href="https://fileflip.lol/tools/pdf-compressor/">
 <meta property="og:title" content="PDF Compressor — Free Online Tool"><meta property="og:description" content="Compress a PDF free in your browser. Best for scanned PDFs; pages are re-encoded as images."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
-<link rel="stylesheet" href="/tools/assets/tools.css"></head><body><main>
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css"></head><body>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <img class="brand-logo" src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128">
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main>
 <p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
 <h1>PDF Compressor</h1><p class="sub">Make scanned PDFs smaller. Honest note: pages are re-encoded as images, so text will not stay selectable.</p>
 <section class="card"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap or drop a PDF here"><p>Tap or drop a PDF here</p><input type="file" id="file" accept="application/pdf" hidden></div><div id="status" class="muted" role="status"></div><div id="err" class="err" role="alert"></div>
@@ -14,7 +39,7 @@
 <section class="card"><h2>How to use</h2><ol><li>Choose your PDF.</li><li>Pick a compression level.</li><li>Tap Compress and download.</li></ol><p>Best for scanned documents and photo PDFs. Text-based PDFs may not shrink much, and after compression the text becomes an image (not selectable/searchable). Password-protected PDFs cannot open.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
 <section class="card"><h2>Frequently asked questions</h2><details><summary>Will quality drop?</summary><p>Yes, some. "Balanced" keeps pages readable for forms and assignments. Try "Better quality" if text looks soft.</p></details><details><summary>Is my PDF uploaded?</summary><p>No. Everything happens in your browser.</p></details></section>
 <nav class="tools"><h2>More free tools</h2><a href="/tools/pdf-merger/">PDF Merger</a><a href="/tools/pdf-page-number-adder/">PDF Page Number Adder</a><a href="/tools/pdf-rotate/">PDF Rotate</a><a href="/tools/pdf-splitter/">PDF Splitter</a><a href="/tools/pdf-to-jpg/">PDF to JPG Converter</a><a href="/tools/pdf-to-word/">PDF to Word Converter</a><a href="/tools/pdf-unlock/">PDF Unlock</a><a href="/tools/pdf-watermark/">PDF Watermark</a><a href="/tools/word-to-pdf/">Word to PDF Converter</a></nav>
-<footer>Free tools by <a href="/about">Tehseen Durrani</a> · <a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a> · <a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></footer>
+
 </main>
 <script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
 <script src="/tools/assets/pdf-lib.min.js"></script><script type="module">
@@ -63,4 +88,33 @@ document.getElementById('go').onclick=async function(){
  btn.disabled=false;
 };
 </script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>80 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
 </body></html>
