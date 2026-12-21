@@ -275,3 +275,4 @@ header *{border-color:#E8EAED!important}
 .glogo:hover .gl{animation:durraniWave .7s ease both}
 @keyframes durraniWave{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){.glogo .gl{animation:none}}
+.brand-text{font-family:'Poppins',Inter,system-ui,sans-serif!important;letter-spacing:-.02em!important;text-transform:none!important}
