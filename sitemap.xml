@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fileflip.lol/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://fileflip.lol/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://fileflip.lol/about</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://fileflip.lol/contact</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://fileflip.lol/tools/</loc><lastmod>2026-12-17</lastmod></url>
@@ -95,4 +95,6 @@
   <url><loc>https://fileflip.lol/tools/social-media-caption-generator/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://fileflip.lol/tools/url-encoder-decoder/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://fileflip.lol/tools/wifi-qr-generator/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://fileflip.lol/library/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://fileflip.lol/tools/script-to-video/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
