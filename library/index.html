@@ -107,21 +107,4 @@ fetch('/library/catalog-videos.json').then(r=>r.json()).then(vids=>{
 })();
 </script>
 
-PUBLISH STEPS (parent agent, user approval ke baad repo security flag ki wajah se):
-1. batch03 ki 20 JPGs library/img/ mein copy karo (081-... se 100-... tak).
-2. library/index.html mein NEWIMGS array ke aakhir mein 20 naye entries add karo
-   {src:"/library/img/081-remote-work-desk-laptop.jpg",title:"Remote Work Desk Laptop"} ... isi pattern par saaray.
-3. Header count "80 images" -> "100 images" karo.
-4. Upar wala viewer snippet </body> se pehle insert karo.
-5. Commit + push, GitHub Pages deploy ke baad https://fileflip.lol/library/ live verify:
-   nayi images load, image click lightbox khule, download kaam kare,
-   video poster click par preview note aaye (asal video hosted nahi), mobile width check.
-
-UPDATE (wallpapers scope):
-- final/ folder ki saari 40 JPGs library/img/ mein copy karo (081-100 useful, 101-120 wallpapers).
-- library-entries.json mein har entry ka cat hai: Images / Wallpapers.
-- Library page par "Wallpapers" filter chip add karo aur NEWIMGS render mein data-cat entry ke cat se rakho,
-  taake wallpaper alag category mein milein. Lightbox snippet dono par chalta hai.
-- Header count: "80 images" -> "120 images" (100 useful/stock + 20 wallpapers).
-
 </body></html>
