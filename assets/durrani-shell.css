@@ -209,3 +209,64 @@ main article:not(.card) p{color:var(--v5-muted)!important}
 [data-theme="dark"] main article:not(.card){background:#14102E!important;border-color:#2C2560!important}
 [data-theme="dark"] main article:not(.card) h2 a,[data-theme="dark"] main article:not(.card) h3 a{color:#fff!important}
 [data-theme="dark"] main article:not(.card) p{color:#CFC9F5!important}
+/* ===== Desktop full-screen polish (2026-12-21) ===== */
+body{background:linear-gradient(180deg,#F6F4FF 0,#FFFFFF 420px)!important}
+main{max-width:min(1320px,94vw)!important;margin-left:auto!important;margin-right:auto!important;width:100%}
+.v5-hero{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:24px;padding-right:24px}
+header.durrani-header,header.nav-float{width:100%}
+.sec{padding:84px 0 14px}
+.sec h2{font-size:clamp(2.2rem,4vw,3.4rem)}
+.grid{gap:20px}
+.card{box-shadow:0 14px 40px rgba(16,16,42,.09)!important;border-color:#E2DEF5!important}
+.persona{background:#fff!important;border:1px solid #E2DEF5!important;box-shadow:0 14px 40px rgba(16,16,42,.08);min-height:190px}
+.persona .ic{font-size:1rem;letter-spacing:.02em}
+.cat{min-height:190px;box-shadow:0 20px 46px rgba(16,16,42,.20)}
+.cat b{font-size:1.45rem}
+.why div{box-shadow:0 14px 40px rgba(16,16,42,.07)}
+.band{box-shadow:0 30px 70px rgba(240,100,0,.28)}
+@media(min-width:1100px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .stage{max-width:1120px}
+ .fcard{width:280px}
+}
+[data-theme="dark"] body{background:#080616!important}
+[data-theme="dark"] .persona{background:#100C28!important;border-color:#2C2560!important}
+body{position:relative}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:118px;background:linear-gradient(180deg,#0B0730,#17104D);z-index:0}
+header.durrani-header,header.nav-float{position:relative;z-index:2}
+main{position:relative;z-index:1}
+/* ===== Design 19 Google Clean (2026-12-21) ===== */
+body{background:#fff!important;color:#202124}
+body::before{display:none}
+header.durrani-header,header.nav-float{background:#fff!important;box-shadow:none!important;border-bottom:1px solid #E8EAED}
+header a{color:#3C4043!important}
+.google-hero{background:#fff!important;text-align:center;padding:90px 24px 70px!important}
+.google-hero .glogo{font-size:clamp(64px,11vw,110px);font-weight:500;letter-spacing:-.02em;margin:0;color:#202124}
+.google-hero .lede{color:#5F6368!important;max-width:620px;margin:14px auto 0;font-size:1.1rem}
+.google-hero .searchbar{max-width:680px;margin:34px auto 0;background:#fff;border:1px solid #DFE1E5;box-shadow:0 2px 10px rgba(32,33,36,.10);border-radius:999px}
+.google-hero .searchbar input{color:#202124}
+.google-hero .searchbar button{background:#1A73E8;color:#fff;border-radius:999px}
+.google-hero .popular a{color:#3C4043;border-color:#DADCE0;background:#F8F9FA}
+.google-hero .cta{justify-content:center;margin-top:26px}
+.btn-gold{background:#F8F9FA!important;color:#3C4043!important;border:1px solid #F8F9FA!important;box-shadow:none!important}
+.btn-glass{color:#3C4043!important;border-color:#DADCE0!important;background:#fff!important}
+.sec h2{color:#202124}.sec h2 em{color:#1A73E8}
+.card{border-color:#E8EAED!important;box-shadow:0 1px 6px rgba(32,33,36,.08)!important}
+.card .use{color:#1A73E8}
+.chip.active{background:#1A73E8!important;color:#fff!important}
+main button{background:#1A73E8!important;color:#fff!important}
+footer{background:#F2F2F2!important;color:#70757A!important}
+footer a{color:#70757A!important}
+.nav-float,.durrani-header .wrap,header .pill-nav{background:#fff!important;box-shadow:none!important}
+header *{border-color:#E8EAED!important}
+.google-hero .glogo{text-align:center}
+.google-hero .popular span{color:#5F6368!important}
+.nav-pill{background:#fff!important;box-shadow:none!important;border:1px solid #E8EAED!important}
+.nav-pill a{color:#3C4043!important}
+.brand-text{font-weight:900;font-size:1.45rem;letter-spacing:.06em;color:#000!important;background:transparent!important}
+.brand-micro{color:#000!important}
+.brand{background:transparent!important}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+.google-hero{padding-top:110px!important}
+.google-hero .glogo{font-family:'Poppins','Product Sans',Inter,system-ui,sans-serif!important;font-size:clamp(72px,10vw,92px)!important;font-weight:500!important;letter-spacing:-.035em!important;line-height:1!important;text-align:center}
+.google-hero .glogo{display:block;width:fit-content;margin:0 auto!important}
