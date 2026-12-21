@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Script to Video Maker — Free, with DURRANI Stock Library</title>
+<meta name="description" content="Paste your script and this free tool automatically matches DURRANI Library stock images to every line and builds your video. No sign-up, files stay on your device.">
+<link rel="stylesheet" href="/assets/durrani-shell.css">
+<style>
+.wrap{max-width:1100px;margin:auto;padding:36px 22px 80px}
+h1{font-size:clamp(34px,5vw,54px);margin:10px 0}
+.sub{color:#5F6368;max-width:720px}
+textarea{width:100%;min-height:170px;border:1px solid #DADCE0;border-radius:18px;padding:18px;font-size:16px;font-family:inherit}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;align-items:center}
+button,.btn{background:#1A73E8;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:800;cursor:pointer;font-size:15px;text-decoration:none}
+button.ghost{background:#F8F9FA;color:#202124;border:1px solid #DADCE0}
+select{padding:12px;border-radius:999px;border:1px solid #DADCE0}
+canvas{width:100%;border-radius:20px;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
+.scene{background:#fff;border:1px solid #E8EAED;border-radius:16px;overflow:hidden}
+.scene img{width:100%;height:130px;object-fit:cover;display:block}
+.scene p{padding:12px;font-size:14px;margin:0}
+.scene span{display:block;padding:0 12px 12px;color:#1A73E8;font-size:12px;font-weight:700}
+</style></head><body><main class="wrap">
+<h1>Script to <span style="color:#1A73E8">Video</span></h1>
+<p class="sub">Paste your script. Every line automatically gets a matching image from the DURRANI Library, then your video is built right here in your browser. Free, no sign-up.</p>
+<textarea id="script" placeholder="Paste your script here. One idea per line or sentence works best.">Artificial intelligence is changing how we work.
+Cyber security protects our data every day.
+Business growth needs clear charts and smart planning.
+The future belongs to people who learn technology.</textarea>
+<div class="row">
+<select id="secs"><option value="3">3 seconds per scene</option><option value="4" selected>4 seconds per scene</option><option value="5">5 seconds per scene</option></select>
+<button id="match">Match stock images</button>
+<button id="play" class="ghost">Preview video</button>
+<button id="make">Make &amp; download video</button>
+</div>
+<canvas id="cv" width="1280" height="720"></canvas>
+<div class="scenes" id="scenes"></div>
+</main>
+<script>
+const CATALOG=[{"src": "/library/img/001-01-ai-neural-network.jpg", "title": "ai neural network", "kw": "ai neural network"}, {"src": "/library/img/002-02-cyber-security-shield.jpg", "title": "cyber security shield", "kw": "cyber security shield"}, {"src": "/library/img/003-03-finance-growth-chart.jpg", "title": "finance growth chart", "kw": "finance growth chart"}, {"src": "/library/img/004-04-aurora-mountain-night.jpg", "title": "aurora mountain night", "kw": "aurora mountain night"}, {"src": "/library/img/005-05-golden-bokeh-luxury.jpg", "title": "golden bokeh luxury", "kw": "golden bokeh luxury"}, {"src": "/library/img/006-06-ocean-waves-bubbles.jpg", "title": "ocean waves bubbles", "kw": "ocean waves bubbles"}, {"src": "/library/img/007-07-neon-hexagon-tunnel.jpg", "title": "neon hexagon tunnel", "kw": "neon hexagon tunnel"}, {"src": "/library/img/008-08-solar-energy-panels.jpg", "title": "solar energy panels", "kw": "solar energy panels"}, {"src": "/library/img/009-09-spiral-galaxy-space.jpg", "title": "spiral galaxy space", "kw": "spiral galaxy space"}, {"src": "/library/img/010-10-digital-globe-network.jpg", "title": "digital globe network", "kw": "digital globe network"}, {"src": "/library/img/011-01-blank-presentation-chart-slide.jpg", "title": "blank presentation chart slide", "kw": "blank presentation chart slide"}, {"src": "/library/img/012-02-business-growth-chart-background.jpg", "title": "business growth chart background", "kw": "business growth chart background"}, {"src": "/library/img/013-03-donut-chart-infographic-template.jpg", "title": "donut chart infographic template", "kw": "donut chart infographic template"}, {"src": "/library/img/014-04-smartphone-mockup-blank-screen.jpg", "title": "smartphone mockup blank screen", "kw": "smartphone mockup blank screen"}, {"src": "/library/img/015-05-laptop-dashboard-mockup.jpg", "title": "laptop dashboard mockup", "kw": "laptop dashboard mockup"}, {"src": "/library/img/016-06-blank-billboard-mockup.jpg", "title": "blank billboard mockup", "kw": "blank billboard mockup"}, {"src": "/library/img/017-07-social-media-post-frame-template.jpg", "title": "social media post frame template", "kw": "social media post frame template"}, {"src": "/library/img/018-08-calendar-planner-template.jpg", "title": "calendar planner template", "kw": "calendar planner template"}, {"src": "/library/img/019-09-stock-candlestick-chart-background.jpg", "title": "stock candlestick chart background", "kw": "stock candlestick chart background"}, {"src": "/library/img/020-10-global-network-globe-background.jpg", "title": "global network globe background", "kw": "global network globe background"}, {"src": "/library/img/021-WP001-dark-programming-workspace.jpg", "title": "dark programming workspace", "kw": "dark programming workspace"}, {"src": "/library/img/022-WP002-ai-neural-network-brain.jpg", "title": "ai neural network brain", "kw": "ai neural network brain"}, {"src": "/library/img/023-WP003-cybersecurity-digital-shield.jpg", "title": "cybersecurity digital shield", "kw": "cybersecurity digital shield"}, {"src": "/library/img/024-WP004-neon-green-code-rain.jpg", "title": "neon green code rain", "kw": "neon green code rain"}, {"src": "/library/img/025-WP005-futuristic-holographic-processor.jpg", "title": "futuristic holographic processor", "kw": "futuristic holographic processor"}, {"src": "/library/img/026-WP006-data-science-analytics.jpg", "title": "data science analytics", "kw": "data science analytics"}, {"src": "/library/img/027-WP007-cloud-server-corridor.jpg", "title": "cloud server corridor", "kw": "cloud server corridor"}, {"src": "/library/img/028-WP008-web-development-ui-panels.jpg", "title": "web development ui panels", "kw": "web development ui panels"}, {"src": "/library/img/029-WP009-abstract-particle-wave.jpg", "title": "abstract particle wave", "kw": "abstract particle wave"}, {"src": "/library/img/030-WP010-minimalist-developer-workspace.jpg", "title": "minimalist developer workspace", "kw": "minimalist developer workspace"}];
+let scenes=[];
+const STOP=new Set('the a an and or of to in is are how we our you your with for on every day'.split(' '));
+function words(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w))}
+function match(){
+ const lines=document.getElementById('script').value.split(/\n|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+ const used=new Set();
+ scenes=lines.map(line=>{
+   const ws=words(line);let best=null,bs=-1;
+   CATALOG.forEach((c,i)=>{let sc=0;ws.forEach(w=>{if(c.kw.includes(w))sc+=3;if(w.startsWith('secur')&&c.kw.includes('security'))sc+=3;if(w==='ai'&&c.kw.includes('ai'))sc+=3});if(used.has(i))sc-=2;if(sc>bs){bs=sc;best=i}});
+   used.add(best);return{line,img:CATALOG[best]};
+ });
+ document.getElementById('scenes').innerHTML=scenes.map((s,i)=>`<div class="scene"><img src="${s.img.src}"><p><b>Scene ${i+1}.</b> ${s.line}</p><span>Matched: ${s.img.title}</span></div>`).join('');
+ draw(0,0);
+}
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');const cache={};
+function load(src){return new Promise(r=>{if(cache[src])return r(cache[src]);const im=new Image();im.onload=()=>{cache[src]=im;r(im)};im.src=src})}
+async function draw(i,t){
+ if(!scenes.length)return;const s=scenes[i];const im=await load(s.img.src);
+ const z=1+0.06*t;const w=cv.width*z,h=cv.height*z;
+ ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+ const sc=Math.max(w/im.naturalWidth,h/im.naturalHeight);
+ ctx.drawImage(im,(cv.width-im.naturalWidth*sc)/2,(cv.height-im.naturalHeight*sc)/2,im.naturalWidth*sc,im.naturalHeight*sc);
+ ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,cv.height-150,cv.width,150);
+ ctx.fillStyle='#fff';ctx.font='700 40px Arial';ctx.textAlign='center';
+ const wordsArr=s.line.split(' ');let line='',y=cv.height-95;
+ wordsArr.forEach(wd=>{if((line+' '+wd).length>52){ctx.fillText(line,cv.width/2,y);y+=48;line=wd}else line=line?line+' '+wd:wd});
+ ctx.fillText(line,cv.width/2,y);
+}
+async function play(record){
+ if(!scenes.length)match();
+ const secs=+document.getElementById('secs').value;let rec,chunks=[];
+ if(record){rec=new MediaRecorder(cv.captureStream(30),{mimeType:'video/webm'});rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{const a=document.createElement('a');a.download='durrani-script-video.webm';a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.click()};rec.start()}
+ for(let i=0;i<scenes.length;i++){const t0=performance.now();await new Promise(done=>{function fr(now){const t=(now-t0)/(secs*1000);if(t>=1){draw(i,1).then(done)}else{draw(i,t);requestAnimationFrame(fr)}}requestAnimationFrame(fr)})}
+ if(rec)rec.stop();
+}
+document.getElementById('match').onclick=match;
+document.getElementById('play').onclick=()=>play(false);
+document.getElementById('make').onclick=()=>play(true);
+match();
+</script></body></html>
