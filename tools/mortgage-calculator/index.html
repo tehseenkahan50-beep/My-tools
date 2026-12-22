@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculator — Monthly Payment, Taxes &amp; Amortization | FileFlip</title>
+<meta name="description" content="Free USA mortgage calculator: estimate your monthly payment with principal, interest, property taxes, home insurance, PMI and HOA fees, plus total interest, payoff date and a yearly amortization schedule.">
+<link rel="canonical" href="https://fileflip.lol/tools/mortgage-calculator/">
+<meta property="og:title" content="Mortgage Calculator — Monthly Payment, Taxes &amp; Amortization | FileFlip">
+<meta property="og:description" content="Estimate your USA monthly mortgage payment (PITI + PMI + HOA), total interest, payoff date and amortization schedule. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fileflip.lol/tools/mortgage-calculator/">
+<link rel="icon" type="image/png" href="/assets/durrani-favicon.png?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css">
+<style>
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.mc-grid{grid-template-columns:1fr}}
+.mc-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.mc-table th,.mc-table td{padding:8px 6px;text-align:right;border-bottom:1px solid rgba(128,128,128,.25)}
+.mc-table th:first-child,.mc-table td:first-child{text-align:left}
+.mc-wrap{overflow-x:auto}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Calculator","url":"https://fileflip.lol/tools/mortgage-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need a 20% down payment to buy a home in the USA?","acceptedAnswer":{"@type":"Answer","text":"No. Many conventional loans allow as little as 3% down, and FHA loans allow 3.5% down for qualified buyers. Putting 20% down mainly helps you avoid private mortgage insurance (PMI) and lowers your monthly payment and total interest."}},
+{"@type":"Question","name":"When does PMI end?","acceptedAnswer":{"@type":"Answer","text":"On most conventional loans you can ask your lender to remove PMI once your loan balance reaches 80% of the home's original value, and it must end automatically at 78% if payments are current. FHA mortgage insurance usually lasts longer, often for the life of the loan with a small down payment."}},
+{"@type":"Question","name":"What are mortgage points, and are they worth it?","acceptedAnswer":{"@type":"Answer","text":"One point costs 1% of the loan amount and typically lowers your interest rate by about 0.25%. Points can pay off if you keep the loan long enough for the monthly savings to exceed the upfront cost; divide the cost of the points by the monthly saving to find the break-even point in months."}},
+{"@type":"Question","name":"Is a 15-year or 30-year mortgage better?","acceptedAnswer":{"@type":"Answer","text":"A 15-year mortgage usually has a lower rate and far less total interest, but a much higher monthly payment. A 30-year mortgage keeps payments lower and more flexible; you can always pay extra toward principal. The better choice depends on your budget and how long you plan to stay."}},
+{"@type":"Question","name":"How much does an extra payment save?","acceptedAnswer":{"@type":"Answer","text":"Extra payments go straight to principal, which reduces the balance that interest is charged on. Even a small extra amount each month can shorten a 30-year loan by years and save tens of thousands of dollars in interest. Try the optional extra monthly payment field above to see the effect on your payoff date."}}
+]}</script></head><body><a class="skip-link" href="#main">Skip to content</a>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <span class="brand-text"><span style="color:#4285F4">D</span><span style="color:#EA4335">u</span><span style="color:#FBBC05">r</span><span style="color:#4285F4">r</span><span style="color:#34A853">a</span><span style="color:#EA4335">n</span><span style="color:#4285F4">i</span></span>
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main id="main">
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Mortgage Calculator</h1><p class="sub">Estimate your USA monthly home payment — principal, interest, taxes, insurance, PMI and HOA.</p>
+
+<section class="card">
+<div class="mc-grid">
+<div><label for="price">Home price ($)</label><input type="number" id="price" inputmode="decimal" min="0" step="1000" value="400000"></div>
+<div><label for="downMode">Down payment type</label><select id="downMode"><option value="pct" selected>Percent (%)</option><option value="usd">Dollars ($)</option></select></div>
+<div><label for="down" id="downLabel">Down payment (%)</label><input type="number" id="down" inputmode="decimal" min="0" step="0.5" value="20"></div>
+<div><label for="rate">Interest rate (% per year)</label><input type="number" id="rate" inputmode="decimal" min="0" step="0.125" value="6.5"></div>
+<div><label for="term">Loan term (years)</label><select id="term"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></div>
+<div><label for="tax">Property tax ($ per year)</label><input type="number" id="tax" inputmode="decimal" min="0" step="100" value="4400"></div>
+<div><label for="ins">Home insurance ($ per year)</label><input type="number" id="ins" inputmode="decimal" min="0" step="100" value="1800"></div>
+<div><label for="pmi">PMI ($ per month, optional)</label><input type="number" id="pmi" inputmode="decimal" min="0" step="10" value="0"></div>
+<div><label for="hoa">HOA dues ($ per month, optional)</label><input type="number" id="hoa" inputmode="decimal" min="0" step="10" value="0"></div>
+<div><label for="extra">Extra principal ($ per month, optional)</label><input type="number" id="extra" inputmode="decimal" min="0" step="50" value="0"></div>
+</div>
+<button id="go">Calculate</button>
+<div id="err" class="err" role="alert"></div>
+<div class="out" id="out" hidden></div>
+<div id="amort" hidden>
+<h2>Amortization summary (yearly)</h2>
+<div class="mc-wrap"><table class="mc-table"><thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr></thead><tbody id="amortBody"></tbody></table></div>
+<button id="toggleYears" type="button">Show all years</button>
+</div>
+</section>
+
+<section class="card"><h2>How to use this mortgage calculator</h2>
+<p>Enter the home price, then your down payment either as a percentage or a dollar amount. Add the interest rate your lender quoted and pick a loan term — 30 years is the most common in the United States, with 15 and 20 years also popular. For a realistic monthly payment, do not stop at principal and interest: add your estimated yearly property tax and home insurance, plus private mortgage insurance (PMI) if your down payment is under 20%, and any homeowners association (HOA) dues. Tap Calculate and you will see the monthly principal and interest, the full monthly payment, total interest over the life of the loan, the total cost, your payoff date, and a year-by-year amortization summary showing how much principal and interest you pay each year and what balance remains.</p>
+<h2>The mortgage formula</h2>
+<p>The monthly principal and interest payment uses the standard amortization formula: M = P × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), where P is the loan amount (home price minus down payment), r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the total number of monthly payments (years × 12). For example, a $400,000 home with 20% down means a $320,000 loan; at 6.5% over 30 years the principal and interest payment is $2,022.62 per month. Taxes and insurance are simply divided by 12 and added on top, along with PMI and HOA dues, to give the full monthly payment most homeowners actually see.</p>
+<h2>USA mortgage terms explained</h2>
+<p><strong>PITI</strong> stands for principal, interest, taxes and insurance — the four parts of a typical monthly mortgage payment. <strong>Escrow</strong> is an account your loan servicer uses to collect part of your property tax and insurance with each monthly payment, then pay those bills when they come due, so you are not hit with one large bill. <strong>PMI</strong> (private mortgage insurance) protects the lender, not you, and is usually required on conventional loans when the down payment is below 20%; it can normally be removed once you reach 20% equity. <strong>APR vs interest rate:</strong> the interest rate is the cost of borrowing the principal, while the APR (annual percentage rate) also folds in lender fees and points, so APR is the better number for comparing loan offers. Finally, remember this calculator is an estimate for planning: your lender's Loan Estimate is the official document, and taxes, insurance and HOA dues can change over time even when a fixed-rate loan's principal and interest never do.</p>
+<p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server. This is an estimate, not financial advice — confirm figures with your lender.</p></section>
+
+<section class="card"><h2>Frequently Asked Questions</h2>
+<h3>Do I need a 20% down payment to buy a home in the USA?</h3><p>No. Many conventional loans allow as little as 3% down, and FHA loans allow 3.5% down for qualified buyers. Putting 20% down mainly helps you avoid private mortgage insurance (PMI) and lowers your monthly payment and total interest.</p>
+<h3>When does PMI end?</h3><p>On most conventional loans you can ask your lender to remove PMI once your loan balance reaches 80% of the home's original value, and it must end automatically at 78% if payments are current. FHA mortgage insurance usually lasts longer, often for the life of the loan with a small down payment.</p>
+<h3>What are mortgage points, and are they worth it?</h3><p>One point costs 1% of the loan amount and typically lowers your interest rate by about 0.25%. Points can pay off if you keep the loan long enough for the monthly savings to exceed the upfront cost; divide the cost of the points by the monthly saving to find the break-even point in months.</p>
+<h3>Is a 15-year or 30-year mortgage better?</h3><p>A 15-year mortgage usually has a lower rate and far less total interest, but a much higher monthly payment. A 30-year mortgage keeps payments lower and more flexible; you can always pay extra toward principal. The better choice depends on your budget and how long you plan to stay.</p>
+<h3>How much does an extra payment save?</h3><p>Extra payments go straight to principal, which reduces the balance that interest is charged on. Even a small extra amount each month can shorten a 30-year loan by years and save tens of thousands of dollars in interest. Try the optional extra monthly payment field above to see the effect on your payoff date.</p>
+</section>
+
+<nav class="tools"><h2>More free tools</h2><a href="/tools/emi-calculator/">EMI / Loan Calculator</a><a href="/tools/loan-comparison/">Loan Comparison Calculator</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a><a href="/tools/currency-converter/">Currency Converter</a><a href="/tools/salary-calculator-pakistan/">Salary Calculator Pakistan</a></nav>
+
+<section class="card"><h2>From the maker</h2>
+<p>FileFlip is built by Tehseen Durrani. If this tool helped, you might also like his <a href="https://tehseen26.gumroad.com/l/tvmefr" rel="noopener">coloring book on Gumroad</a>.</p>
+<p>Planning your year? His <a href="https://tehseen26.gumroad.com/l/hjdkd" rel="noopener">Ramadan Planner 2027</a> is also on Gumroad.</p>
+</section>
+</main>
+
+<script>
+function calcMortgage(o){
+  var price=+o.price, rate=+o.rate, years=+o.years;
+  var down = o.downMode==='usd' ? +o.down : price*(+o.down)/100;
+  var tax=+o.tax||0, ins=+o.ins||0, pmi=+o.pmi||0, hoa=+o.hoa||0, extra=+o.extra||0;
+  if(!(price>0)) return {error:'Enter a home price above $0.'};
+  if(isNaN(down)||down<0) return {error:'Down payment cannot be negative.'};
+  if(down>=price) return {error:'Down payment must be less than the home price.'};
+  if(o.downMode!=='usd' && +o.down>100) return {error:'Down payment percent cannot be over 100%.'};
+  if(isNaN(rate)||rate<0||rate>30) return {error:'Enter an interest rate between 0% and 30%.'};
+  if(!(years>0)||years>50) return {error:'Enter a loan term between 1 and 50 years.'};
+  if(tax<0||ins<0||pmi<0||hoa<0||extra<0) return {error:'Tax, insurance, PMI, HOA and extra payment cannot be negative.'};
+  var loan=price-down, r=rate/100/12, n=Math.round(years*12);
+  var pi = r===0 ? loan/n : loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  var monthlyTax=tax/12, monthlyIns=ins/12;
+  var totalMonthly=pi+monthlyTax+monthlyIns+pmi+hoa;
+  var bal=loan, totalInterest=0, months=0, yearly=[], yP=0, yI=0;
+  while(bal>0.005 && months<n){
+    var interest=bal*r;
+    var principal=Math.min(bal, pi-interest+extra);
+    if(principal<=0) return {error:'Payment does not cover interest. Check the rate and term.'};
+    bal-=principal; totalInterest+=interest; months++; yP+=principal; yI+=interest;
+    if(months%12===0||bal<=0.005){ yearly.push({year:yearly.length+1,principal:yP,interest:yI,balance:Math.max(bal,0)}); yP=0; yI=0; }
+  }
+  var payoff=new Date(); payoff.setMonth(payoff.getMonth()+months);
+  return {loan:loan,down:down,downPct:down/price*100,pi:pi,monthlyTax:monthlyTax,monthlyIns:monthlyIns,
+    pmi:pmi,hoa:hoa,totalMonthly:totalMonthly,totalInterest:totalInterest,
+    totalCost:down+loan+totalInterest,
+    totalPaid:loan+totalInterest,months:months,payoff:payoff,yearly:yearly};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={calcMortgage:calcMortgage};}
+
+if(typeof document!=='undefined'){
+var fmt=function(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD'});};
+var lastYearly=[],showAll=false;
+function renderYears(){
+  var rows=lastYearly;
+  var show=showAll?rows:rows.filter(function(y,i){return i<5||i===rows.length-1;});
+  var html='',prev=-1;
+  show.forEach(function(y){
+    if(prev!==-1&&y.year>prev+1) html+='<tr><td colspan="4" style="text-align:center">…</td></tr>';
+    html+='<tr><td>'+y.year+'</td><td>'+fmt(y.principal)+'</td><td>'+fmt(y.interest)+'</td><td>'+fmt(y.balance)+'</td></tr>';
+    prev=y.year;
+  });
+  document.getElementById('amortBody').innerHTML=html;
+  document.getElementById('toggleYears').textContent=showAll?'Show fewer years':'Show all years';
+}
+document.getElementById('downMode').onchange=function(){
+  document.getElementById('downLabel').textContent=this.value==='usd'?'Down payment ($)':'Down payment (%)';
+};
+document.getElementById('toggleYears').onclick=function(){showAll=!showAll;renderYears();};
+document.getElementById('go').onclick=function(){
+  var v=function(id){return document.getElementById(id).value;};
+  var r=calcMortgage({price:v('price'),down:v('down'),downMode:v('downMode'),rate:v('rate'),years:v('term'),
+    tax:v('tax'),ins:v('ins'),pmi:v('pmi'),hoa:v('hoa'),extra:v('extra')});
+  var err=document.getElementById('err'),out=document.getElementById('out');
+  if(r.error){err.textContent=r.error;out.hidden=true;document.getElementById('amort').hidden=true;return;}
+  err.textContent='';
+  var payoffStr=r.payoff.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  out.innerHTML='<span class="big">'+fmt(r.totalMonthly)+' / month</span>'
+    +'<p>Principal &amp; interest: <strong>'+fmt(r.pi)+'</strong><br>'
+    +'Property tax: '+fmt(r.monthlyTax)+' · Home insurance: '+fmt(r.monthlyIns)
+    +(r.pmi?' · PMI: '+fmt(r.pmi):'')+(r.hoa?' · HOA: '+fmt(r.hoa):'')+'<br>'
+    +'Loan amount: '+fmt(r.loan)+' (down payment '+fmt(r.down)+', '+r.downPct.toFixed(1)+'%)<br>'
+    +'Total interest: '+fmt(r.totalInterest)+'<br>'
+    +'Total cost of loan (principal + interest): '+fmt(r.totalPaid)+'<br>'
+    +'Payoff date: '+payoffStr+' ('+r.months+' monthly payments)</p>';
+  out.hidden=false;
+  lastYearly=r.yearly;showAll=false;renderYears();
+  document.getElementById('amort').hidden=false;
+};
+document.getElementById('go').click();
+}
+</script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>81 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
+</body></html>
