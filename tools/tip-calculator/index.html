@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip Calculator — Split the Bill &amp; Tip % | FileFlip</title>
+<meta name="description" content="Free tip calculator: work out the tip, total bill and each person’s share when splitting between friends. Quick 10-25% buttons, works on phone.">
+<link rel="canonical" href="https://fileflip.lol/tools/tip-calculator/">
+<meta property="og:title" content="Tip Calculator — Split the Bill &amp; Tip % | FileFlip">
+<meta property="og:description" content="Calculate the tip, total and per-person share in seconds. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fileflip.lol/tools/tip-calculator/">
+<link rel="icon" type="image/png" href="/assets/durrani-favicon.png?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css">
+<style>
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.mc-grid{grid-template-columns:1fr}}
+.mc-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.mc-table th,.mc-table td{padding:8px 6px;text-align:right;border-bottom:1px solid rgba(128,128,128,.25)}
+.mc-table th:first-child,.mc-table td:first-child{text-align:left}
+.mc-wrap{overflow-x:auto}
+.tip-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tip-btns button{padding:8px 14px;border-radius:999px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tip Calculator", "url": "https://fileflip.lol/tools/tip-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good tip percentage in the USA?", "acceptedAnswer": {"@type": "Answer", "text": "For sit-down restaurant service, 15% to 20% of the pre-tax bill is standard, and 20% is common for good service. Exceptional service may get 25% or more."}}, {"@type": "Question", "name": "Should I tip on the amount before or after tax?", "acceptedAnswer": {"@type": "Answer", "text": "Most people tip on the pre-tax subtotal. Tipping after tax is also acceptable and simply gives a slightly larger tip; this calculator tips on the bill amount you enter and adds sales tax separately."}}, {"@type": "Question", "name": "How do I split a bill with tip between friends?", "acceptedAnswer": {"@type": "Answer", "text": "Add the tip to the bill, then divide the total by the number of people. Enter the number of people above and the calculator shows each person's share including their part of the tip."}}, {"@type": "Question", "name": "What if the restaurant already added gratuity?", "acceptedAnswer": {"@type": "Answer", "text": "Many restaurants add an automatic gratuity, often 18%, for large groups. Check the bill before tipping extra so you do not tip twice; you can still add a little more for great service."}}, {"@type": "Question", "name": "How much do I tip for delivery or takeout?", "acceptedAnswer": {"@type": "Answer", "text": "Delivery usually gets 15% to 20% or a minimum of a few dollars. Takeout tipping is optional and typically 0% to 10%."}}]}</script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <span class="brand-text"><span style="color:#4285F4">D</span><span style="color:#EA4335">u</span><span style="color:#FBBC05">r</span><span style="color:#4285F4">r</span><span style="color:#34A853">a</span><span style="color:#EA4335">n</span><span style="color:#4285F4">i</span></span>
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main id="main">
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Tip Calculator</h1><p class="sub">Work out the tip, the total bill, and what each person pays when splitting.</p>
+
+<section class="card">
+<div class="mc-grid">
+<div><label for="bill">Bill amount ($)</label><input type="number" id="bill" inputmode="decimal" min="0" step="0.01" value="50"></div>
+<div><label for="tipPct">Tip (%)</label><input type="number" id="tipPct" inputmode="decimal" min="0" max="100" step="1" value="18"></div>
+<div><label for="people">Split between (people)</label><input type="number" id="people" inputmode="numeric" min="1" max="100" step="1" value="2"></div>
+<div><label for="taxPct">Sales tax on bill (%) optional</label><input type="number" id="taxPct" inputmode="decimal" min="0" max="30" step="0.1" value="0"></div>
+</div>
+<div class="tip-btns" aria-label="Quick tip percentages">
+<button type="button" data-tip="10">10%</button><button type="button" data-tip="15">15%</button><button type="button" data-tip="18">18%</button><button type="button" data-tip="20">20%</button><button type="button" data-tip="25">25%</button>
+</div>
+<p><button id="go" type="button">Calculate tip</button></p>
+<p id="err" role="alert"></p>
+<div id="out" hidden></div>
+</section>
+
+<section class="card"><h2>How to use this tip calculator</h2>
+<p>Type the bill amount, pick a tip percentage (or tap a quick button), and enter how many people are splitting. Add sales tax if your bill does not already include it. The calculator shows the tip amount, the total to pay, and exactly what each person owes, so nobody has to do maths at the table.</p>
+<h2>How much should you tip in the USA?</h2>
+<p>At sit-down restaurants in the United States, 15% to 20% of the pre-tax bill is standard, with 20% common for good service. For takeout, 0% to 10% is typical. Delivery drivers usually get 15% to 20% or at least a few dollars, bartenders about $1 to $2 per drink, and taxi or rideshare drivers 10% to 20%. Always check the bill first: some restaurants add an automatic gratuity for large groups, and tipping on top of that means paying twice.</p>
+<p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+
+<section class="card"><h2>Frequently Asked Questions</h2>
+<h3>What is a good tip percentage in the USA?</h3><p>For sit-down restaurant service, 15% to 20% of the pre-tax bill is standard, and 20% is common for good service. Exceptional service may get 25% or more.</p>
+<h3>Should I tip on the amount before or after tax?</h3><p>Most people tip on the pre-tax subtotal. Tipping after tax is also acceptable and simply gives a slightly larger tip; this calculator tips on the bill amount you enter and adds sales tax separately.</p>
+<h3>How do I split a bill with tip between friends?</h3><p>Add the tip to the bill, then divide the total by the number of people. Enter the number of people above and the calculator shows each person's share including their part of the tip.</p>
+<h3>What if the restaurant already added gratuity?</h3><p>Many restaurants add an automatic gratuity, often 18%, for large groups. Check the bill before tipping extra so you do not tip twice; you can still add a little more for great service.</p>
+<h3>How much do I tip for delivery or takeout?</h3><p>Delivery usually gets 15% to 20% or a minimum of a few dollars. Takeout tipping is optional and typically 0% to 10%.</p>
+</section>
+
+<nav class="tools"><h2>More free tools</h2><a href="/tools/paycheck-calculator/">Paycheck Calculator USA</a><a href="/tools/compound-interest-calculator/">Compound Interest Calculator</a><a href="/tools/mortgage-calculator/">Mortgage Calculator USA</a><a href="/tools/discount-calculator/">Discount Calculator</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/currency-converter/">Currency Converter</a></nav>
+
+<section class="card"><h2>From the maker</h2>
+<p>FileFlip is built by Tehseen Durrani. If this tool helped, you might also like his <a href="https://tehseen26.gumroad.com/l/tvmefr" rel="noopener">coloring book on Gumroad</a>.</p>
+<p>Planning your year? His <a href="https://tehseen26.gumroad.com/l/hjdkd" rel="noopener">Ramadan Planner 2027</a> is also on Gumroad.</p>
+</section>
+</main>
+
+<script>
+function calcTip(o){
+  var bill=+o.bill,pct=+o.pct,people=Math.round(+o.people),tax=+o.tax||0;
+  if(!(bill>0)) return {error:'Enter a bill amount above $0.'};
+  if(isNaN(pct)||pct<0||pct>100) return {error:'Enter a tip between 0% and 100%.'};
+  if(!(people>=1)||people>100) return {error:'Enter between 1 and 100 people.'};
+  if(tax<0||tax>30) return {error:'Enter sales tax between 0% and 30%.'};
+  var tip=bill*pct/100, taxAmt=bill*tax/100, total=bill+tip+taxAmt;
+  return {tip:tip,taxAmt:taxAmt,total:total,perPerson:total/people,tipPerPerson:tip/people};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={calcTip:calcTip};}
+if(typeof document!=='undefined'){
+var fmt=function(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+function run(){
+  var v=function(id){return document.getElementById(id).value;};
+  var r=calcTip({bill:v('bill'),pct:v('tipPct'),people:v('people'),tax:v('taxPct')});
+  var err=document.getElementById('err'),out=document.getElementById('out');
+  if(r.error){err.textContent=r.error;out.hidden=true;return;}
+  err.textContent='';
+  out.innerHTML='<span class="big">'+fmt(r.perPerson)+' per person</span>'
+    +'<p>Tip: <strong>'+fmt(r.tip)+'</strong>'+(r.taxAmt?' · Sales tax: '+fmt(r.taxAmt):'')+'<br>'
+    +'Total to pay: <strong>'+fmt(r.total)+'</strong><br>'
+    +'Tip per person: '+fmt(r.tipPerPerson)+'</p>';
+  out.hidden=false;
+}
+document.getElementById('go').onclick=run;
+var btns=document.querySelectorAll('[data-tip]');
+for(var i=0;i<btns.length;i++){btns[i].onclick=function(){document.getElementById('tipPct').value=this.getAttribute('data-tip');run();};}
+run();
+}
+</script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>84 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
+</body></html>

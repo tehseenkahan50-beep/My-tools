@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator — Growth Chart &amp; Table | FileFlip</title>
+<meta name="description" content="Free compound interest calculator with monthly contributions, growth chart and year-by-year table. See how savings and investments grow over time.">
+<link rel="canonical" href="https://fileflip.lol/tools/compound-interest-calculator/">
+<meta property="og:title" content="Compound Interest Calculator — Growth Chart &amp; Table | FileFlip">
+<meta property="og:description" content="See how your money grows with compound interest and monthly contributions. Free chart and table, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fileflip.lol/tools/compound-interest-calculator/">
+<link rel="icon" type="image/png" href="/assets/durrani-favicon.png?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css">
+<style>
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.mc-grid{grid-template-columns:1fr}}
+.mc-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.mc-table th,.mc-table td{padding:8px 6px;text-align:right;border-bottom:1px solid rgba(128,128,128,.25)}
+.mc-table th:first-child,.mc-table td:first-child{text-align:left}
+.mc-wrap{overflow-x:auto}
+.tip-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tip-btns button{padding:8px 14px;border-radius:999px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compound Interest Calculator", "url": "https://fileflip.lol/tools/compound-interest-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is compound interest?", "acceptedAnswer": {"@type": "Answer", "text": "Compound interest is interest earned on both your original money and the interest already added. Because each period's interest joins the balance, growth accelerates the longer you leave the money invested."}}, {"@type": "Question", "name": "How much will $10,000 grow in 20 years?", "acceptedAnswer": {"@type": "Answer", "text": "At a steady 7% yearly return compounded monthly, $10,000 becomes about $40,387 in 20 years without any extra contributions. Real investment returns vary, so treat this as an illustration, not a promise."}}, {"@type": "Question", "name": "Is monthly compounding better than yearly?", "acceptedAnswer": {"@type": "Answer", "text": "Slightly. The more often interest compounds, the sooner it starts earning its own interest. The difference between yearly and monthly compounding is small at low rates but grows with the rate and the time period."}}, {"@type": "Question", "name": "What return rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "For a savings account, use its APY. For long-term stock market investing, many people model 6% to 8% a year before inflation, but returns are never guaranteed and some years will be negative."}}, {"@type": "Question", "name": "Does starting early really matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Because compounding is exponential, money invested in your twenties has decades more growth than the same amount invested in your forties. Try the same monthly amount with 10 extra years above to see the gap."}}]}</script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <span class="brand-text"><span style="color:#4285F4">D</span><span style="color:#EA4335">u</span><span style="color:#FBBC05">r</span><span style="color:#4285F4">r</span><span style="color:#34A853">a</span><span style="color:#EA4335">n</span><span style="color:#4285F4">i</span></span>
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main id="main">
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Compound Interest Calculator</h1><p class="sub">See how your savings grow with compound interest and monthly contributions.</p>
+
+<section class="card">
+<div class="mc-grid">
+<div><label for="principal">Starting amount ($)</label><input type="number" id="principal" inputmode="decimal" min="0" step="100" value="10000"></div>
+<div><label for="monthly">Monthly contribution ($)</label><input type="number" id="monthly" inputmode="decimal" min="0" step="50" value="200"></div>
+<div><label for="rate">Annual return / interest rate (%)</label><input type="number" id="rate" inputmode="decimal" min="0" max="50" step="0.1" value="7"></div>
+<div><label for="years">Years</label><input type="number" id="years" inputmode="numeric" min="1" max="60" step="1" value="20"></div>
+<div><label for="compound">Compounding</label><select id="compound"><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="1">Yearly</option><option value="365">Daily</option></select></div>
+</div>
+<p><button id="go" type="button">Calculate growth</button></p>
+<p id="err" role="alert"></p>
+<div id="out" hidden></div>
+<div id="chartWrap" hidden><h3>Balance growth by year</h3><div id="chart"></div></div>
+<div id="tableWrap" hidden><h3>Year-by-year breakdown</h3><div class="mc-wrap"><table class="mc-table"><thead><tr><th>Year</th><th>Contributions</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody id="yearBody"></tbody></table></div></div>
+<p class="muted"><strong>Estimate only:</strong> investment returns are never guaranteed and will vary year to year. This calculator assumes a steady rate to show how compounding works; it is not financial advice.</p>
+</section>
+
+<section class="card"><h2>How to use this compound interest calculator</h2>
+<p>Enter your starting amount, how much you add every month, the yearly return you expect, and how many years you will keep saving or investing. Pick how often interest compounds — monthly is most common for savings accounts. Tap Calculate to see your final balance, how much you put in yourself, how much interest did the work, plus a chart and a year-by-year table.</p>
+<h2>Why compound interest grows so fast</h2>
+<p>With simple interest you only earn on your original money. With compound interest you also earn interest on past interest, so growth speeds up over time. For example, $10,000 growing at 7% a year becomes about $19,672 in 10 years and about $38,697 in 20 years even without adding anything. Adding a monthly contribution makes the curve steeper still, which is why starting early usually beats saving more later: time is the strongest ingredient.</p>
+<p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+
+<section class="card"><h2>Frequently Asked Questions</h2>
+<h3>What is compound interest?</h3><p>Compound interest is interest earned on both your original money and the interest already added. Because each period's interest joins the balance, growth accelerates the longer you leave the money invested.</p>
+<h3>How much will $10,000 grow in 20 years?</h3><p>At a steady 7% yearly return compounded monthly, $10,000 becomes about $40,387 in 20 years without any extra contributions. Real investment returns vary, so treat this as an illustration, not a promise.</p>
+<h3>Is monthly compounding better than yearly?</h3><p>Slightly. The more often interest compounds, the sooner it starts earning its own interest. The difference between yearly and monthly compounding is small at low rates but grows with the rate and the time period.</p>
+<h3>What return rate should I enter?</h3><p>For a savings account, use its APY. For long-term stock market investing, many people model 6% to 8% a year before inflation, but returns are never guaranteed and some years will be negative.</p>
+<h3>Does starting early really matter?</h3><p>Yes. Because compounding is exponential, money invested in your twenties has decades more growth than the same amount invested in your forties. Try the same monthly amount with 10 extra years above to see the gap.</p>
+</section>
+
+<nav class="tools"><h2>More free tools</h2><a href="/tools/paycheck-calculator/">Paycheck Calculator USA</a><a href="/tools/mortgage-calculator/">Mortgage Calculator USA</a><a href="/tools/tip-calculator/">Tip Calculator</a><a href="/tools/emi-calculator/">EMI / Loan Calculator</a><a href="/tools/loan-comparison/">Loan Comparison Calculator</a><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a></nav>
+
+<section class="card"><h2>From the maker</h2>
+<p>FileFlip is built by Tehseen Durrani. If this tool helped, you might also like his <a href="https://tehseen26.gumroad.com/l/tvmefr" rel="noopener">coloring book on Gumroad</a>.</p>
+<p>Planning your year? His <a href="https://tehseen26.gumroad.com/l/hjdkd" rel="noopener">Ramadan Planner 2027</a> is also on Gumroad.</p>
+</section>
+</main>
+
+<script>
+function calcCompound(o){
+  var P=+o.principal, m=+o.monthly||0, rate=+o.rate, years=Math.round(+o.years), n=+o.compound||12;
+  if(isNaN(P)||P<0) return {error:'Starting amount cannot be negative.'};
+  if(m<0) return {error:'Monthly contribution cannot be negative.'};
+  if(P===0&&m===0) return {error:'Enter a starting amount or a monthly contribution.'};
+  if(isNaN(rate)||rate<0||rate>50) return {error:'Enter a rate between 0% and 50%.'};
+  if(!(years>=1)||years>60) return {error:'Enter between 1 and 60 years.'};
+  var r=rate/100, bal=P, contributed=P, yearly=[];
+  for(var y=1;y<=years;y++){
+    for(var mo=0;mo<12;mo++){
+      bal+=m; contributed+=m;
+      bal*=Math.pow(1+r/n,n/12);
+    }
+    yearly.push({year:y,contributed:contributed,interest:bal-contributed,balance:bal});
+  }
+  return {final:bal,contributed:contributed,interest:bal-contributed,yearly:yearly};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={calcCompound:calcCompound};}
+if(typeof document!=='undefined'){
+var fmt=function(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+document.getElementById('go').onclick=function(){
+  var v=function(id){return document.getElementById(id).value;};
+  var r=calcCompound({principal:v('principal'),monthly:v('monthly'),rate:v('rate'),years:v('years'),compound:v('compound')});
+  var err=document.getElementById('err'),out=document.getElementById('out');
+  if(r.error){err.textContent=r.error;out.hidden=true;document.getElementById('chartWrap').hidden=true;document.getElementById('tableWrap').hidden=true;return;}
+  err.textContent='';
+  out.innerHTML='<span class="big">'+fmt(r.final)+' final balance</span>'
+    +'<p>You put in: <strong>'+fmt(r.contributed)+'</strong><br>'
+    +'Interest earned: <strong>'+fmt(r.interest)+'</strong></p>';
+  out.hidden=false;
+  var max=r.yearly[r.yearly.length-1].balance||1, bars='';
+  r.yearly.forEach(function(y){
+    var h=Math.max(2,Math.round(y.balance/max*120));
+    bars+='<div title="Year '+y.year+': '+fmt(y.balance)+'" style="flex:1;background:#4285F4;height:'+h+'px;min-width:3px;border-radius:2px 2px 0 0"></div>';
+  });
+  document.getElementById('chart').innerHTML='<div style="display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:2px solid rgba(128,128,128,.4)">'+bars+'</div>';
+  document.getElementById('chartWrap').hidden=false;
+  var rows='';
+  r.yearly.forEach(function(y){rows+='<tr><td>'+y.year+'</td><td>'+fmt(y.contributed)+'</td><td>'+fmt(y.interest)+'</td><td>'+fmt(y.balance)+'</td></tr>';});
+  document.getElementById('yearBody').innerHTML=rows;
+  document.getElementById('tableWrap').hidden=false;
+};
+document.getElementById('go').click();
+}
+</script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>84 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
+</body></html>
