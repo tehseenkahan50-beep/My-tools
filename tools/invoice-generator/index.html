@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Invoice Generator — Free Online Tool | FileFlip</title>
-<meta name="description" content="Create a professional invoice in PKR or USD and download it as PDF free. No signup.">
+<title>Free Invoice Generator — USD, Download PDF | FileFlip</title>
+<meta name="description" content="Create a professional invoice in USD or PKR and download it as PDF free. No signup.">
 <link rel="canonical" href="https://fileflip.lol/tools/invoice-generator/">
-<meta property="og:title" content="Invoice Generator — Free Online Tool"><meta property="og:description" content="Create a professional invoice in PKR or USD and download it as PDF free. No signup."><meta property="og:type" content="website">
+<meta property="og:title" content="Invoice Generator — Free Online Tool"><meta property="og:description" content="Create a professional invoice in USD or PKR and download it as PDF free. No signup."><meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="/assets/durrani-favicon.png?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2"><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
 <link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css"></head><body><a class="skip-link" href="#main">Skip to content</a>
 <div class="nav-float">
@@ -38,7 +38,7 @@
 <div><label for="to">Client name</label><input id="to" placeholder="Client name"></div></div>
 <div class="row"><div><label for="invno">Invoice no.</label><input id="invno" value="INV-001"></div>
 <div><label for="date">Date</label><input type="date" id="date"></div>
-<div><label for="cur">Currency</label><select id="cur"><option value="PKR">PKR (Rs)</option><option value="USD">USD ($)</option></select></div></div>
+<div><label for="cur">Currency</label><select id="cur"><option value="USD" selected>USD ($)</option><option value="PKR">PKR (Rs)</option></select></div></div>
 <div id="items"></div>
 <button id="add" class="secondary">+ Add item</button>
 <div class="row"><div><label for="tax">Tax %</label><input type="number" id="tax" value="0" inputmode="decimal"></div>
@@ -106,6 +106,7 @@ document.getElementById('pdf').onclick=async function(){
     <div class="footer-col"><h4>Resources</h4><ul>
       <li><a href="/tools/">Free Tools</a></li>
       <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/accessibility/">Accessibility</a></li>
       <li><a href="/terms/">Terms of Use</a></li>
     </ul></div>
     <div class="footer-col"><h4>Follow</h4><ul>
@@ -120,4 +121,4 @@ document.getElementById('pdf').onclick=async function(){
   </div></div>
 </footer>
 <script src="/assets/durrani-shell.js"></script>
-</body></html>
+<script src="/assets/cookie-consent.js" defer></script></body></html>

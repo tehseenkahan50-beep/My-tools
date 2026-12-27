@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMI Calculator — Body Mass Index for Adults (US &amp; Metric) | FileFlip</title>
+<title>BMI Calculator — Feet, Inches &amp; Pounds (Metric Too) | FileFlip</title>
 <meta name="description" content="Calculate your Body Mass Index free using feet/inches or metric units. See your BMI category and healthy weight range instantly. No sign-up.">
 <link rel="canonical" href="https://fileflip.lol/tools/bmi-calculator/">
 <meta property="og:title" content="BMI Calculator — Body Mass Index for Adults (US &amp; Metric) | FileFlip"><meta property="og:description" content="Calculate your Body Mass Index free using feet/inches or metric units. See your BMI category and healthy weight range instantly. No sign-up."><meta property="og:type" content="website">
@@ -34,19 +34,24 @@
 <p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
 <h1>BMI Calculator</h1><p class="sub">A quick health indicator — not a medical diagnosis.</p>
 <section class="card">
-<div class="row"><div><label for="w">Weight (kg)</label><input type="number" id="w" inputmode="decimal" placeholder="e.g. 70"></div>
-<div><label for="h">Height (cm)</label><input type="number" id="h" inputmode="decimal" placeholder="e.g. 170"></div></div>
-<p class="muted">Feet/inches? 5 ft 7 in ≈ 170 cm. Pounds? 154 lb ≈ 70 kg.</p>
+<div><label for="units">Units</label><select id="units"><option value="us" selected>US (feet, inches, pounds)</option><option value="metric">Metric (cm, kg)</option></select></div>
+<div class="row"><div><label for="w" id="wlabel">Weight (lb)</label><input type="number" id="w" inputmode="decimal" placeholder="e.g. 154"></div>
+<div><label for="h" id="hlabel">Height (feet)</label><input type="number" id="h" inputmode="decimal" placeholder="e.g. 5"></div>
+<div id="hinwrap"><label for="hin">Height (inches)</label><input type="number" id="hin" inputmode="decimal" placeholder="e.g. 7"></div></div>
+<p class="muted">US units are the default. Switch to metric for kg and cm.</p>
 <button id="go">Calculate BMI</button><div id="err" class="err" role="alert"></div><div class="out" id="out" hidden></div></section>
-<section class="card"><h2>How to use</h2><ol><li>Enter weight in kg and height in cm.</li><li>Tap Calculate.</li></ol><p>Example: 70 kg at 170 cm = BMI 24.2, healthy weight.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
+<section class="card"><h2>How to use</h2><ol><li>Enter weight in pounds and height in feet and inches (or switch to metric).</li><li>Tap Calculate.</li></ol><p>Example: 154 lb at 5 ft 7 in = BMI 24.1, healthy weight.</p><p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type or upload is sent to a server.</p></section>
 <section class="card"><h2>Frequently asked questions</h2><details><summary>Is BMI exact?</summary><p>No. Muscle, age and body shape matter. Use it as a rough guide and talk to a doctor for real advice.</p></details></section>
 <nav class="tools"><h2>More free tools</h2><a href="/tools/cgpa-calculator/">CGPA Calculator</a><a href="/tools/cnic-age-checker/">CNIC Age Checker</a><a href="/tools/date-calculator/">Date Calculator</a><a href="/tools/gpa-calculator/">GPA Calculator</a><a href="/tools/time-calculator/">Time Calculator</a><a href="/tools/unit-converter/">Unit Converter</a><a href="/tools/age-calculator/">Age Calculator</a><a href="/tools/currency-converter/">Currency Converter</a><a href="/tools/discount-calculator/">Discount Calculator</a></nav>
 
 <section class="card"><h2>Frequently Asked Questions</h2><h3>What is a healthy BMI?</h3><p>For adults, a BMI between 18.5 and 24.9 is generally considered healthy.</p><h3>How is BMI calculated?</h3><p>BMI is your weight divided by your height squared. In US units: 703 x weight in pounds divided by height in inches squared.</p><h3>Is BMI accurate for athletes?</h3><p>BMI can overestimate body fat in muscular people. It is a screening tool, not a diagnosis.</p></section>
 </main>
 <script src="/tools/assets/logic3.js"></script><script src="/tools/assets/tools.js"></script>
-<script>document.getElementById('go').onclick=function(){
- var r=ffBMI(document.getElementById('w').value,document.getElementById('h').value);
+<script>document.getElementById('units').onchange=function(){var us=this.value==='us';document.getElementById('wlabel').textContent=us?'Weight (lb)':'Weight (kg)';document.getElementById('hlabel').textContent=us?'Height (feet)':'Height (cm)';document.getElementById('hinwrap').style.display=us?'':'none';};
+document.getElementById('go').onclick=function(){
+ var w=parseFloat(document.getElementById('w').value),h=parseFloat(document.getElementById('h').value);
+ if(document.getElementById('units').value==='us'){var hin=parseFloat(document.getElementById('hin').value)||0;w=w*0.45359237;h=(h*12+hin)*2.54;}
+ var r=ffBMI(w,h);
  var err=document.getElementById('err'),out=document.getElementById('out');
  if(r.error){err.textContent=r.error;out.hidden=true;return;}
  err.textContent='';out.innerHTML='<span class="big">BMI '+r.bmi+' — '+ffEsc(r.category)+'</span><br>Healthy weight for your height: '+ffEsc(r.healthyRange);
@@ -66,6 +71,7 @@
     <div class="footer-col"><h4>Resources</h4><ul>
       <li><a href="/tools/">Free Tools</a></li>
       <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/accessibility/">Accessibility</a></li>
       <li><a href="/terms/">Terms of Use</a></li>
     </ul></div>
     <div class="footer-col"><h4>Follow</h4><ul>
@@ -80,4 +86,4 @@
   </div></div>
 </footer>
 <script src="/assets/durrani-shell.js"></script>
-</body></html>
+<script src="/assets/cookie-consent.js" defer></script></body></html>
