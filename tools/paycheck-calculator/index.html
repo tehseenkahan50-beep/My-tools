@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycheck Calculator — Take-Home Pay After Tax (USA) | FileFlip</title>
+<meta name="description" content="Free USA paycheck calculator: estimate take-home pay after federal tax, FICA and state tax for weekly, biweekly, semi-monthly or monthly pay. No sign-up.">
+<link rel="canonical" href="https://fileflip.lol/tools/paycheck-calculator/">
+<meta property="og:title" content="Paycheck Calculator — Take-Home Pay After Tax (USA) | FileFlip">
+<meta property="og:description" content="Estimate your USA take-home pay per paycheck after federal, FICA and state taxes. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fileflip.lol/tools/paycheck-calculator/">
+<link rel="icon" type="image/png" href="/assets/durrani-favicon.png?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/tools/assets/tools.css"><link rel="stylesheet" href="/assets/durrani-shell.css">
+<style>
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.mc-grid{grid-template-columns:1fr}}
+.mc-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.mc-table th,.mc-table td{padding:8px 6px;text-align:right;border-bottom:1px solid rgba(128,128,128,.25)}
+.mc-table th:first-child,.mc-table td:first-child{text-align:left}
+.mc-wrap{overflow-x:auto}
+.tip-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tip-btns button{padding:8px 14px;border-radius:999px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paycheck Calculator", "url": "https://fileflip.lol/tools/paycheck-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is this paycheck calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It is an estimate using 2025 federal brackets, the standard deduction and FICA rates. Your actual paycheck depends on your W-4 settings, state and local taxes, benefits, garnishments and your employer's payroll system, so expect a difference."}}, {"@type": "Question", "name": "What is FICA tax?", "acceptedAnswer": {"@type": "Answer", "text": "FICA is the payroll tax that funds Social Security and Medicare. Employees pay 7.65% of wages: 6.2% for Social Security up to a yearly wage cap ($176,100 in 2025) and 1.45% for Medicare with no cap, plus an extra 0.9% Medicare tax on wages above $200,000."}}, {"@type": "Question", "name": "Which states have no state income tax?", "acceptedAnswer": {"@type": "Answer", "text": "States such as Texas, Florida, Washington, Nevada, Wyoming, South Dakota, Alaska, Tennessee and New Hampshire do not tax wage income. If you live in one, set the state tax rate to 0%."}}, {"@type": "Question", "name": "Does a 401(k) reduce my taxes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Traditional 401(k) contributions are taken out before federal and usually state income tax, so they lower your taxable income, although FICA tax still applies. Enter your yearly contribution in the pre-tax deductions field to see the effect."}}, {"@type": "Question", "name": "Biweekly vs semi-monthly: what is the difference?", "acceptedAnswer": {"@type": "Answer", "text": "Biweekly pay arrives every two weeks, giving 26 paychecks a year (two months have three paychecks). Semi-monthly pay arrives twice a month, usually on fixed dates, giving 24 slightly larger paychecks. The yearly total is the same."}}]}</script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="nav-float">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="DURRANI — home">
+      <span class="brand-text"><span style="color:#4285F4">D</span><span style="color:#EA4335">u</span><span style="color:#FBBC05">r</span><span style="color:#4285F4">r</span><span style="color:#34A853">a</span><span style="color:#EA4335">n</span><span style="color:#4285F4">i</span></span>
+      <span class="brand-micro">Made by<br>Tehseen</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode">☀️</button>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+    <a href="/learn/">Learn</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</div>
+<main id="main">
+<p><a href="/">← FileFlip home</a> · <a href="/tools/">All tools</a></p>
+<h1>Paycheck Calculator</h1><p class="sub">Estimate your USA take-home pay after federal tax, Social Security, Medicare and state tax.</p>
+
+<section class="card">
+<div class="mc-grid">
+<div><label for="salary">Annual salary ($)</label><input type="number" id="salary" inputmode="decimal" min="0" step="1000" value="60000"></div>
+<div><label for="freq">Pay frequency</label><select id="freq"><option value="52">Weekly (52 paychecks)</option><option value="26" selected>Biweekly (26 paychecks)</option><option value="24">Semi-monthly (24 paychecks)</option><option value="12">Monthly (12 paychecks)</option></select></div>
+<div><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="married">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+<div><label for="state">State tax rate (% estimate)</label><input type="number" id="state" inputmode="decimal" min="0" max="15" step="0.1" value="5"></div>
+<div><label for="pre401">401(k) / pre-tax deductions ($ per year)</label><input type="number" id="pre401" inputmode="decimal" min="0" step="500" value="0"></div>
+<div><label for="other">Other deductions ($ per paycheck)</label><input type="number" id="other" inputmode="decimal" min="0" step="10" value="0"></div>
+</div>
+<p><button id="go" type="button">Calculate take-home pay</button></p>
+<p id="err" role="alert"></p>
+<div id="out" hidden></div>
+<p class="muted"><strong>Estimate only:</strong> this paycheck calculator uses 2025 federal tax brackets, the standard deduction and FICA rates to estimate your take-home pay. Your real paycheck depends on your W-4, state and local taxes, benefits and employer payroll rules, so it will differ. This is not tax advice.</p>
+</section>
+
+<section class="card"><h2>How to use this paycheck calculator</h2>
+<p>Enter your gross annual salary, how often you are paid, and your filing status. Add an estimated state tax rate — some states like Texas and Florida have no state income tax (enter 0), while others charge roughly 3% to 10%. If you contribute to a 401(k) or similar pre-tax plan, enter that yearly amount; it lowers your taxable income. Then tap Calculate to see your estimated gross pay, federal income tax, Social Security and Medicare (FICA), state tax and net take-home pay per paycheck, plus monthly and yearly totals.</p>
+<h2>How USA paycheck taxes work</h2>
+<p>Federal income tax is progressive: only the part of your income inside each bracket is taxed at that bracket's rate, after the standard deduction. On top of that, FICA takes 7.65% of wages — 6.2% for Social Security up to the yearly wage cap and 1.45% for Medicare with no cap. State income tax, where it exists, is charged separately. That is why two people with the same salary can take home different amounts depending on their state, filing status and pre-tax contributions.</p>
+<p class="muted">Privacy: this tool runs fully in your browser on mobile or Windows PC. Nothing you type is sent to a server.</p></section>
+
+<section class="card"><h2>Frequently Asked Questions</h2>
+<h3>How accurate is this paycheck calculator?</h3><p>It is an estimate using 2025 federal brackets, the standard deduction and FICA rates. Your actual paycheck depends on your W-4 settings, state and local taxes, benefits, garnishments and your employer's payroll system, so expect a difference.</p>
+<h3>What is FICA tax?</h3><p>FICA is the payroll tax that funds Social Security and Medicare. Employees pay 7.65% of wages: 6.2% for Social Security up to a yearly wage cap ($176,100 in 2025) and 1.45% for Medicare with no cap, plus an extra 0.9% Medicare tax on wages above $200,000.</p>
+<h3>Which states have no state income tax?</h3><p>States such as Texas, Florida, Washington, Nevada, Wyoming, South Dakota, Alaska, Tennessee and New Hampshire do not tax wage income. If you live in one, set the state tax rate to 0%.</p>
+<h3>Does a 401(k) reduce my taxes?</h3><p>Yes. Traditional 401(k) contributions are taken out before federal and usually state income tax, so they lower your taxable income, although FICA tax still applies. Enter your yearly contribution in the pre-tax deductions field to see the effect.</p>
+<h3>Biweekly vs semi-monthly: what is the difference?</h3><p>Biweekly pay arrives every two weeks, giving 26 paychecks a year (two months have three paychecks). Semi-monthly pay arrives twice a month, usually on fixed dates, giving 24 slightly larger paychecks. The yearly total is the same.</p>
+</section>
+
+<nav class="tools"><h2>More free tools</h2><a href="/tools/mortgage-calculator/">Mortgage Calculator USA</a><a href="/tools/tip-calculator/">Tip Calculator</a><a href="/tools/compound-interest-calculator/">Compound Interest Calculator</a><a href="/tools/salary-calculator-pakistan/">Salary Calculator Pakistan</a><a href="/tools/percentage-calculator/">Percentage Calculator</a><a href="/tools/emi-calculator/">EMI / Loan Calculator</a></nav>
+
+<section class="card"><h2>From the maker</h2>
+<p>FileFlip is built by Tehseen Durrani. If this tool helped, you might also like his <a href="https://tehseen26.gumroad.com/l/tvmefr" rel="noopener">coloring book on Gumroad</a>.</p>
+<p>Planning your year? His <a href="https://tehseen26.gumroad.com/l/hjdkd" rel="noopener">Ramadan Planner 2027</a> is also on Gumroad.</p>
+</section>
+</main>
+
+<script>
+function calcPaycheck(o){
+  var salary=+o.salary, freq=+o.freq, stateRate=+o.state, pre=+o.pre401||0, other=+o.other||0;
+  if(!(salary>0)) return {error:'Enter an annual salary above $0.'};
+  if(!(freq>0)) return {error:'Pick a pay frequency.'};
+  if(isNaN(stateRate)||stateRate<0||stateRate>15) return {error:'Enter a state tax rate between 0% and 15%.'};
+  if(pre<0||other<0) return {error:'Deductions cannot be negative.'};
+  if(pre>=salary) return {error:'Pre-tax deductions must be less than your salary.'};
+  var std={single:15750,married:31500,hoh:23625}[o.status]||15750;
+  var brackets={
+    single:[[11925,.10],[48475,.12],[103350,.22],[197300,.24],[250525,.32],[626350,.35],[Infinity,.37]],
+    married:[[23850,.10],[96950,.12],[206700,.22],[394600,.24],[501050,.32],[751600,.35],[Infinity,.37]],
+    hoh:[[17000,.10],[64850,.12],[103350,.22],[197300,.24],[250500,.32],[626350,.35],[Infinity,.37]]
+  }[o.status]||[];
+  var taxable=Math.max(0,salary-pre-std), fed=0, prev=0;
+  for(var i=0;i<brackets.length;i++){var cap=brackets[i][0],rate=brackets[i][1];
+    if(taxable>prev){fed+=(Math.min(taxable,cap)-prev)*rate;prev=cap;}else break;}
+  var ss=Math.min(salary,176100)*0.062, med=salary*0.0145;
+  if(salary>200000) med+=(salary-200000)*0.009;
+  var stateTax=Math.max(0,salary-pre)*stateRate/100;
+  var netYear=salary-fed-ss-med-stateTax-pre-other*freq;
+  return {gross:salary/freq,fed:fed/freq,ss:ss/freq,med:med/freq,state:stateTax/freq,pre:pre/freq,other:other,
+    net:netYear/freq,netMonth:netYear/12,netYear:netYear,taxable:taxable,
+    effRate:(fed+ss+med+stateTax)/salary*100};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={calcPaycheck:calcPaycheck};}
+if(typeof document!=='undefined'){
+var fmt=function(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+document.getElementById('go').onclick=function(){
+  var v=function(id){return document.getElementById(id).value;};
+  var r=calcPaycheck({salary:v('salary'),freq:v('freq'),status:v('status'),state:v('state'),pre401:v('pre401'),other:v('other')});
+  var err=document.getElementById('err'),out=document.getElementById('out');
+  if(r.error){err.textContent=r.error;out.hidden=true;return;}
+  err.textContent='';
+  out.innerHTML='<span class="big">'+fmt(r.net)+' take-home per paycheck (estimate)</span>'
+    +'<div class="mc-wrap"><table class="mc-table"><tbody>'
+    +'<tr><td>Gross pay</td><td>'+fmt(r.gross)+'</td></tr>'
+    +'<tr><td>Federal income tax</td><td>-'+fmt(r.fed)+'</td></tr>'
+    +'<tr><td>Social Security (6.2%)</td><td>-'+fmt(r.ss)+'</td></tr>'
+    +'<tr><td>Medicare (1.45%)</td><td>-'+fmt(r.med)+'</td></tr>'
+    +'<tr><td>State tax (estimate)</td><td>-'+fmt(r.state)+'</td></tr>'
+    +(r.pre?'<tr><td>Pre-tax deductions</td><td>-'+fmt(r.pre)+'</td></tr>':'')
+    +(r.other?'<tr><td>Other deductions</td><td>-'+fmt(r.other)+'</td></tr>':'')
+    +'<tr><td><strong>Net take-home</strong></td><td><strong>'+fmt(r.net)+'</strong></td></tr>'
+    +'</tbody></table></div>'
+    +'<p>Estimated take-home: <strong>'+fmt(r.netMonth)+' per month</strong> · '+fmt(r.netYear)+' per year<br>'
+    +'Effective tax rate: '+r.effRate.toFixed(1)+'% of gross salary</p>';
+  out.hidden=false;
+};
+document.getElementById('go').click();
+}
+</script>
+<footer class="durrani-footer">
+  <div class="footer-top"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col">
+      <img src="/assets/durrani-logo.webp" alt="DURRANI Official Logo" width="400" height="128" loading="lazy">
+      <p>84 free tools and simple lessons on AI, online income and personal branding, by Tehseen Durrani from Pakistan.</p>
+    </div>
+    <div class="footer-col"><h4>Quick links</h4><ul>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul>
+      <li><a href="/tools/">Free Tools</a></li>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms/">Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Follow</h4><ul>
+      <li><a href="mailto:tehseenkahan50@gmail.com">tehseenkahan50@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tehseen-ullah-ai" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="wrap"><div class="footer-bottom">
+    <span>© 2026 Tehseen Durrani · fileflip.lol</span>
+    <span>Made by Tehseen</span>
+    <a href="#">Back to top ↑</a>
+  </div></div>
+</footer>
+<script src="/assets/durrani-shell.js"></script>
+</body></html>
